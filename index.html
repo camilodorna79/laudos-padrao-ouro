@@ -223,6 +223,24 @@ footer .fina{font-size:16px;color:#d4d4d8;margin-top:14px}
   section.card{padding:20px 16px}
   section.card > h3.conceito{font-size:22px}
 }
+/* impressao: mostra o gabarito completo (o PDF e a versao de consulta) */
+@media print{
+  @page{size:A4;margin:12mm 10mm}
+  html,body{background:#fff}
+  body{font-size:10.5pt;line-height:1.45}
+  header.topo{background:#9a3412!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:16px 14px}
+  header.topo h1{font-size:22pt}
+  nav.indice{page-break-after:always;margin:10px 0}
+  section.card{box-shadow:none;border:1px solid #e7e5e4;page-break-before:auto;margin:0 0 10px;padding:12px 13px}
+  section.card > h3.conceito{font-size:15pt;page-break-after:avoid}
+  .reforco{display:block!important;margin:8px 0 0;page-break-inside:avoid}
+  .check,.item-sim,.erro10,.exemplo,.tri,.erro10 .trecho{page-break-inside:avoid}
+  .btn,.btns,.ex-btns,.sim-nav,.aviso,.placar{display:none!important}
+  .exemplos{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .exemplo,.conceito-txt,.reforco li,.reforco .resposta{font-size:9.5pt}
+  .ex-trecho,.erro10 .trecho,.item-sim .trecho{font-size:9pt}
+  a{color:#9a3412;text-decoration:none}
+}
 @media (max-width:430px){
   header.topo{padding:26px 14px 24px}
   header.topo h1{font-size:26px}
