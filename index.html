@@ -165,10 +165,13 @@ section.card > h3.conceito{
 .erro10 .corr b{color:#15803d}
 
 /* metodo — tabela, triedro, passos */
-.tab{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:17px}
-.tab th,.tab td{border:1px solid var(--borda);padding:10px 12px;text-align:left;vertical-align:top}
+.tab-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 20px}
+.tab{width:100%;border-collapse:collapse;margin:0;font-size:17px;table-layout:fixed}
+.tab th,.tab td{border:1px solid var(--borda);padding:10px 12px;text-align:left;vertical-align:top;
+  overflow-wrap:anywhere;word-break:normal;hyphens:auto}
 .tab th{background:#fff7ed;color:#9a3412;font-size:16px}
 .tab tr:nth-child(even) td{background:#fcfcfb}
+.tab col.c1{width:22%}.tab col.c2{width:11%}.tab col.c3{width:39%}.tab col.c4{width:14%}
 .triedro{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 22px}
 .tri{border:1px solid var(--borda);border-top:5px solid var(--laranja);border-radius:10px;padding:14px 15px;font-size:17px;background:#fff}
 .tri b{display:block;font-size:16px;text-transform:uppercase;letter-spacing:.05em;color:#9a3412;margin:0 0 7px}
@@ -260,12 +263,15 @@ footer .fina{font-size:16px;color:#d4d4d8;margin-top:14px}
 distribuiu foram medidos, item por item, contra os mesmos dispositivos da Resolução CFP 06/2019. O que separa o
 modelo bom dos dois ruins é exatamente o que a correção cobra — e isso cabe numa tabela:</p>
 
+<div class="tab-wrap">
 <table class="tab">
+  <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
   <tr><th>Modelo</th><th>Páginas</th><th>Papel no estudo</th><th>Erros graves apontados</th></tr>
   <tr><td><b>Laudo 3</b> — o bom</td><td>13</td><td>É o gabarito de forma: seis itens na ordem, norma declarada, referências por extenso, validade de 5 anos no fim.</td><td><b>0</b></td></tr>
   <tr><td><b>Laudo 01</b> — o ruim</td><td>15</td><td>Ensina que documento longo não é documento correto: 15 páginas e quatro erros graves.</td><td><b>4</b></td></tr>
   <tr><td><b>Laudo 02</b> — o ruim</td><td>13</td><td>Ensina o erro que se contradiz na própria frase: fecha um diagnóstico e admite, na linha seguinte, que não podia fechar.</td><td><b>6</b></td></tr>
 </table>
+</div>
 
 <p><b>A tríade do erro grave.</b> Um defeito só entra na lista se passar nos três testes abaixo. Se falhar em um
 deles, é estilo — e apontar estilo como erro grave é o jeito mais rápido de perder credibilidade na correção.</p>
