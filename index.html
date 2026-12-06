@@ -164,6 +164,21 @@ section.card > h3.conceito{
 .erro10 .corr{font-size:17px;margin:0}
 .erro10 .corr b{color:#15803d}
 
+/* metodo — tabela, triedro, passos */
+.tab{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:17px}
+.tab th,.tab td{border:1px solid var(--borda);padding:10px 12px;text-align:left;vertical-align:top}
+.tab th{background:#fff7ed;color:#9a3412;font-size:16px}
+.tab tr:nth-child(even) td{background:#fcfcfb}
+.triedro{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 22px}
+.tri{border:1px solid var(--borda);border-top:5px solid var(--laranja);border-radius:10px;padding:14px 15px;font-size:17px;background:#fff}
+.tri b{display:block;font-size:16px;text-transform:uppercase;letter-spacing:.05em;color:#9a3412;margin:0 0 7px}
+.tri .tn{display:inline-block;background:#c2410c;color:#fff;border-radius:8px;padding:0 9px;font-weight:800;font-size:16px;margin:0 0 8px}
+.passos{margin:0;padding-left:22px}
+.passos li{margin:8px 0;font-size:17px}
+.fecho-metodo{background:#f0fdf4;border:1px solid #bbf7d0;border-left:6px solid var(--verde);
+  border-radius:10px;padding:14px 16px;font-size:17px;margin:18px 0 0}
+@media (max-width:860px){.triedro{grid-template-columns:1fr}}
+
 /* simulado */
 .sim-nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
 .sim-nav button{font:inherit;font-size:17px;font-weight:700;padding:12px 20px;border-radius:10px;
@@ -231,10 +246,199 @@ footer .fina{font-size:16px;color:#d4d4d8;margin-top:14px}
 
 <nav class="indice">
   <h2>Os 14 tópicos</h2>
-  <ol><li><a href="#t1">T1 · O que é Laudo Psicológico — e o que ele não é</a></li><li><a href="#t2">T2 · Identificação — os cinco campos obrigatórios</a></li><li><a href="#t3">T3 · Descrição da demanda — o que motivou, quem informou</a></li><li><a href="#t4">T4 · Procedimento — o raciocínio técnico-científico</a></li><li><a href="#t5">T5 · Análise — impessoalidade e sustentação</a></li><li><a href="#t6">T6 · Conclusão — hipótese provisória x diagnóstico fechado</a></li><li><a href="#t7">T7 · Referências obrigatórias — e o erro de área</a></li><li><a href="#t8">T8 · Natureza dinâmica e prazo de validade</a></li><li><a href="#t9">T9 · Entrevista devolutiva e protocolo de entrega</a></li><li><a href="#t10">T10 · Guarda do documento — 5 anos, com o material que o fundamentou</a></li><li><a href="#t11">T11 · Instrumentos — SATEPSI, norma e idade</a></li><li><a href="#t12">T12 · Sigilo e dados sensíveis</a></li><li><a href="#t13">T13 · Forma do documento — laudas, rubrica e assinatura</a></li><li><a href="#t14">T14 · O laudo RUIM — anatomia dos 10 erros graves</a></li>
+  <ol><li><a href="#metodo">MÉTODO · O padrão de correção destilado dos três laudos</a></li><li><a href="#t1">T1 · O que é Laudo Psicológico — e o que ele não é</a></li><li><a href="#t2">T2 · Identificação — os cinco campos obrigatórios</a></li><li><a href="#t3">T3 · Descrição da demanda — o que motivou, quem informou</a></li><li><a href="#t4">T4 · Procedimento — o raciocínio técnico-científico</a></li><li><a href="#t5">T5 · Análise — impessoalidade e sustentação</a></li><li><a href="#t6">T6 · Conclusão — hipótese provisória x diagnóstico fechado</a></li><li><a href="#t7">T7 · Referências obrigatórias — e o erro de área</a></li><li><a href="#t8">T8 · Natureza dinâmica e prazo de validade</a></li><li><a href="#t9">T9 · Entrevista devolutiva e protocolo de entrega</a></li><li><a href="#t10">T10 · Guarda do documento — 5 anos, com o material que o fundamentou</a></li><li><a href="#t11">T11 · Instrumentos — SATEPSI, norma e idade</a></li><li><a href="#t12">T12 · Sigilo e dados sensíveis</a></li><li><a href="#t13">T13 · Forma do documento — laudas, rubrica e assinatura</a></li><li><a href="#t14">T14 · O laudo RUIM — anatomia dos 10 erros graves</a></li>
     <li><a href="#simulado">Simulado final — Laudo A (ruim) e Laudo B (bom), item por item</a></li>
   </ol>
 </nav>
+
+
+<section class="card" id="metodo">
+  <h3 class="conceito">MÉTODO · O padrão de correção destilado dos três laudos</h3>
+  <span class="tag-norma">Res. CFP 06/2019 (arts. 5º, 8, 13, 16, 17) · Res. CFP 31/2022 · confronto com os três modelos</span>
+  
+<p>Este material não nasceu de opinião sobre laudos: nasceu de <b>confronto</b>. Os três modelos que o professor
+distribuiu foram medidos, item por item, contra os mesmos dispositivos da Resolução CFP 06/2019. O que separa o
+modelo bom dos dois ruins é exatamente o que a correção cobra — e isso cabe numa tabela:</p>
+
+<table class="tab">
+  <tr><th>Modelo</th><th>Páginas</th><th>Papel no estudo</th><th>Erros graves apontados</th></tr>
+  <tr><td><b>Laudo 3</b> — o bom</td><td>13</td><td>É o gabarito de forma: seis itens na ordem, norma declarada, referências por extenso, validade de 5 anos no fim.</td><td><b>0</b></td></tr>
+  <tr><td><b>Laudo 01</b> — o ruim</td><td>15</td><td>Ensina que documento longo não é documento correto: 15 páginas e quatro erros graves.</td><td><b>4</b></td></tr>
+  <tr><td><b>Laudo 02</b> — o ruim</td><td>13</td><td>Ensina o erro que se contradiz na própria frase: fecha um diagnóstico e admite, na linha seguinte, que não podia fechar.</td><td><b>6</b></td></tr>
+</table>
+
+<p><b>A tríade do erro grave.</b> Um defeito só entra na lista se passar nos três testes abaixo. Se falhar em um
+deles, é estilo — e apontar estilo como erro grave é o jeito mais rápido de perder credibilidade na correção.</p>
+
+<div class="triedro">
+  <div class="tri"><span class="tn">1</span><b>Apontável</b>Existe trecho literal e página. “A casa desenhada [...] se assemelha a um caixão” está no Laudo 02, p. 11 — não é impressão de leitura.</div>
+  <div class="tri"><span class="tn">2</span><b>Normativo</b>Existe dispositivo violado, citado por artigo e parágrafo. Sem norma, é preferência pessoal do avaliador.</div>
+  <div class="tri"><span class="tn">3</span><b>Corrigível</b>Existe correção que não exige reescrever o laudo inteiro. “Sustentar a afirmação em autor e critério, ou retirá-la.”</div>
+</div>
+
+<p><b>Os quatro eixos de varredura.</b> Os dez erros graves dos dois laudos ruins não se espalham ao acaso: eles
+cabem em quatro eixos, e essa é a grade que você aplica em qualquer laudo novo. A ordem é de custo crescente de
+leitura — do mais barato (contar itens) ao mais caro (julgar sustentação).</p>
+
+<div class="erros10">
+  <div class="erro10">
+    <div class="cab"><span class="num">Eixo 1</span><span class="laudo">Estrutura e identidade · 2 dos 10 erros · ambos no Laudo 02</span></div>
+    <div class="trecho">O que se procura: título normativo “Laudo Psicológico”, os seis itens do art. 13 §1º na ordem, e os cinco campos da identificação com dado real.</div>
+    <p class="norma">Norma: art. 13 §1º e §2, I-II</p>
+    <p class="corr"><b>Assinatura do defeito:</b> identificação que não identifica — “Nome: dsajdnao(23 anos) · Data de nascimento: dsajdnao” (Laudo 02, p. 1) — ou item renomeado, como “Resultados / Análises” no lugar de Análise.</p>
+  </div>
+  <div class="erro10">
+    <div class="cab"><span class="num">Eixo 2</span><span class="laudo">Número, norma e instrumento · 2 dos 10 erros · um em cada laudo</span></div>
+    <div class="trecho">O que se procura: todo número tem faixa possível? todo instrumento tem norma para aquela idade? a tabela citada existe no manual?</div>
+    <p class="norma">Norma: art. 5º §5; Res. CFP 31/2022, art. 11</p>
+    <p class="corr"><b>Assinatura do defeito:</b> “Percentil= -10” (Laudo 01, p. 9) — percentil não é negativo; e WISC-IV aplicado a avaliado de 23 anos (Laudo 02, p. 2) — instrumento com norma incompatível com a idade.</p>
+  </div>
+  <div class="erro10">
+    <div class="cab"><span class="num">Eixo 3</span><span class="laudo">Sustentação da afirmação · 3 dos 10 erros · dois no Laudo 02, um no Laudo 01</span></div>
+    <div class="trecho">O que se procura: cada afirmação tem fonte? a fonte é da área? a conclusão decorre da análise — ou aparece do nada?</div>
+    <p class="norma">Norma: art. 13 §5, II-III; §6; art. 5º §3</p>
+    <p class="corr"><b>Assinatura do defeito:</b> definir percepção por Lamb, Hair e McDaniel (2012) — um manual de Marketing — num laudo de neuropsicologia (Laudo 01, p. 5), na mesma página em que o próprio documento cita Luria (1976); e “é considerado portador de TEA [...] porem para conclusão diagnóstica é necessário pelo menos 06 meses de observação” (Laudo 02, p. 10), que fecha o que admite não poder fechar.</p>
+  </div>
+  <div class="erro10">
+    <div class="cab"><span class="num">Eixo 4</span><span class="laudo">Forma e ética · 3 dos 10 erros · dois no Laudo 01, um no Laudo 02</span></div>
+    <div class="trecho">O que se procura: contato pessoal no corpo? protocolo de entrega com assinatura? prazo de validade no último parágrafo? laudas numeradas e rubricadas?</div>
+    <p class="norma">Norma: art. 5º §6 e §8; Código de Ética, arts. 9 e 10; art. 16 §1; art. 17</p>
+    <p class="corr"><b>Assinatura do defeito:</b> e-mail e telefone pessoais na p. 15 (Laudo 01); termo de entrega assinado pelos pais dentro do laudo, no lugar de protocolo próprio (Laudo 01, p. 15); e 13 páginas sem uma única frase de validade (Laudo 02).</p>
+  </div>
+</div>
+
+<div class="callout">
+  <span class="tit">O teste de 60 segundos — a varredura que precede a leitura</span>
+  <p style="margin:0 0 10px">Antes de ler o laudo inteiro, gaste um minuto nesta ordem. Cada passo corresponde a um eixo, e o que falhar já vira candidato a erro grave:</p>
+  <ol class="passos">
+    <li><b>Título</b> — está escrito “Laudo Psicológico”? <i>(eixo 1)</i></li>
+    <li><b>Contagem</b> — os seis itens aparecem, com esse nome? <i>(eixo 1)</i></li>
+    <li><b>Identificação</b> — os cinco campos têm dado real, não marcador? <i>(eixo 1)</i></li>
+    <li><b>Números</b> — algum percentil fora de 0 a 100? algum teste com idade incompatível? <i>(eixo 2)</i></li>
+    <li><b>Linguagem de fecho</b> — apareceu “portador”, “trata-se de”, “é um caso de” sem a palavra hipótese? <i>(eixo 3)</i></li>
+    <li><b>Fecho formal</b> — validade, local, data, nome, CRP, carimbo e assinatura? <i>(eixo 4)</i></li>
+  </ol>
+</div>
+
+<div class="callout">
+  <span class="tit">O que NÃO é erro — o discriminador que separa o analista do reclamante</span>
+  <p><b>1. Não fechar diagnóstico.</b> O Laudo 3 escreve “a hipótese mais sustentada é TDAH” e “a formulação é provisória”. Isso não é fragilidade: é o art. 5º §3 e o art. 13 §6 cumpridos.<br>
+  <b>2. Citar autor estrangeiro para o método.</b> Lezak et al. (2012) e Strauss et al. (2006) são fonte da área — o erro do Laudo 01 não foi citar estrangeiro, foi citar Marketing.<br>
+  <b>3. Ressalvar o alcance de um percentil.</b> “Os percentis apresentados não podem ser considerados classificações normativas confirmadas” é ressalva técnica — sinal de rigor, não de dúvida.<br>
+  <b>4. Usar CID ou DSM.</b> É facultado pelo art. 10 §6 e pelo art. 13, desde que referenciado — o Laudo 3 usa DSM-5-TR e lista a referência.</p>
+</div>
+
+<p class="fecho-metodo">Resumo do padrão: <b>o professor não corrige pelo que o laudo parece — corrige pelo que o laudo
+prova.</b> Quatro eixos, três testes por erro, uma página em cada afirmação. É essa grade que os 14 tópicos a seguir
+detalham e que o simulado final cobra item por item.</p>
+
+
+  <div class="exemplos">
+    <div class="exemplo ex-crianca"><b>Criança</b>É como conferir a mochila antes de sair de casa: primeiro conte os seis cadernos, depois veja se os números das lições fazem sentido, depois se cada resposta tem explicação, e por último se o nome e a assinatura estão no lugar. Se faltar um caderno, você não fica adivinhando — você vê.</div>
+<div class="exemplo ex-leigo"><b>Leigo</b>Não se lê um laudo procurando “o que parece errado”. Aplica-se uma lista fixa, sempre na mesma ordem: os seis blocos existem, os números cabem no manual, cada afirmação tem fonte, e o fim tem validade e assinatura. O que não passa em um desses testes vira erro apontável com página e artigo.</div>
+<div class="exemplo ex-academico"><b>Acadêmico</b>Método por confronto normativo, em quatro eixos de custo crescente: (i) verificação formal da espécie e da estrutura (art. 8; art. 13 §1º); (ii) verificação psicométrica — norma etária, tabela e SATEPSI (Res. 31/2022, art. 11); (iii) verificação de sustentação (art. 13 §5, III); (iv) verificação ético-formal (arts. 5º §8, 16 e 17). Cada achado só se qualifica como erro grave se satisfizer a tríade: trecho literal, dispositivo e correção.</div>
+  </div>
+
+  
+<div class="check" id="q-metodo" data-correta="1">
+  <p class="pergunta"><span class="num">Questão</span>Você recebe um laudo de 13 páginas para analisar em prova, com 40 minutos. Qual sequência aplica o método na ordem que mais economiza tempo e produz erro defensável?</p>
+  <div class="opts"><button type="button" onclick="LAUDOS.escolherOpcao('metodo',0)"><span class="letra">a)</span>Ler da primeira à última página com atenção e marcar os trechos que parecerem estranhos; ao final, escolher os dez mais graves.</button><button type="button" onclick="LAUDOS.escolherOpcao('metodo',1)"><span class="letra">b)</span>Contar os seis itens e conferir o título; depois varrer números e normas; depois a sustentação das afirmações; por último forma, entrega e validade.</button><button type="button" onclick="LAUDOS.escolherOpcao('metodo',2)"><span class="letra">c)</span>Começar pela conclusão: se o diagnóstico parecer compatível com a queixa, o laudo está aprovado e os detalhes são secundários.</button></div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.verificarQuestao('metodo')" disabled>Verificar resposta</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.refazerQuestao('metodo')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Ainda não. Veja por quê — e a resposta certa.</span>
+    <h4>Três exemplos que explicam o erro</h4>
+    <ul><li>Criança: quem marca “o que parece estranho” está escolhendo pelo susto, não pela lista. Sem lista, o primeiro trecho esquisito vira o erro principal — e às vezes ele é só estilo.</li><li>Leigo: a ordem importa porque o barato vem primeiro. Contar itens e conferir o título leva segundos; julgar sustentação leva meia hora. Quem começa pelo caro não termina a prova.</li><li>Acadêmico: a alternativa “a” produz achado sem dispositivo (falha o teste 2 da tríade) e a “c” confunde coerência clínica com conformidade formal — a conclusão pode estar plausível e o documento ainda violar o art. 13 §1º.</li></ul>
+    <h4>A resposta correta</h4>
+    <div class="resposta"><b>Resposta correta: letra b.</b> A varredura é hierárquica: primeiro o que se conta (título e seis itens), depois o que se confere contra tabela (números e norma etária), depois o que se julga (sustentação) e por fim o que se verifica no fecho (protocolo, validade, assinatura). Cada eixo alimenta a tríade — trecho, dispositivo, correção — e só o que passa nos três vira erro grave.</div>
+    <h4>Três exemplos do raciocínio correto</h4>
+    <ul><li>Exemplo correto 1 (criança): é a ordem de arrumar a mochila — material, depois lição, depois assinatura do responsável. Nessa ordem você acha o que falta sem se perder.</li><li>Exemplo correto 2 (leigo): comece pelo que é objetivo e barato. O que se conta não se discute; o que se interpreta, sim. Assim o laudo é reprovado por fato, não por gosto.</li><li>Exemplo correto 3 (acadêmico): a sequência reproduz o custo crescente de leitura e mantém cada achado ancorado em dispositivo — condição para que a reprovação seja sustentável em sede de recurso.</li></ul>
+    <span class="norma">Norma aplicada: Res. CFP 06/2019 (arts. 5º, 8, 13, 16, 17) · Res. CFP 31/2022 · confronto com os três modelos</span>
+  </div>
+
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto.</span>
+    <h4>Três exemplos novos, para fixar</h4>
+    <ul><li>Exemplo novo 1 (criança): você acertou porque começou pelo que se conta. Contar não dá discussão — e o que não dá discussão é o que reprova um laudo.</li><li>Exemplo novo 2 (leigo): acertou quem tratou o laudo como checklist e não como leitura de romance. Primeiro o esqueleto, depois o conteúdo, por último o fecho.</li><li>Exemplo novo 3 (acadêmico): a ordem preserva a economicidade probatória: achados formais são indiscutíveis, achados psicométricos são demonstráveis por tabela, e só ao fim se entra no juízo interpretativo.</li></ul>
+    <span class="norma">Norma aplicada: Res. CFP 06/2019 (arts. 5º, 8, 13, 16, 17) · Res. CFP 31/2022 · confronto com os três modelos</span>
+  </div>
+</div>
+
+
+  
+<div class="check" id="e-metodo-ex1" data-correta="bom">
+  <p class="pergunta"><span class="num">Exercício bom/ruim 1</span>Este registro de verificação aplica o método corretamente (BOM) ou é insuficiente/impressionista (RUIM)?</p>
+  <div class="ex-trecho">Erro apontado: “Percentil= -10” — Laudo 01, p. 9.
+Dispositivo: Res. CFP 31/2022, art. 11 — a conversão deve observar a tabela do manual.
+Correção: refazer a conversão a partir do escore bruto; percentil varia de 0 a 100.</div>
+  <span class="ex-fonte">Fonte: Registro de verificação construído sobre o Laudo 01 (p. 9), no formato da tríade</span>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.escolherExercicio('metodo-ex1','bom')">É BOM — está adequado</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.escolherExercicio('metodo-ex1','ruim')">É RUIM — viola a norma</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.verificarExercicio('metodo-ex1')" disabled>Verificar</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.refazerExercicio('metodo-ex1')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este trecho é BOM (está adequado).</span>
+    <h4>Por quê</h4>
+    <div class="resposta"><b>BOM.</b> O registro tem os três elementos: trecho literal com página, dispositivo citado por artigo, e correção executável. Qualquer avaliador consegue conferir a afirmação sem depender da opinião de quem escreveu. É esse formato que o simulado final cobra.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: o registro diz onde está o erro, qual regra foi quebrada e como consertar — dá para conferir tudo sem perguntar nada a ninguém.</li><li>Leigo: não há opinião aqui. Há uma frase do laudo, um artigo e um conserto. É o que faz a crítica valer.</li><li>Acadêmico: a tríade está completa — referência textual localizada, fundamento normativo e medida corretiva —, o que confere falseabilidade ao apontamento.</li></ul>
+    <span class="norma">Norma aplicada: Res. CFP 06/2019 (arts. 5º, 8, 13, 16, 17) · Res. CFP 31/2022 · confronto com os três modelos</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não. Este trecho é BOM (está adequado).</span>
+    <h4>Por quê</h4>
+    <div class="resposta"><b>BOM.</b> O registro tem os três elementos: trecho literal com página, dispositivo citado por artigo, e correção executável. Qualquer avaliador consegue conferir a afirmação sem depender da opinião de quem escreveu. É esse formato que o simulado final cobra.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: o registro diz onde está o erro, qual regra foi quebrada e como consertar — dá para conferir tudo sem perguntar nada a ninguém.</li><li>Leigo: não há opinião aqui. Há uma frase do laudo, um artigo e um conserto. É o que faz a crítica valer.</li><li>Acadêmico: a tríade está completa — referência textual localizada, fundamento normativo e medida corretiva —, o que confere falseabilidade ao apontamento.</li></ul>
+    <span class="norma">Norma aplicada: Res. CFP 06/2019 (arts. 5º, 8, 13, 16, 17) · Res. CFP 31/2022 · confronto com os três modelos</span>
+  </div>
+
+</div>
+
+<div class="check" id="e-metodo-ex2" data-correta="ruim">
+  <p class="pergunta"><span class="num">Exercício bom/ruim 2</span>Este registro de verificação aplica o método corretamente (BOM) ou é insuficiente/impressionista (RUIM)?</p>
+  <div class="ex-trecho">“O laudo está ruim: a linguagem é truncada, há muitos erros de português e o texto é longo demais. Isso compromete a credibilidade do documento e a seriedade do profissional.”</div>
+  <span class="ex-fonte">Fonte: Registro de verificação no formato de parecer de impressão — sem trecho, sem dispositivo, sem correção</span>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.escolherExercicio('metodo-ex2','bom')">É BOM — está adequado</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.escolherExercicio('metodo-ex2','ruim')">É RUIM — viola a norma</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.verificarExercicio('metodo-ex2')" disabled>Verificar</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.refazerExercicio('metodo-ex2')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este trecho é RUIM (viola a norma).</span>
+    <h4>Por quê</h4>
+    <div class="resposta"><b>RUIM.</b> Reprova a tríade inteira: não localiza trecho, não cita dispositivo e não oferece correção. “Longo demais” não é erro — o Laudo 3, modelo bom, tem 13 páginas; o Laudo 01 tem 15 e é ruim por outros quatro motivos. Crítica por impressão não se sustenta em recurso, e trocar erro grave por gosto pessoal é o defeito mais comum de quem está começando.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: dizer “está feio” não ajuda a consertar. O certo é apontar a página, a regra e o conserto — como quem mostra o pneu furado, não o carro inteiro.</li><li>Leigo: “texto longo” e “português ruim” não são erros de laudo. O laudo pode ser longo e correto. Sem apontar onde e contra qual regra, a crítica é só desabafo.</li><li>Acadêmico: a peça incorre em juízo de valor sem ancoragem textual nem normativa; além disso, extensão não é requisito do art. 13, de modo que o apontamento é, ele próprio, tecnicamente improcedente.</li></ul>
+    <span class="norma">Norma aplicada: Res. CFP 06/2019 (arts. 5º, 8, 13, 16, 17) · Res. CFP 31/2022 · confronto com os três modelos</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não. Este trecho é RUIM (viola a norma).</span>
+    <h4>Por quê</h4>
+    <div class="resposta"><b>RUIM.</b> Reprova a tríade inteira: não localiza trecho, não cita dispositivo e não oferece correção. “Longo demais” não é erro — o Laudo 3, modelo bom, tem 13 páginas; o Laudo 01 tem 15 e é ruim por outros quatro motivos. Crítica por impressão não se sustenta em recurso, e trocar erro grave por gosto pessoal é o defeito mais comum de quem está começando.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: dizer “está feio” não ajuda a consertar. O certo é apontar a página, a regra e o conserto — como quem mostra o pneu furado, não o carro inteiro.</li><li>Leigo: “texto longo” e “português ruim” não são erros de laudo. O laudo pode ser longo e correto. Sem apontar onde e contra qual regra, a crítica é só desabafo.</li><li>Acadêmico: a peça incorre em juízo de valor sem ancoragem textual nem normativa; além disso, extensão não é requisito do art. 13, de modo que o apontamento é, ele próprio, tecnicamente improcedente.</li></ul>
+    <span class="norma">Norma aplicada: Res. CFP 06/2019 (arts. 5º, 8, 13, 16, 17) · Res. CFP 31/2022 · confronto com os três modelos</span>
+  </div>
+
+</div>
+
+</section>
 
 
 <section class="card" id="t1">
