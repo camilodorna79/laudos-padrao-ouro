@@ -6,7 +6,6 @@
 <title>Laudo BOM — o modelo a imitar · Guia de Prova Medidas 2</title>
 <meta name="description" content="O laudo de referência. Cada trecho mostra como o tópico deve ser apresentado, com a verificação, a demonstração e os conceitos.">
 <style>
-
 :root{--tinta:#1c1917;--texto:#292524;--cinza:#57534e;--suave:#78716c;
  --borda:#e7e5e4;--fundo:#fafaf9;--branco:#fff;
  --tec:#0f766e;--teo:#9a3412;--ok:#15803d;--no:#b91c1c}
@@ -14,34 +13,43 @@
 body{margin:0;background:var(--fundo);color:var(--texto);
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Color Emoji","Apple Color Emoji",sans-serif;
  font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
-.wrap{max-width:820px;margin:0 auto;padding:0 16px 80px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 90px}
 
-header.t{background:#fff;border-bottom:1px solid var(--borda);padding:26px 0 22px}
+header.t{background:#fff;border-bottom:1px solid var(--borda);padding:22px 0 20px}
 header.t .wrap{padding-bottom:0}
 .volta{display:inline-flex;align-items:center;gap:7px;color:var(--cinza);text-decoration:none;
- font-size:15px;font-weight:700;margin-bottom:16px}
+ font-size:15px;font-weight:700;margin-bottom:14px}
 .volta:hover{color:var(--tinta)}
 .selo{display:inline-block;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:800;
  letter-spacing:.08em;text-transform:uppercase}
 .selo.bom{background:#dcfce7;color:#166534}
 .selo.ruim{background:#fee2e2;color:#991b1b}
-h1{margin:13px 0 0;font-size:clamp(24px,5vw,33px);line-height:1.18;letter-spacing:-.02em;color:var(--tinta)}
-.sub{margin:11px 0 0;font-size:16px;color:var(--cinza);line-height:1.5}
+h1{margin:13px 0 0;font-size:clamp(23px,5vw,31px);line-height:1.18;letter-spacing:-.02em;color:var(--tinta)}
+.sub{margin:10px 0 0;font-size:16px;color:var(--cinza);line-height:1.5}
 
-.aviso{margin:24px 0 0;padding:15px 17px;background:#fff;border:1px solid var(--borda);
+/* atalho para trocar de laudo */
+.troca{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:20px 0 0}
+.troca a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 5px;
+ border-radius:10px;border:1px solid var(--borda);background:#fff;text-decoration:none;
+ color:var(--cinza);font-size:12px;font-weight:800;line-height:1.2;text-align:center}
+.troca a .e{font-size:19px;line-height:1}
+.troca a:hover{border-color:#a8a29e;background:#fafaf9}
+.troca a.atual{background:#1c1917;color:#fff;border-color:#1c1917}
+.troca a.atual .e{filter:grayscale(0)}
+@media (max-width:400px){.troca{gap:5px}.troca a{font-size:11px;padding:9px 3px}.troca a .e{font-size:17px}}
+
+.aviso{margin:22px 0 0;padding:15px 17px;background:#fff;border:1px solid var(--borda);
  border-radius:12px;font-size:15px;line-height:1.6;color:var(--cinza)}
 .aviso b{color:var(--tinta)}
-.aviso .dica{display:flex;gap:9px;margin:10px 0 0;padding-top:10px;border-top:1px solid #f5f5f4}
+.aviso .dica{display:flex;gap:9px;margin:11px 0 0;padding-top:11px;border-top:1px solid #f5f5f4}
 
-/* documento do laudo */
-.doc{margin:24px 0 0;background:#fff;border:1px solid var(--borda);border-radius:14px;
+.doc{margin:22px 0 0;background:#fff;border:1px solid var(--borda);border-radius:14px;
  padding:22px 20px 26px;box-shadow:0 1px 3px rgba(28,25,23,.04)}
-.doc-cab{text-align:center;padding:0 0 18px;border-bottom:2px solid #1c1917;margin:0 0 20px}
-.doc-cab h2{margin:0;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta)}
-.doc-cab p{margin:5px 0 0;font-size:14px;color:var(--suave)}
+.doc-cab{text-align:center;padding:0 0 16px;border-bottom:2px solid #1c1917;margin:0 0 20px}
+.doc-cab h2{margin:0;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta)}
+.doc-cab p{margin:5px 0 0;font-size:13px;color:var(--suave)}
 
-/* trecho */
-.tr{margin:0 0 18px;padding:0 0 18px;border-bottom:1px solid #f5f5f4;position:relative}
+.tr{margin:0 0 20px;padding:0 0 20px;border-bottom:1px solid #f5f5f4}
 .tr:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
 .tr-cab{display:flex;align-items:center;gap:9px;margin:0 0 9px;flex-wrap:wrap}
 .tr-n{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:#1c1917;color:#fff;
@@ -53,9 +61,7 @@ h1{margin:13px 0 0;font-size:clamp(24px,5vw,33px);line-height:1.18;letter-spacin
 .tr.erro .tr-top{background:#fee2e2;color:#991b1b}
 .tr-txt{margin:0;font-size:16px;line-height:1.68;color:var(--texto)}
 .tr-txt b{color:var(--tinta)}
-
-/* botao compacto de verificacao, inline no texto */
-.vb{display:inline-flex;align-items:center;gap:6px;margin:11px 0 0;padding:8px 14px;
+.vb{display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;padding:9px 15px;
  border-radius:20px;border:1px solid #d6d3d1;background:#fafaf9;color:var(--tinta);
  font:inherit;font-size:14px;font-weight:800;cursor:pointer;line-height:1.2}
 .vb:hover{background:#f5f5f4;border-color:#a8a29e}
@@ -65,36 +71,36 @@ h1{margin:13px 0 0;font-size:clamp(24px,5vw,33px);line-height:1.18;letter-spacin
 .vb.visto{border-color:var(--ok);color:#166534;background:#f0fdf4}
 .vb.visto .n{background:var(--ok)}
 
-/* MODAL de 3 etapas */
-.modal{position:fixed;inset:0;z-index:200;display:none;align-items:flex-end;justify-content:center}
-.modal.on{display:flex}
-.modal-fundo{position:absolute;inset:0;background:rgba(28,25,23,.55)}
-.modal-cx{position:relative;z-index:1;background:#fff;width:100%;max-width:620px;
- max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;
- box-shadow:0 -6px 30px rgba(0,0,0,.28);-webkit-overflow-scrolling:touch}
-@media (min-width:700px){
- .modal{align-items:center}
- .modal-cx{border-radius:16px;max-height:88vh}
-}
-.modal-cab{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;
- justify-content:space-between;gap:10px;padding:15px 18px;border-bottom:1px solid var(--borda)}
-.modal-cab h3{margin:0;font-size:16px;color:var(--tinta);line-height:1.3}
-.modal-x{flex-shrink:0;width:40px;height:40px;border-radius:10px;border:0;background:#f5f5f4;
- color:var(--cinza);font-size:19px;font-weight:800;cursor:pointer;line-height:1}
-.modal-x:hover{background:#e7e5e4}
-.modal-corpo{padding:18px}
+/* painel inline — abre ABAIXO do trecho, contexto sempre visivel */
+.painel{display:none;margin:14px 0 0;padding:16px 15px;background:#fafaf9;border:1px solid var(--borda);
+ border-radius:12px;border-left:4px solid #1c1917}
+.painel.on{display:block}
+.pn-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.pn-tit{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--suave)}
+.pn-x{flex-shrink:0;width:34px;height:34px;border-radius:9px;border:0;background:#e7e5e4;
+ color:var(--cinza);font-size:16px;font-weight:800;cursor:pointer;line-height:1}
+.pn-x:hover{background:#d6d3d1}
 
-/* etapas */
-.etapa{margin:0 0 20px;padding:0 0 20px;border-bottom:1px dashed var(--borda)}
+/* contexto do trecho, dentro do painel */
+.ctx{background:#fff;border:1px solid #e7e5e4;border-radius:9px;padding:12px 13px;margin:0 0 15px}
+.ctx-lb{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;
+ color:var(--suave);margin:0 0 6px}
+.ctx-tx{margin:0;font-size:15px;line-height:1.6;color:var(--texto);font-style:italic}
+.ctx-tx b{font-style:normal;color:var(--tinta)}
+
+.etapa{margin:0 0 16px;padding:0 0 16px;border-bottom:1px dashed #d6d3d1}
 .etapa:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
-.et-cab{display:flex;align-items:center;gap:9px;margin:0 0 12px}
-.et-n{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:#1c1917;color:#fff;
- font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
-.et-t{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--suave)}
-.et-q{margin:0 0 13px;font-size:16px;font-weight:700;color:var(--tinta);line-height:1.5}
+.et-cab{display:flex;align-items:center;gap:9px;margin:0 0 11px}
+.et-n{flex-shrink:0;width:24px;height:24px;border-radius:7px;background:#1c1917;color:#fff;
+ font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.et-t{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--suave)}
+.etapa.bloq{opacity:.45;pointer-events:none}
+.etapa.bloq .et-cab:after{content:"responda primeiro";margin-left:auto;font-size:10px;font-weight:800;
+ text-transform:uppercase;letter-spacing:.07em;color:var(--suave)}
+.et-q{margin:0 0 12px;font-size:16px;font-weight:700;color:var(--tinta);line-height:1.5}
 .ops{display:flex;flex-direction:column;gap:8px}
 .ops button{font:inherit;font-size:15px;text-align:left;padding:12px 14px;border-radius:10px;
- border:1px solid var(--borda);background:#fafaf9;color:var(--texto);cursor:pointer;line-height:1.45;
+ border:1px solid var(--borda);background:#fff;color:var(--texto);cursor:pointer;line-height:1.45;
  display:flex;gap:10px;align-items:flex-start}
 .ops button:hover:not(:disabled){border-color:#a8a29e;background:#f5f5f4}
 .ops button:disabled{cursor:default}
@@ -104,31 +110,30 @@ h1{margin:13px 0 0;font-size:clamp(24px,5vw,33px);line-height:1.18;letter-spacin
 .ops button.ok .lt{background:var(--ok);color:#fff}
 .ops button.no{border-color:var(--no);background:#fef2f2}
 .ops button.no .lt{background:var(--no);color:#fff}
-.fb{margin:12px 0 0;padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.6;display:none}
+.fb{margin:11px 0 0;padding:11px 13px;border-radius:9px;font-size:15px;line-height:1.6;display:none}
 .fb.on{display:block}
 .fb.ok{background:#f0fdf4;border-left:3px solid var(--ok)}
 .fb.no{background:#fef2f2;border-left:3px solid var(--no)}
-.fb .rot{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:0 0 5px}
+.fb .rot{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:0 0 5px}
 .fb.ok .rot{color:#166534}
 .fb.no .rot{color:#991b1b}
 .refazer{margin:11px 0 0;font:inherit;font-size:14px;font-weight:800;padding:9px 15px;
  border-radius:9px;border:1px solid var(--borda);background:#fff;color:var(--cinza);cursor:pointer;display:none}
 .refazer.on{display:inline-block}
 .refazer:hover{background:#f5f5f4}
+.bloq-msg{margin:10px 0 0;font-size:14px;color:var(--suave);font-style:italic}
 
-/* etapa 3: conceitos */
-.conc{font-size:15px;line-height:1.65;color:var(--texto)}
+.conc{font-size:15px;line-height:1.68;color:var(--texto)}
 .conc b{color:var(--tinta)}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
 .chip{font-size:11px;font-weight:800;letter-spacing:.05em;padding:4px 9px;border-radius:6px;
  background:#f5f5f4;color:#44403c;border:1px solid #e7e5e4}
-.demo{font-size:15px;line-height:1.65;color:var(--texto);background:#fafaf9;padding:12px 14px;
+.demo{font-size:15px;line-height:1.68;color:var(--texto);background:#fff;padding:12px 14px;
  border-radius:9px;border-left:3px solid #a8a29e}
 .demo i{color:#44403c}
 
-/* progresso */
 .prog{position:sticky;top:0;z-index:20;background:rgba(250,250,249,.96);backdrop-filter:blur(6px);
- border-bottom:1px solid var(--borda);padding:9px 0;margin:0 0 -1px}
+ border-bottom:1px solid var(--borda);padding:9px 0}
 .prog .wrap{display:flex;align-items:center;gap:11px;padding-bottom:0}
 .prog-tx{font-size:13px;font-weight:700;color:var(--cinza);white-space:nowrap}
 .barra{flex:1;height:7px;background:#e7e5e4;border-radius:4px;overflow:hidden}
@@ -137,17 +142,21 @@ h1{margin:13px 0 0;font-size:clamp(24px,5vw,33px);line-height:1.18;letter-spacin
 footer.pe{margin:36px 0 0;padding:20px 0 30px;border-top:1px solid var(--borda);
  font-size:14px;color:var(--suave);line-height:1.6;text-align:center}
 footer.pe b{color:var(--cinza)}
-
 </style>
 </head>
 <body>
 
 <header class="t">
   <div class="wrap">
-    <a class="volta" href="master.html">← Voltar ao guia</a>
+    <a class="volta" href="master.html#laudos" onclick="salvarVolta()">← Voltar aos laudos</a>
     <span class="selo bom">MODELO BOM</span>
     <h1>Laudo BOM — o modelo a imitar</h1>
     <p class="sub">Criança de 9 anos · encaminhamento escolar · avaliação completa</p>
+    <div class="troca"><a class="atual" href="laudo-a.html"><span class="e">✅</span>A</a>
+<a class="" href="laudo-b.html"><span class="e">🏥</span>B</a>
+<a class="" href="laudo-c.html"><span class="e">💼</span>C</a>
+<a class="" href="laudo-d.html"><span class="e">🧩</span>D</a>
+<a class="" href="laudo-e.html"><span class="e">🩺</span>E</a></div>
   </div>
 </header>
 
@@ -159,46 +168,162 @@ footer.pe b{color:var(--cinza)}
 </div>
 
 <div class="wrap">
-
 <div class="aviso">
   <b>Como ler este laudo.</b> O laudo de referência. Cada trecho mostra como o tópico deve ser apresentado, com a verificação, a demonstração e os conceitos.
-  <div class="dica"><span>💡</span><span>Leia o trecho e tente identificar o problema antes de tocar em <b>Verificar este trecho</b>. A janela traz três etapas: a questão, como deveria ser apresentado, e os conceitos e normas envolvidos.</span></div>
+  <div class="dica"><span>💡</span><span>Leia o trecho e tente identificar o problema antes de tocar em <b>Verificar este trecho</b>. O painel abre logo abaixo, mantendo o texto à vista, e traz três etapas: a questão, como deveria ser apresentado e os conceitos envolvidos. As etapas 2 e 3 liberam depois da sua resposta.</span></div>
 </div>
 
 <div class="doc">
-  <div class="doc-cab">
-    <h2>Laudo Psicológico</h2>
-    <p>Avaliação psicológica · documento de estudo</p>
-  </div>
+  <div class="doc-cab"><h2>Laudo Psicológico</h2><p>Avaliação psicológica · documento de estudo</p></div>
 <div class="tr ok" id="tr1">
   <div class="tr-cab"><span class="tr-n">1</span><span class="tr-t">1. Identificação</span><span class="tr-top">T01</span></div>
-  <p class="tr-txt"><b>1. Identificação.</b><br>Pessoa avaliada: [nome da criança], 9 anos, nascida em [data].<br>Escolaridade: 4º ano do Ensino Fundamental.<br>Solicitante: [nome da escola], por meio da coordenação pedagógica.<br>Finalidade: investigar dificuldade persistente de leitura, subsidiando orientação pedagógica e avaliação complementar.<br>Informações fornecidas pela mãe e pela professora.<br>Psicóloga responsável: [nome completo] — CRP [número].</p>
-  <button type="button" class="vb" id="vb1" onclick="ABRIR('L0',1)"><span class="n">?</span> Verificar este trecho</button>
+  <p class="tr-txt"><b>1. Identificação.</b><br><b>Título:</b> Laudo Psicológico.<br><b>Pessoa atendida:</b> [nome completo da criança], 9 anos, nascida em [data], 4º ano do Ensino Fundamental.<br><b>Solicitante:</b> [nome da escola], por meio da coordenação pedagógica.<br><b>Finalidade:</b> investigar dificuldade persistente de leitura, subsidiando orientação pedagógica e avaliação complementar.<br><b>Autora:</b> [nome completo] — CRP [número].</p>
+  <button type="button" class="vb" id="vb1" onclick="ABRIR(1)"><span class="n">?</span> Verificar este trecho</button>
+  <div class="painel" id="pn1">
+    <div class="pn-cab"><span class="pn-tit">Verificação · 1. Identificação</span><button type="button" class="pn-x" onclick="FECHAR(1)" aria-label="Fechar">✕</button></div>
+    <div class="ctx"><span class="ctx-lb">O trecho em análise</span><p class="ctx-tx"><b>1. Identificação.</b><br><b>Título:</b> Laudo Psicológico.<br><b>Pessoa atendida:</b> [nome completo da criança], 9 anos, nascida em [data], 4º ano do Ensino Fundamental.<br><b>Solicitante:</b> [nome da escola], por meio da coordenação pedagógica.<br><b>Finalidade:</b> investigar dificuldade persistente de leitura, subsidiando orientação pedagógica e avaliação complementar.<br><b>Autora:</b> [nome completo] — CRP [número].</p></div>
+    <div class="etapa" id="et1-1">
+      <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
+      <p class="et-q">O que torna esta identificação tecnicamente adequada?</p>
+      <div class="ops" id="ops1"></div>
+      <div class="fb" id="fb1"><span class="rot" id="rot1"></span><span id="fbtx1"></span></div>
+      <button type="button" class="refazer" id="rf1" onclick="REFAZER(1)">↻ Responder novamente</button>
+    </div>
+    <div class="etapa bloq" id="et2-1">
+      <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
+      <div class="demo">Modelo: <i>Título: Laudo Psicológico. Pessoa atendida: [nome completo], 9 anos. Solicitante: [escola], pela coordenação pedagógica. Finalidade: investigar dificuldade de leitura. Autora: [nome completo], CRP [número].</i></div>
+    </div>
+    <div class="etapa bloq" id="et3-1">
+      <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
+      <div class="conc">A identificação é o bloco que diz <b>de quem é o documento, quem pediu, para quê e quem o assinou</b>. O art. 13 §2 exige cinco incisos: <b>I</b> — o título “Laudo Psicológico”; <b>II</b> — o nome completo (ou nome social) da pessoa ou instituição atendida, acrescido de outras informações sociodemográficas quando necessário; <b>III</b> — o nome do solicitante, especificando se veio do Judiciário, de empresa, de instituição ou do próprio usuário; <b>IV</b> — a finalidade, descrevendo a razão do pedido; <b>V</b> — o nome do autor com a inscrição no CRP. Observe o que <b>não</b> é inciso: idade só entra como informação sociodemográfica quando necessária, e a fonte das informações pertence à descrição da demanda. O erro mais comum não é deixar campo em branco — é <b>repetir o mesmo marcador em campos diferentes</b>, produzindo documento formalmente preenchido e materialmente vazio.</div>
+      <div class="chips"><span class="chip">Res. CFP 06/2019</span><span class="chip">T01</span></div>
+    </div>
+  </div>
 </div>
 <div class="tr ok" id="tr2">
   <div class="tr-cab"><span class="tr-n">2</span><span class="tr-t">2. Descrição da demanda</span><span class="tr-top">T03</span></div>
   <p class="tr-txt"><b>2. Descrição da demanda.</b><br>A escola relata dificuldade persistente em leitura desde o 2º ano, com queda de rendimento nas últimas duas avaliações bimestrais. A coordenação pedagógica encaminhou a criança para avaliação após tentativas de intervenção em sala.<br>A mãe relata que a criança evita tarefas de leitura em casa e demonstra frustração quando solicitada a ler em voz alta. Nega alterações de sono, de alimentação ou de comportamento social.<br>A professora descreve participação adequada em atividades orais e dificuldade concentrada em tarefas escritas.</p>
-  <button type="button" class="vb" id="vb2" onclick="ABRIR('L0',2)"><span class="n">?</span> Verificar este trecho</button>
+  <button type="button" class="vb" id="vb2" onclick="ABRIR(2)"><span class="n">?</span> Verificar este trecho</button>
+  <div class="painel" id="pn2">
+    <div class="pn-cab"><span class="pn-tit">Verificação · 2. Descrição da demanda</span><button type="button" class="pn-x" onclick="FECHAR(2)" aria-label="Fechar">✕</button></div>
+    <div class="ctx"><span class="ctx-lb">O trecho em análise</span><p class="ctx-tx"><b>2. Descrição da demanda.</b><br>A escola relata dificuldade persistente em leitura desde o 2º ano, com queda de rendimento nas últimas duas avaliações bimestrais. A coordenação pedagógica encaminhou a criança para avaliação após tentativas de intervenção em sala.<br>A mãe relata que a criança evita tarefas de leitura em casa e demonstra frustração quando solicitada a ler em voz alta. Nega alterações de sono, de alimentação ou de comportamento social.<br>A professora descreve participação adequada em atividades orais e dificuldade concentrada em tarefas escritas.</p></div>
+    <div class="etapa" id="et1-2">
+      <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
+      <p class="et-q">O que esta descrição faz corretamente?</p>
+      <div class="ops" id="ops2"></div>
+      <div class="fb" id="fb2"><span class="rot" id="rot2"></span><span id="fbtx2"></span></div>
+      <button type="button" class="refazer" id="rf2" onclick="REFAZER(2)">↻ Responder novamente</button>
+    </div>
+    <div class="etapa bloq" id="et2-2">
+      <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
+      <div class="demo">Modelo: <i>A escola relata X desde o 2º ano. A mãe relata Y em casa. A professora descreve Z em sala. Nega-se alteração de sono e alimentação.</i></div>
+    </div>
+    <div class="etapa bloq" id="et3-2">
+      <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
+      <div class="conc">Todo instrumento psicológico foi construído e normatizado para uma <b>população específica</b>. A faixa etária é o limite dessa validade: um teste de inteligência para adultos não produz escore válido em criança, e o inverso também não. O número pode até ser calculado, mas não significa nada, porque a comparação é feita com o grupo errado. Além da idade, o instrumento precisa ter <b>parecer favorável do SATEPSI</b>, o sistema do Conselho Federal de Psicologia que avalia os testes. Você não precisa saber como cada teste funciona: basta conferir se a idade está dentro da faixa e se o instrumento é aprovado.</div>
+      <div class="chips"><span class="chip">SATEPSI/CFP</span><span class="chip">T03</span></div>
+    </div>
+  </div>
 </div>
 <div class="tr ok" id="tr3">
   <div class="tr-cab"><span class="tr-n">3</span><span class="tr-t">3. Procedimento</span><span class="tr-top">T02</span></div>
   <p class="tr-txt"><b>3. Procedimento.</b><br>Foram realizados cinco encontros entre 10 de março e 4 de abril, totalizando 300 minutos, em sala do serviço-escola de psicologia.<br>Instrumentos e técnicas: entrevista semiestruturada com a mãe; entrevista com a professora; observação comportamental em duas sessões; aplicação de instrumento de desempenho escolar com norma brasileira para a faixa de 6 a 11 anos, com parecer favorável do SATEPSI.<br>Os instrumentos foram escolhidos em função da demanda e da faixa etária da avaliada.</p>
-  <button type="button" class="vb" id="vb3" onclick="ABRIR('L0',3)"><span class="n">?</span> Verificar este trecho</button>
+  <button type="button" class="vb" id="vb3" onclick="ABRIR(3)"><span class="n">?</span> Verificar este trecho</button>
+  <div class="painel" id="pn3">
+    <div class="pn-cab"><span class="pn-tit">Verificação · 3. Procedimento</span><button type="button" class="pn-x" onclick="FECHAR(3)" aria-label="Fechar">✕</button></div>
+    <div class="ctx"><span class="ctx-lb">O trecho em análise</span><p class="ctx-tx"><b>3. Procedimento.</b><br>Foram realizados cinco encontros entre 10 de março e 4 de abril, totalizando 300 minutos, em sala do serviço-escola de psicologia.<br>Instrumentos e técnicas: entrevista semiestruturada com a mãe; entrevista com a professora; observação comportamental em duas sessões; aplicação de instrumento de desempenho escolar com norma brasileira para a faixa de 6 a 11 anos, com parecer favorável do SATEPSI.<br>Os instrumentos foram escolhidos em função da demanda e da faixa etária da avaliada.</p></div>
+    <div class="etapa" id="et1-3">
+      <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
+      <p class="et-q">Qual elemento torna este procedimento replicável?</p>
+      <div class="ops" id="ops3"></div>
+      <div class="fb" id="fb3"><span class="rot" id="rot3"></span><span id="fbtx3"></span></div>
+      <button type="button" class="refazer" id="rf3" onclick="REFAZER(3)">↻ Responder novamente</button>
+    </div>
+    <div class="etapa bloq" id="et2-3">
+      <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
+      <div class="demo">Modelo: <i>Cinco encontros, de 10/03 a 04/04, totalizando 300 minutos. Instrumentos: entrevista com a mãe, entrevista com a professora, observação em duas sessões e teste de desempenho escolar com norma para 6–11 anos, aprovado pelo SATEPSI.</i></div>
+    </div>
+    <div class="etapa bloq" id="et3-3">
+      <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
+      <div class="conc">O procedimento é o relato do que foi feito, e precisa permitir que outro profissional <b>repita o caminho</b>. Por isso exige quatro informações: quantos encontros, quanto tempo total, em que local e com quais instrumentos. A escolha dos instrumentos também deve ser justificada pela demanda e pela faixa etária. Frases como “foram realizadas entrevistas e testes” não informam nada: servem para qualquer laudo e não permitem verificar se o trabalho foi suficiente para sustentar a análise.</div>
+      <div class="chips"><span class="chip">Res. CFP 06/2019</span><span class="chip">T02</span></div>
+    </div>
+  </div>
 </div>
 <div class="tr ok" id="tr4">
   <div class="tr-cab"><span class="tr-n">4</span><span class="tr-t">4. Análise</span><span class="tr-top">T11</span></div>
   <p class="tr-txt"><b>4. Análise.</b><br>O desempenho em leitura situa-se abaixo do esperado para a idade e a escolaridade, com percentil 12 no instrumento aplicado. O prejuízo concentra-se em tarefas de decodificação; a compreensão oral permanece adequada.<br>Observou-se, nas duas sessões, atenção sustentada preservada em atividades de interesse e dispersão apenas nas tarefas de leitura. Esse padrão converge com o relato da professora.<br>A restrição de sono foi investigada e afastada como explicação principal. Não se observou indicativo de prejuízo intelectual global.</p>
-  <button type="button" class="vb" id="vb4" onclick="ABRIR('L0',4)"><span class="n">?</span> Verificar este trecho</button>
+  <button type="button" class="vb" id="vb4" onclick="ABRIR(4)"><span class="n">?</span> Verificar este trecho</button>
+  <div class="painel" id="pn4">
+    <div class="pn-cab"><span class="pn-tit">Verificação · 4. Análise</span><button type="button" class="pn-x" onclick="FECHAR(4)" aria-label="Fechar">✕</button></div>
+    <div class="ctx"><span class="ctx-lb">O trecho em análise</span><p class="ctx-tx"><b>4. Análise.</b><br>O desempenho em leitura situa-se abaixo do esperado para a idade e a escolaridade, com percentil 12 no instrumento aplicado. O prejuízo concentra-se em tarefas de decodificação; a compreensão oral permanece adequada.<br>Observou-se, nas duas sessões, atenção sustentada preservada em atividades de interesse e dispersão apenas nas tarefas de leitura. Esse padrão converge com o relato da professora.<br>A restrição de sono foi investigada e afastada como explicação principal. Não se observou indicativo de prejuízo intelectual global.</p></div>
+    <div class="etapa" id="et1-4">
+      <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
+      <p class="et-q">O que esta análise faz que um laudo ruim não faz?</p>
+      <div class="ops" id="ops4"></div>
+      <div class="fb" id="fb4"><span class="rot" id="rot4"></span><span id="fbtx4"></span></div>
+      <button type="button" class="refazer" id="rf4" onclick="REFAZER(4)">↻ Responder novamente</button>
+    </div>
+    <div class="etapa bloq" id="et2-4">
+      <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
+      <div class="demo">Modelo: <i>O desempenho situa-se no percentil 12. O prejuízo concentra-se em decodificação; a compreensão oral está preservada. A restrição de sono foi investigada e afastada.</i></div>
+    </div>
+    <div class="etapa bloq" id="et3-4">
+      <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
+      <div class="conc">O laudo tem seis itens na ordem definida pelo art. 13: identificação, descrição da demanda, procedimento, análise, conclusão e referências. A <b>análise</b> é o item que liga o dado à conclusão — sem ela, o leitor não consegue verificar o raciocínio, e a conclusão vira afirmação gratuita. A forma de redação também é norma: o art. 6 §4 exige impessoalidade e terceira pessoa, por isso “na minha avaliação” é falha técnica, não teórica. Inventar seções que não existem (“Resultados”, “Considerações”) também quebra a estrutura.</div>
+      <div class="chips"><span class="chip">Res. CFP 06/2019</span><span class="chip">T11</span></div>
+    </div>
+  </div>
 </div>
 <div class="tr ok" id="tr5">
   <div class="tr-cab"><span class="tr-n">5</span><span class="tr-t">5. Conclusão</span><span class="tr-top">E01</span></div>
   <p class="tr-txt"><b>5. Conclusão.</b><br>Os dados são compatíveis com dificuldade específica em leitura, de caráter provisório. O instrumento aplicado é de desempenho escolar e não substitui avaliação diagnóstica específica; por isso, não se fecha diagnóstico nosológico neste documento.<br>Recomenda-se avaliação complementar com profissional especializado e acompanhamento pedagógico com foco em decodificação.<br>Ressalta-se que as manifestações descritas possuem natureza dinâmica, podendo ser modificadas por novas evidências e por intervenções.</p>
-  <button type="button" class="vb" id="vb5" onclick="ABRIR('L0',5)"><span class="n">?</span> Verificar este trecho</button>
+  <button type="button" class="vb" id="vb5" onclick="ABRIR(5)"><span class="n">?</span> Verificar este trecho</button>
+  <div class="painel" id="pn5">
+    <div class="pn-cab"><span class="pn-tit">Verificação · 5. Conclusão</span><button type="button" class="pn-x" onclick="FECHAR(5)" aria-label="Fechar">✕</button></div>
+    <div class="ctx"><span class="ctx-lb">O trecho em análise</span><p class="ctx-tx"><b>5. Conclusão.</b><br>Os dados são compatíveis com dificuldade específica em leitura, de caráter provisório. O instrumento aplicado é de desempenho escolar e não substitui avaliação diagnóstica específica; por isso, não se fecha diagnóstico nosológico neste documento.<br>Recomenda-se avaliação complementar com profissional especializado e acompanhamento pedagógico com foco em decodificação.<br>Ressalta-se que as manifestações descritas possuem natureza dinâmica, podendo ser modificadas por novas evidências e por intervenções.</p></div>
+    <div class="etapa" id="et1-5">
+      <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
+      <p class="et-q">Por que esta conclusão é tecnicamente superior a “confirma-se dislexia”?</p>
+      <div class="ops" id="ops5"></div>
+      <div class="fb" id="fb5"><span class="rot" id="rot5"></span><span id="fbtx5"></span></div>
+      <button type="button" class="refazer" id="rf5" onclick="REFAZER(5)">↻ Responder novamente</button>
+    </div>
+    <div class="etapa bloq" id="et2-5">
+      <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
+      <div class="demo">Modelo: <i>Os dados são compatíveis com dificuldade específica em leitura, de caráter provisório. O instrumento não substitui avaliação diagnóstica específica. Recomenda-se avaliação complementar.</i></div>
+    </div>
+    <div class="etapa bloq" id="et3-5">
+      <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
+      <div class="conc">Escore indica <b>probabilidade</b>, não certeza. Um instrumento de rastreio serve para apontar que vale investigar — não para fechar diagnóstico. A inferência nosológica exige convergência de fontes: entrevista, história, observação e instrumentos. O sinal mais claro desse erro é a contradição interna: o laudo afirma “confirma-se o diagnóstico” e, na frase seguinte, admite que o instrumento não permite confirmação. Um documento que se contradiz não sustenta a própria conclusão.</div>
+      <div class="chips"><span class="chip">Res. CFP 06/2019</span><span class="chip">E01</span></div>
+    </div>
+  </div>
 </div>
 <div class="tr ok" id="tr6">
   <div class="tr-cab"><span class="tr-n">6</span><span class="tr-t">6. Referências e fecho</span><span class="tr-top">T05</span></div>
   <p class="tr-txt"><b>6. Referências.</b><br>[Autor da área de avaliação escolar] (ano). <i>Obra de avaliação do desempenho escolar</i>. Editora.<br>Conselho Federal de Psicologia. Resolução nº 06/2019.<br>Conselho Federal de Psicologia. Resolução nº 31/2022.<br><br>O conteúdo deste documento possui validade de 2 anos, considerando a natureza dinâmica do desenvolvimento infantil e a necessidade de atualização das informações escolares.<br>Documento sigiloso, destinado exclusivamente à finalidade descrita na identificação.<br>[Município], [data].<br>[Nome completo] — CRP [número]. Assinatura e carimbo.<br>Laudas numeradas e rubricadas.</p>
-  <button type="button" class="vb" id="vb6" onclick="ABRIR('L0',6)"><span class="n">?</span> Verificar este trecho</button>
+  <button type="button" class="vb" id="vb6" onclick="ABRIR(6)"><span class="n">?</span> Verificar este trecho</button>
+  <div class="painel" id="pn6">
+    <div class="pn-cab"><span class="pn-tit">Verificação · 6. Referências e fecho</span><button type="button" class="pn-x" onclick="FECHAR(6)" aria-label="Fechar">✕</button></div>
+    <div class="ctx"><span class="ctx-lb">O trecho em análise</span><p class="ctx-tx"><b>6. Referências.</b><br>[Autor da área de avaliação escolar] (ano). <i>Obra de avaliação do desempenho escolar</i>. Editora.<br>Conselho Federal de Psicologia. Resolução nº 06/2019.<br>Conselho Federal de Psicologia. Resolução nº 31/2022.<br><br>O conteúdo deste documento possui validade de 2 anos, considerando a natureza dinâmica do desenvolvimento infantil e a necessidade de atualização das informações escolares.<br>Documento sigiloso, destinado exclusivamente à finalidade descrita na identificação.<br>[Município], [data].<br>[Nome completo] — CRP [número]. Assinatura e carimbo.<br>Laudas numeradas e rubricadas.</p></div>
+    <div class="etapa" id="et1-6">
+      <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
+      <p class="et-q">O que este fecho reúne que um laudo incompleto omite?</p>
+      <div class="ops" id="ops6"></div>
+      <div class="fb" id="fb6"><span class="rot" id="rot6"></span><span id="fbtx6"></span></div>
+      <button type="button" class="refazer" id="rf6" onclick="REFAZER(6)">↻ Responder novamente</button>
+    </div>
+    <div class="etapa bloq" id="et2-6">
+      <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
+      <div class="demo">Modelo: <i>Referências da área. Validade de 2 anos, considerando a natureza dinâmica do desenvolvimento. Documento sigiloso. [Local], [data]. [Nome], CRP [número]. Laudas numeradas e rubricadas.</i></div>
+    </div>
+    <div class="etapa bloq" id="et3-6">
+      <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
+      <div class="conc">O prazo de validade informa <b>até quando as conclusões do documento podem ser usadas</b>, e tem endereço fixo: o último parágrafo. Não basta escrever “válido por 5 anos” — é preciso dizer a razão, que costuma ser a normatização vigente, a natureza dinâmica dos fenômenos psicológicos e a necessidade de atualização das informações. Atenção ao escopo: o art. 17 se aplica ao <b>Atestado, ao Laudo e ao Relatório</b>. Na Declaração e no Parecer, exigir prazo é inventar exigência que a norma não tem.</div>
+      <div class="chips"><span class="chip">Res. CFP 06/2019</span><span class="chip">T05</span></div>
+    </div>
+  </div>
 </div>
 </div>
 
@@ -207,109 +332,89 @@ footer.pe b{color:var(--cinza)}
   Produzido com a plataforma de IA Adapta · Assinatura Maestro Pro<br>
   Documento de estudo: casos simulados e anonimizados.</p>
 </footer>
-
-</div>
-
-<div class="modal" id="modal">
-  <div class="modal-fundo" onclick="FECHAR()"></div>
-  <div class="modal-cx">
-    <div class="modal-cab">
-      <h3 id="m-tit">Verificação</h3>
-      <button type="button" class="modal-x" onclick="FECHAR()" aria-label="Fechar">✕</button>
-    </div>
-    <div class="modal-corpo">
-      <div class="etapa">
-        <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
-        <p class="et-q" id="m-q"></p>
-        <div class="ops" id="m-ops"></div>
-        <div class="fb" id="m-fb"><span class="rot" id="m-rot"></span><span id="m-fbtx"></span></div>
-        <button type="button" class="refazer" id="m-rf" onclick="REFAZER()">↻ Responder novamente</button>
-      </div>
-      <div class="etapa">
-        <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
-        <div class="demo" id="m-demo"></div>
-      </div>
-      <div class="etapa">
-        <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
-        <div class="conc" id="m-conc"></div>
-        <div class="chips" id="m-chips"></div>
-      </div>
-    </div>
-  </div>
 </div>
 
 <script>
 (function(){
 'use strict';
-var DADOS = [{"i": 1, "t": "1. Identificação", "q": "O que torna esta identificação tecnicamente adequada?", "ops": ["Ela é curta e objetiva.", "Ela traz os cinco campos exigidos, cada um com a informação própria.", "Ela omite o nome da escola para proteger o sigilo."], "ok": 1, "fb": "Os cinco campos estão presentes e distintos: avaliado, idade, solicitante, finalidade e quem informou. A omissão do nome da escola aqui é anonimização do <b>material de estudo</b>, não requisito da norma.", "demo": "Modelo: <i>Pessoa avaliada: [nome], 9 anos. Solicitante: [escola]. Finalidade: investigar dificuldade de leitura. Informações fornecidas pela mãe e pela professora. Psicóloga: [nome] — CRP [número].</i>", "conc": "<b>Art. 13 §2</b> — a identificação exige os cinco campos. Sem nome e idade, o documento não é atribuível a um sujeito. A finalidade delimita o uso do documento e o alcance das conclusões.", "top": "T01"}, {"i": 2, "t": "2. Descrição da demanda", "q": "O que esta descrição faz corretamente?", "ops": ["Apresenta a demanda atribuindo cada relato à sua fonte, sem antecipar diagnóstico.", "Já apresenta a hipótese de dislexia para orientar a análise.", "Resume tudo em uma única frase para não alongar o documento."], "ok": 0, "fb": "Cada informação tem dono: a escola, a mãe, a professora. E nenhum diagnóstico é antecipado — a descrição da demanda <b>não é lugar de hipótese fechada</b>.", "demo": "Modelo: <i>A escola relata X desde o 2º ano. A mãe relata Y em casa. A professora descreve Z em sala. Nega-se alteração de sono e alimentação.</i>", "conc": "<b>Art. 13 §1, II</b> — a descrição da demanda registra o motivo do encaminhamento e a origem das informações. A separação por fonte permite verificar de onde veio cada afirmação.", "top": "T03"}, {"i": 3, "t": "3. Procedimento", "q": "Qual elemento torna este procedimento replicável?", "ops": ["A descrição detalhada da sala onde ocorreu.", "O número de encontros, o período, a duração total, os instrumentos e a justificativa da escolha.", "A menção ao nome do psicólogo."], "ok": 1, "fb": "Replicável significa que outro profissional consegue <b>refazer o caminho</b>. Para isso ele precisa de número, período, duração, instrumentos e a razão da escolha — todos presentes.", "demo": "Modelo: <i>Cinco encontros, de 10/03 a 04/04, totalizando 300 minutos. Instrumentos: entrevista com a mãe, entrevista com a professora, observação em duas sessões e teste de desempenho escolar com norma para 6–11 anos, aprovado pelo SATEPSI.</i>", "conc": "<b>Art. 13 §3</b> — o procedimento descreve o que foi feito. <b>T03</b> — o instrumento precisa ter faixa etária que contenha a idade. <b>T10</b> — o instrumento precisa de parecer favorável do SATEPSI.", "top": "T02"}, {"i": 4, "t": "4. Análise", "q": "O que esta análise faz que um laudo ruim não faz?", "ops": ["Apresenta o diagnóstico de dislexia com segurança.", "Descreve o dado, localiza o prejuízo, confronta fontes e controla uma hipótese concorrente.", "Evita citar números para não comprometer a conclusão."], "ok": 1, "fb": "A análise <b>descreve antes de nomear</b>, mostra onde está o prejuízo, confirma com outra fonte e <b>afasta uma explicação rival</b> (o sono). É o oposto do rótulo sem descrição.", "demo": "Modelo: <i>O desempenho situa-se no percentil 12. O prejuízo concentra-se em decodificação; a compreensão oral está preservada. A restrição de sono foi investigada e afastada.</i>", "conc": "<b>Art. 13 §5</b> — a análise se sustenta nos dados coletados. <b>E06</b> — descrição antes do rótulo. <b>E05</b> — hipóteses concorrentes precisam ser consideradas antes de afirmar causa.", "top": "T11"}, {"i": 5, "t": "5. Conclusão", "q": "Por que esta conclusão é tecnicamente superior a “confirma-se dislexia”?", "ops": ["Porque é mais curta.", "Porque declara o caráter provisório, o limite do instrumento e o encaminhamento adequado.", "Porque evita qualquer recomendação."], "ok": 1, "fb": "A conclusão diz <b>até onde o dado permite ir</b>. Declara o limite do instrumento, não fecha diagnóstico e ainda orienta o próximo passo. Fechar diagnóstico aqui seria salto inferencial.", "demo": "Modelo: <i>Os dados são compatíveis com dificuldade específica em leitura, de caráter provisório. O instrumento não substitui avaliação diagnóstica específica. Recomenda-se avaliação complementar.</i>", "conc": "<b>E01</b> — conclusão fechada sobre dado probabilístico é erro de inferência. <b>Art. 13 §5, III</b> — a conclusão deve ser sustentada pelos dados. A declaração de limite é marca de rigor, não de fraqueza.", "top": "E01"}, {"i": 6, "t": "6. Referências e fecho", "q": "O que este fecho reúne que um laudo incompleto omite?", "ops": ["Apenas a assinatura do psicólogo.", "Referências da área, validade com a razão declarada, sigilo, CRP e rubrica.", "Somente o prazo de validade."], "ok": 1, "fb": "O fecho resolve cinco exigências de uma vez: <b>referência pertinente</b>, <b>validade justificada</b>, <b>sigilo declarado</b>, <b>CRP</b> e <b>rubrica</b>. A omissão de qualquer uma já seria falha formal.", "demo": "Modelo: <i>Referências da área. Validade de 2 anos, considerando a natureza dinâmica do desenvolvimento. Documento sigiloso. [Local], [data]. [Nome], CRP [número]. Laudas numeradas e rubricadas.</i>", "conc": "<b>Art. 17</b> — validade no último parágrafo, com a razão. <b>Art. 5 §8</b> — laudas numeradas e rubricadas. <b>Art. 16 §1</b> — protocolo com assinatura. <b>T07</b> — referência da área.", "top": "T05"}];
-var atual = null, vistos = {};
+var DADOS = [{"i": 1, "ops": ["Ela é curta e objetiva.", "Ela traz os cinco incisos do art. 13 §2: título, nome da atendida, solicitante, finalidade e autora com CRP.", "Ela omite o nome da escola para proteger o sigilo."], "ok": 1, "fb": "Os <b>cinco incisos do art. 13 §2</b> estão presentes: título (I), nome completo da atendida (II), solicitante especificado (III), finalidade (IV) e autora com CRP (V). A idade entra como informação sociodemográfica dentro do inciso II — não é inciso próprio."}, {"i": 2, "ops": ["Apresenta a demanda atribuindo cada relato à sua fonte, sem antecipar diagnóstico.", "Já apresenta a hipótese de dislexia para orientar a análise.", "Resume tudo em uma única frase para não alongar o documento."], "ok": 0, "fb": "Cada informação tem dono: a escola, a mãe, a professora. E nenhum diagnóstico é antecipado — a descrição da demanda <b>não é lugar de hipótese fechada</b>."}, {"i": 3, "ops": ["A descrição detalhada da sala onde ocorreu.", "O número de encontros, o período, a duração total, os instrumentos e a justificativa da escolha.", "A menção ao nome do psicólogo."], "ok": 1, "fb": "Replicável significa que outro profissional consegue <b>refazer o caminho</b>. Para isso ele precisa de número, período, duração, instrumentos e a razão da escolha — todos presentes."}, {"i": 4, "ops": ["Apresenta o diagnóstico de dislexia com segurança.", "Descreve o dado, localiza o prejuízo, confronta fontes e controla uma hipótese concorrente.", "Evita citar números para não comprometer a conclusão."], "ok": 1, "fb": "A análise <b>descreve antes de nomear</b>, mostra onde está o prejuízo, confirma com outra fonte e <b>afasta uma explicação rival</b> (o sono). É o oposto do rótulo sem descrição."}, {"i": 5, "ops": ["Porque é mais curta.", "Porque declara o caráter provisório, o limite do instrumento e o encaminhamento adequado.", "Porque evita qualquer recomendação."], "ok": 1, "fb": "A conclusão diz <b>até onde o dado permite ir</b>. Declara o limite do instrumento, não fecha diagnóstico e ainda orienta o próximo passo. Fechar diagnóstico aqui seria salto inferencial."}, {"i": 6, "ops": ["Apenas a assinatura do psicólogo.", "Referências da área, validade com a razão declarada, sigilo, CRP e rubrica.", "Somente o prazo de validade."], "ok": 1, "fb": "O fecho resolve cinco exigências de uma vez: <b>referência pertinente</b>, <b>validade justificada</b>, <b>sigilo declarado</b>, <b>CRP</b> e <b>rubrica</b>. A omissão de qualquer uma já seria falha formal."}];
+var TOTAL = 6;
+var vistos = {}, abertos = {};
 
-window.ABRIR = function(lid, i){
+function salvar(){
+  try{ sessionStorage.setItem('voltaLaudos', '1'); }catch(e){}
+}
+window.salvarVolta = salvar;
+
+window.ABRIR = function(i){
+  var pn = document.getElementById('pn'+i);
+  if(!pn) return;
+  if(abertos[i]){ FECHAR(i); return; }
+  pn.classList.add('on');
+  abertos[i] = 1;
   var d = DADOS[i-1];
-  if(!d) return;
-  atual = d;
-  document.getElementById('m-tit').textContent = d.t + '  ·  ' + d.top;
-  document.getElementById('m-q').innerHTML = d.q;
-  var ops = document.getElementById('m-ops');
-  ops.innerHTML = '';
-  var letras = ['A','B','C'];
-  d.ops.forEach(function(o, k){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.innerHTML = '<span class="lt">'+letras[k]+'</span><span>'+o+'</span>';
-    b.onclick = function(){ RESP(k); };
-    ops.appendChild(b);
-  });
-  var fb = document.getElementById('m-fb');
-  fb.className = 'fb';
-  document.getElementById('m-rf').classList.remove('on');
-  Array.prototype.forEach.call(ops.children, function(b){ b.disabled = false; b.classList.remove('ok','no'); });
-  document.getElementById('m-demo').innerHTML = d.demo;
-  document.getElementById('m-conc').innerHTML = d.conc;
-  document.getElementById('m-chips').innerHTML = '<span class="chip">'+d.top+'</span><span class="chip">Res. CFP 06/2019</span><span class="chip">Res. CFP 31/2022</span>';
-  document.getElementById('modal').classList.add('on');
-  document.body.style.overflow = 'hidden';
+  var ops = document.getElementById('ops'+i);
+  if(ops.children.length === 0){
+    var letras = ['A','B','C'];
+    d.ops.forEach(function(o, k){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span class="lt">'+letras[k]+'</span><span>'+o+'</span>';
+      b.onclick = function(){ RESP(i, k); };
+      ops.appendChild(b);
+    });
+  }
 };
 
-window.FECHAR = function(){
-  document.getElementById('modal').classList.remove('on');
-  document.body.style.overflow = '';
+window.FECHAR = function(i){
+  var pn = document.getElementById('pn'+i);
+  if(pn) pn.classList.remove('on');
+  delete abertos[i];
 };
 
-window.RESP = function(k){
-  if(!atual) return;
-  var ops = document.getElementById('m-ops');
-  var acertou = (k === atual.ok);
+window.RESP = function(i, k){
+  var d = DADOS[i-1];
+  var ops = document.getElementById('ops'+i);
+  var acertou = (k === d.ok);
   Array.prototype.forEach.call(ops.children, function(b, idx){
     b.disabled = true;
     if(idx === k) b.classList.add(acertou ? 'ok' : 'no');
-    if(!acertou && idx === atual.ok) b.classList.add('ok');
+    if(!acertou && idx === d.ok) b.classList.add('ok');
   });
-  var fb = document.getElementById('m-fb');
+  var fb = document.getElementById('fb'+i);
   fb.className = 'fb on ' + (acertou ? 'ok' : 'no');
-  document.getElementById('m-rot').textContent = acertou ? '✓ Correto' : '✗ Não é essa';
-  document.getElementById('m-fbtx').innerHTML = atual.fb;
-  document.getElementById('m-rf').classList.add('on');
-  if(!vistos[atual.i]){
-    vistos[atual.i] = 1;
+  document.getElementById('rot'+i).textContent = acertou ? '✓ Correto' : '✗ Não é essa';
+  document.getElementById('fbtx'+i).innerHTML = d.fb;
+  document.getElementById('rf'+i).classList.add('on');
+  // libera etapas 2 e 3
+  document.getElementById('et2-'+i).classList.remove('bloq');
+  document.getElementById('et3-'+i).classList.remove('bloq');
+  if(!vistos[i]){
+    vistos[i] = 1;
     var n = Object.keys(vistos).length;
     document.getElementById('pf').textContent = n;
     document.getElementById('pb').style.width = Math.round(n/TOTAL*100)+'%';
-    var vb = document.getElementById('vb'+atual.i);
+    var vb = document.getElementById('vb'+i);
     if(vb) vb.classList.add('visto');
   }
 };
 
-window.REFAZER = function(){
-  if(!atual) return;
-  var ops = document.getElementById('m-ops');
-  Array.prototype.forEach.call(ops.children, function(b){ b.disabled = false; b.classList.remove('ok','no'); });
-  document.getElementById('m-fb').className = 'fb';
-  document.getElementById('m-rf').classList.remove('on');
+window.REFAZER = function(i){
+  var ops = document.getElementById('ops'+i);
+  Array.prototype.forEach.call(ops.children, function(b){ b.disabled=false; b.classList.remove('ok','no'); });
+  document.getElementById('fb'+i).className = 'fb';
+  document.getElementById('rf'+i).classList.remove('on');
+  document.getElementById('et2-'+i).classList.add('bloq');
+  document.getElementById('et3-'+i).classList.add('bloq');
 };
 
-var TOTAL = 6;
-document.addEventListener('keydown', function(e){ if(e.key === 'Escape') FECHAR(); });
+document.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('pt').textContent = TOTAL;
+  // ao sair, guarda que voltamos para a secao de laudos
+  Array.prototype.forEach.call(document.querySelectorAll('.volta'), function(a){
+    a.addEventListener('click', salvar);
+  });
+});
 })();
 </script>
 </body>
