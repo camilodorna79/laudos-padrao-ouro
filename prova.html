@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova de Amanhã · 5 Erros Técnicos + 5 Erros Teóricos · Guia Padrão Ouro</title>
+<meta name="description" content="Guia de prova: como distinguir e encontrar 5 erros técnicos e 5 erros teóricos num laudo psicológico. 24 padrões, os três laudos mapeados, quatro laudos novos e simulado de classificação.">
+<style>
+:root{
+  --tinta:#1c1917; --texto:#292524; --cinza:#57534e; --suave:#78716c;
+  --borda:#e7e5e4; --fundo:#fafaf9; --branco:#fff;
+  --tec:#0f766e; --tec-bg:#f0fdfa; --tec-ln:#99f6e4;
+  --teo:#9a3412; --teo-bg:#fff7ed; --teo-ln:#fed7aa;
+  --ok:#15803d; --no:#b91c1c;
+  --raio:12px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--fundo);color:var(--texto);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  font-size:18px;line-height:1.68;-webkit-text-size-adjust:100%;
+}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 80px}
+
+/* ---------- topo ---------- */
+header.topo{background:#fff;border-bottom:1px solid var(--borda);padding:34px 0 30px}
+header.topo .wrap{padding-bottom:0}
+.selo{display:inline-block;background:#f5f5f4;color:var(--cinza);border:1px solid var(--borda);
+  border-radius:20px;padding:5px 13px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:16px 0 0;font-size:clamp(28px,5vw,42px);line-height:1.12;letter-spacing:-.02em;color:var(--tinta)}
+h1 em{font-style:normal;color:var(--teo)}
+.sub{margin:14px 0 0;font-size:19px;color:var(--cinza);line-height:1.5;max-width:640px}
+.meta{margin:18px 0 0;font-size:15px;color:var(--suave);line-height:1.5}
+
+/* ---------- a forma da prova ---------- */
+.forma{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:30px 0 0}
+.forma-c{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:20px 18px;text-align:center}
+.forma-c .n{display:block;font-size:40px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.forma-c.tec .n{color:var(--tec)}
+.forma-c.teo .n{color:var(--teo)}
+.forma-c .lb{display:block;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;margin:8px 0 0;color:var(--cinza)}
+.forma-x{font-size:22px;color:#a8a29e;font-weight:800}
+@media (max-width:520px){
+  .forma{grid-template-columns:1fr;gap:10px}
+  .forma-x{transform:rotate(90deg);text-align:center;font-size:18px}
+}
+
+/* ---------- a regra de ouro ---------- */
+.regra{margin:34px 0 0;border:1px solid var(--borda);border-radius:16px;overflow:hidden;background:#fff}
+.regra-cab{background:#1c1917;color:#fff;padding:18px 22px}
+.regra-cab h2{margin:0;font-size:20px;line-height:1.3;color:#fff}
+.regra-corpo{padding:22px}
+.regra-par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.regra-l{border-radius:12px;padding:18px 18px 16px;border:1px solid}
+.regra-l.tec{background:var(--tec-bg);border-color:var(--tec-ln)}
+.regra-l.teo{background:var(--teo-bg);border-color:var(--teo-ln)}
+.regra-l h3{margin:0 0 8px;font-size:17px;letter-spacing:.03em;text-transform:uppercase}
+.regra-l.tec h3{color:var(--tec)}
+.regra-l.teo h3{color:var(--teo)}
+.regra-l p{margin:0;font-size:16px;line-height:1.55;color:var(--texto)}
+.regra-l .fm{margin:11px 0 0;font-size:15px;font-weight:800;color:var(--cinza);line-height:1.45}
+@media (max-width:640px){.regra-par{grid-template-columns:1fr}}
+.regra-teste{margin:18px 0 0;padding:16px 18px;background:#fafaf9;border-left:3px solid #a8a29e;border-radius:8px;font-size:16px;line-height:1.55}
+.regra-teste b{color:var(--tinta)}
+
+/* ---------- seções ---------- */
+section.parte{margin:56px 0 0}
+.parte-num{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.parte-num .c{flex-shrink:0;width:34px;height:34px;border-radius:9px;background:#1c1917;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+.parte-num span{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--suave)}
+h2.parte-t{margin:0;font-size:clamp(23px,4vw,31px);line-height:1.2;letter-spacing:-.01em;color:var(--tinta)}
+.parte-sub{margin:10px 0 0;font-size:17px;color:var(--cinza);line-height:1.6;max-width:660px}
+
+/* ---------- detector ---------- */
+.det{display:flex;flex-direction:column;gap:10px;margin:26px 0 0}
+.det-p{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--borda);
+  border-radius:12px;padding:16px 18px}
+.det-n{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#1c1917;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.det-tx{min-width:0}
+.det-tx b{display:block;font-size:17px;color:var(--tinta);line-height:1.35;margin:0 0 3px}
+.det-tx span{display:block;font-size:16px;color:var(--cinza);line-height:1.5}
+.det-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.07em;padding:2px 8px;
+  border-radius:20px;margin-left:7px;vertical-align:2px;text-transform:uppercase}
+.det-tag.tec{background:var(--tec-bg);color:var(--tec);border:1px solid var(--tec-ln)}
+.det-tag.teo{background:var(--teo-bg);color:var(--teo);border:1px solid var(--teo-ln)}
+
+/* ---------- padrões ---------- */
+.pad{margin:22px 0 0;background:#fff;border:1px solid var(--borda);border-radius:14px;overflow:hidden}
+.pad.tec{border-left:4px solid var(--tec)}
+.pad.teo{border-left:4px solid var(--teo)}
+.pad-cab{display:flex;align-items:flex-start;gap:13px;padding:18px 20px 15px;border-bottom:1px solid #f5f5f4}
+.pad-em{flex-shrink:0;width:38px;height:38px;border-radius:10px;display:inline-flex;align-items:center;
+  justify-content:center;font-size:20px;line-height:1}
+.pad.tec .pad-em{background:var(--tec-bg);border:1px solid var(--tec-ln)}
+.pad.teo .pad-em{background:var(--teo-bg);border:1px solid var(--teo-ln)}
+.pad-id{min-width:0;flex:1}
+.pad-cod{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;padding:2px 8px;
+  border-radius:6px;margin:0 0 6px}
+.pad.tec .pad-cod{background:var(--tec);color:#fff}
+.pad.teo .pad-cod{background:var(--teo);color:#fff}
+.pad-id h3{margin:0;font-size:19px;line-height:1.28;color:var(--tinta)}
+.pad-corpo{padding:16px 20px 18px}
+.pad-l{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #f5f5f4;font-size:16px;line-height:1.55}
+.pad-l:last-of-type{border-bottom:0}
+.pad-l .k{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--suave);padding-top:3px}
+.pad-l .v{color:var(--texto);min-width:0}
+.pad-l .v b{color:var(--tinta)}
+.pad-ex{margin:12px 0 0;padding:13px 15px;border-radius:9px;background:#fafaf9;border-left:3px solid #a8a29e;font-size:16px;line-height:1.55}
+.pad-ex .rot{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--suave);margin:0 0 4px}
+.pad-ex.real{border-left-color:#57534e}
+.pad-ex.novo{border-left-color:var(--teo)}
+.pad-fonte{margin:11px 0 0;font-size:14px;color:var(--suave);line-height:1.5}
+@media (max-width:560px){
+  .pad-l{grid-template-columns:1fr;gap:2px}
+  .pad-l .k{padding-top:0}
+}
+
+/* ---------- check do padrão (Skinner) ---------- */
+.chk{margin:12px 0 0;padding:14px 16px;background:#fff;border:1px solid var(--borda);border-radius:10px}
+.chk-q{font-size:16px;font-weight:700;color:var(--tinta);margin:0 0 10px;line-height:1.45}
+.chk-bs{display:flex;flex-direction:column;gap:7px}
+.chk-bs button{font:inherit;font-size:16px;text-align:left;padding:11px 14px;border-radius:9px;
+  border:1px solid var(--borda);background:#fafaf9;color:var(--texto);cursor:pointer;line-height:1.4}
+.chk-bs button:hover{border-color:#a8a29e}
+.chk-bs button.ok{border-color:var(--ok);background:#f0fdf4;font-weight:700}
+.chk-bs button.no{border-color:var(--no);background:#fef2f2}
+.chk-fb{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--cinza);display:none;padding:10px 12px;
+  background:#fafaf9;border-radius:8px;border-left:3px solid var(--ok)}
+.chk-fb.show{display:block}
+.chk-fb b{color:var(--tinta)}
+
+/* ---------- laudos novos ---------- */
+.lds{display:flex;flex-direction:column;gap:12px;margin:24px 0 0}
+.laudo{background:#fff;border:1px solid var(--borda);border-radius:13px;overflow:hidden}
+.laudo summary{display:flex;align-items:center;gap:14px;padding:17px 19px;cursor:pointer;list-style:none}
+.laudo summary::-webkit-details-marker{display:none}
+.laudo[open] summary{border-bottom:1px solid #f5f5f4}
+.ld-em{flex-shrink:0;width:40px;height:40px;border-radius:11px;background:#fafaf9;border:1px solid var(--borda);
+  display:inline-flex;align-items:center;justify-content:center;font-size:20px}
+.ld-tx{flex:1;min-width:0}
+.ld-tx b{display:block;font-size:17px;color:var(--tinta);line-height:1.3}
+.ld-tx span{display:block;font-size:14px;color:var(--suave);line-height:1.4;margin-top:2px}
+.ld-n{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#1c1917;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.ld-corpo{padding:16px 19px 19px}
+.ld-desc{margin:0 0 14px;font-size:16px;color:var(--cinza);line-height:1.6;padding:12px 14px;
+  background:#fafaf9;border-radius:9px;border-left:3px solid #a8a29e}
+.ld-lista{margin:0;padding:0;list-style:none;counter-reset:l}
+.ld-lista li{counter-increment:l;position:relative;padding:11px 0 11px 0;border-bottom:1px solid #f5f5f4;
+  font-size:16px;line-height:1.55;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.ld-lista li:last-child{border-bottom:0}
+.ld-lista li:before{content:counter(l);flex-shrink:0;width:22px;height:22px;border-radius:50%;
+  background:#1c1917;color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;
+  justify-content:center;margin-top:2px}
+.lc{flex-shrink:0;font-size:11px;font-weight:800;letter-spacing:.07em;padding:2px 7px;border-radius:5px;margin-top:3px}
+.lc.tec{background:var(--tec);color:#fff}
+.lc.teo{background:var(--teo);color:#fff}
+.lcd{flex-shrink:0;font-size:12px;font-weight:800;color:var(--suave);margin-top:4px;letter-spacing:.05em}
+.ld-nota{margin:14px 0 0;font-size:15px;color:var(--cinza);line-height:1.55;padding:11px 13px;
+  background:#f0fdf4;border-radius:9px;border-left:3px solid var(--ok)}
+.ld-nota b{color:#166534}
+
+
+.placar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 0;padding:15px 18px;
+  background:#1c1917;border-radius:12px;color:#fff}
+.pi{display:flex;flex-direction:column;line-height:1.2}
+.pi b{font-size:21px;font-weight:800}
+.pi span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#a8a29e;margin-top:2px}
+.placar button{margin-left:auto;font:inherit;font-size:14px;font-weight:700;padding:9px 15px;
+  border-radius:8px;border:1px solid #57534e;background:transparent;color:#e7e5e4;cursor:pointer}
+.placar button:hover{background:#292524}
+@media (max-width:480px){.placar button{margin-left:0;width:100%}}
+
+
+/* ---------- vespera ---------- */
+.k30{display:flex;flex-direction:column;gap:9px;margin:22px 0 0}
+.k30-l{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--borda);
+  border-radius:11px;padding:14px 16px;font-size:16px;line-height:1.5}
+.k30-l b{color:var(--tinta)}
+.k30-n{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#1c1917;color:#fff;
+  font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.sub-t{margin:34px 0 0;font-size:19px;color:var(--tinta)}
+.peg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 0}
+.peg-l{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--borda);
+  border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.45;color:var(--cinza)}
+.peg-l b{color:var(--tinta)}
+.peg-l .x{flex-shrink:0;color:var(--no);font-weight:800;font-size:15px}
+@media (max-width:640px){.peg{grid-template-columns:1fr}}
+
+/* ---------- referencias ---------- */
+.refs{margin:20px 0 0;background:#fff;border:1px solid var(--borda);border-radius:12px;padding:18px 20px}
+.refs p{margin:0 0 11px;font-size:16px;line-height:1.6;color:var(--texto);padding-left:14px;
+  border-left:2px solid #e7e5e4}
+.refs p:last-child{margin-bottom:0}
+.refs b{color:var(--tinta)}
+.aviso-etica{margin:22px 0 0;padding:16px 18px;background:#fafaf9;border:1px solid var(--borda);
+  border-radius:11px;font-size:15px;line-height:1.6;color:var(--cinza)}
+.aviso-etica b{color:var(--tinta)}
+.aviso-etica a{color:var(--teo);font-weight:700}
+
+/* ---------- rodape ---------- */
+footer.pe{margin:48px 0 0;padding:0 0 44px;border-top:1px solid var(--borda)}
+.pe-adapta{display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap;
+  background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:20px 22px;margin:26px 0}
+.pe-tx{flex:1 1 300px;min-width:0}
+.pe-tx h4{margin:0 0 6px;font-size:18px;color:#166534;line-height:1.3}
+.pe-tx p{margin:0;font-size:15px;color:#3f6212;line-height:1.5}
+.pe-cta{flex-shrink:0;display:inline-block;background:#15803d;color:#fff;text-decoration:none;
+  font-weight:800;font-size:16px;padding:15px 22px;border-radius:11px;line-height:1.3;text-align:center}
+.pe-cta:hover{background:#166534}
+.pe-base p{margin:0 0 4px;font-size:15px;color:var(--cinza);line-height:1.55}
+.pe-base p b{color:var(--tinta)}
+.pe-base .fina{font-size:13px;color:var(--suave)}
+@media (max-width:520px){
+  .pe-adapta{flex-direction:column;align-items:stretch;padding:18px}
+  .pe-tx{flex:1 1 auto}
+  .pe-cta{text-align:center}
+}
+
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <span class="selo">Prova de amanhã · Medidas 2</span>
+    <h1>5 erros <em>técnicos</em> + 5 erros <em>teóricos</em><br>como encontrar os dez</h1>
+    <p class="sub">Um laudo ruim vai ser apresentado. Você tem de apontar cinco falhas de execução e cinco falhas de conceito — e mostrar onde cada uma está. Este guia treina exatamente essa separação.</p>
+    <p class="meta">24 padrões de erro · 3 laudos mapeados · 4 laudos novos · simulado de classificação · funciona offline</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="forma">
+  <div class="forma-c tec"><span class="n">5</span><span class="lb">Erros técnicos</span></div>
+  <div class="forma-x">+</div>
+  <div class="forma-c teo"><span class="n">5</span><span class="lb">Erros teóricos</span></div>
+</div>
+
+<div class="regra">
+  <div class="regra-cab">
+    <h2>A regra de ouro: a pergunta que separa os dois</h2>
+  </div>
+  <div class="regra-corpo">
+    <div class="regra-par">
+      <div class="regra-l tec">
+        <h3>🔬 Técnico</h3>
+        <p>Falha no <b>como foi feito</b>: o instrumento, a norma, o procedimento, a forma do documento, a ética formal.</p>
+        <p class="fm">Pergunte: “isto foi executado errado?”</p>
+      </div>
+      <div class="regra-l teo">
+        <h3>🧠 Teórico</h3>
+        <p>Falha no <b>que se afirmou sobre o fenômeno</b>: conceito de psicologia mal aplicado, teoria do desenvolvimento, psicometria conceitual, nosologia.</p>
+        <p class="fm">Pergunte: “isto está conceitualmente errado?”</p>
+      </div>
+    </div>
+    <div class="regra-teste">
+      <b>O teste que nunca falha:</b> troque o instrumento por outro e veja se o erro some. Se sumir, era <b>técnico</b> (dependia da execução). Se continuar errado mesmo com o instrumento certo, era <b>teórico</b> (o conceito estava errado).<br><br>
+      Exemplo: “aplicou WISC-IV num adulto” — troque pelo WAIS e o erro desaparece → <b>técnico</b>. “Disse que vocabulário alto indica inteligência fluida” — troque o teste e a frase continua errada → <b>teórico</b>.
+    </div>
+  </div>
+</div>
+
+<section class="parte" id="detector">
+  <div class="parte-num"><span class="c">1</span><span>Parte um</span></div>
+  <h2 class="parte-t">O detector: dez perguntas na ordem certa</h2>
+  <p class="parte-sub">Leia o laudo uma vez inteiro sem marcar nada. Depois volte com esta lista. Cada pergunta que responde “não” é um erro candidato — e a marcação TEC/TEO já vem indicada.</p>
+
+  <div class="det">
+    <div class="det-p"><span class="det-n">1</span><div class="det-tx"><b>Tem os cinco campos de identificação?<span class="det-tag tec">TEC</span></b><span>Nome, idade/data de nascimento, solicitante, finalidade, quem informou. Se um vem repetido ou vazio, é falha formal.</span></div></div>
+    <div class="det-p"><span class="det-n">2</span><div class="det-tx"><b>Diz quantos encontros, quanto tempo, onde e com que instrumentos?<span class="det-tag tec">TEC</span></b><span>Procedimento sem número e sem duração não é replicável — e o art. 13 §3 exige.</span></div></div>
+    <div class="det-p"><span class="det-n">3</span><div class="det-tx"><b>Cada instrumento cabe na idade, na escolaridade e na norma declarada?<span class="det-tag tec">TEC</span></b><span>Teste infantil em adulto, norma de outra faixa, instrumento fora do SATEPSI.</span></div></div>
+    <div class="det-p"><span class="det-n">4</span><div class="det-tx"><b>Todo escore existe na tabela do manual?<span class="det-tag tec">TEC</span></b><span>Percentil negativo, percentil acima de 100, QI fora da faixa: número que não existe denuncia conversão refeita de cabeça.</span></div></div>
+    <div class="det-p"><span class="det-n">5</span><div class="det-tx"><b>Há prazo de validade no último parágrafo, com a razão?<span class="det-tag tec">TEC</span></b><span>Só para Atestado, Laudo e Relatório. Prazo sem justificativa também é falha.</span></div></div>
+    <div class="det-p"><span class="det-n">6</span><div class="det-tx"><b>Há protocolo de entrega com assinatura de quem recebeu?<span class="det-tag tec">TEC</span></b><span>Termo assinado por terceiro não substitui o protocolo do solicitante.</span></div></div>
+    <div class="det-p"><span class="det-n">7</span><div class="det-tx"><b>As laudas estão numeradas, rubricadas e assinadas com CRP?<span class="det-tag tec">TEC</span></b><span>Documento sem essas marcas não é atribuível nem rastreável.</span></div></div>
+    <div class="det-p"><span class="det-n">8</span><div class="det-tx"><b>As referências são da área certa e cada afirmação tem fonte?<span class="det-tag tec">TEC</span></b><span>Livro de marketing sustentando conceito de psicologia é falha de sustentação.</span></div></div>
+    <div class="det-p"><span class="det-n">9</span><div class="det-tx"><b>Aparece dado pessoal de terceiro, e-mail, telefone, escola?<span class="det-tag tec">TEC</span></b><span>Sigilo é dever, não cortesia.</span></div></div>
+    <div class="det-p"><span class="det-n">10</span><div class="det-tx"><b>A conclusão decorre do que foi apresentado?<span class="det-tag teo">TEO</span></b><span>Aqui começa a parte conceitual: o salto entre dado e afirmação é erro de raciocínio, não de forma.</span></div></div>
+  </div>
+</section>
+<section class="parte" id="tecnicos">
+  <div class="parte-num"><span class="c">2</span><span>Parte dois</span></div>
+  <h2 class="parte-t">Os 12 erros técnicos</h2>
+  <p class="parte-sub">Falhas de execução. Cada um traz o que é, como deveria ser, o erro comum, o exemplo real medido nos três laudos e um laudo novo para treinar o reconhecimento.</p>
+  <div class="pad tec">
+  <div class="pad-cab">
+    <span class="pad-em">🪪</span>
+    <div class="pad-id"><span class="pad-cod">T01 · TÉCNICO</span><h3>Identificação incompleta ou falsa</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Nome do avaliado ausente, repetido, trocado ou substituído por marcador sem sentido.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Uma frase de identificação com os cinco campos: nome, idade ou data de nascimento, solicitante, finalidade e quem forneceu a informação.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Repetir o mesmo marcador em todos os campos — o documento deixa de ser atribuível a alguém.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos três laudos</span>Laudo 02, p. 1: “Nome: [nome do avaliado] (23 anos) — Data de nascimento: [nome do avaliado] — Naturalidade: [nome do avaliado]”. Três campos, um único marcador.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo A: “Paciente: J. (sexo M) — DN: ___ — Solicitante: ___” — idade nunca declarada, campo de nascimento vazio.</div>
+    <p class="pad-fonte"><b>Base:</b> Art. 13 §2, I a V (Res. CFP 06/2019)</p>
+  </div>
+</div>
+<div class="pad tec">
+  <div class="pad-cab">
+    <span class="pad-em">📋</span>
+    <div class="pad-id"><span class="pad-cod">T02 · TÉCNICO</span><h3>Procedimento sem número</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Não diz quantos encontros, quanto tempo total, em que local, nem com que instrumentos.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Quantos encontros, duração total em minutos, datas ou período, local e a lista dos instrumentos aplicados.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Escrever “foram realizadas entrevistas e aplicação de testes” sem qualquer número.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos três laudos</span>Laudo 02: “esta avaliação foi realizada em atendimentos,, cuja metodologia utilizada foi” — sem contagem, sem duração, com vírgula dupla.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo A: “Realizou-se avaliação em dois momentos” — sem minutos e sem datas.</div>
+    <p class="pad-fonte"><b>Base:</b> Art. 13 §3; art. 13 §1, III</p>
+  </div>
+</div>
+<div class="pad tec">
+  <div class="pad-cab">
+    <span class="pad-em">🎂</span>
+    <div class="pad-id"><span class="pad-cod">T03 · TÉCNICO</span><h3>Instrumento fora da faixa de idade</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Aplica teste infantil em adulto, adulto em criança, ou usa norma de faixa que não é a do avaliado.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">O instrumento e a norma escolhidos precisam ter faixa etária que contenha a idade do avaliado, declarada no texto.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Confundir a sigla da família (WISC/WAIS) e aplicar a versão infantil por familiaridade.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos três laudos</span>Laudo 02, linha 81: WISC-IV — Escala de Inteligência para Crianças de Wechsler — aplicado em avaliado de 23 anos. 50 menções no documento.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo A: “Aplicou-se o WAIS-III, faixa de 16 a 89 anos” em criança de 9 anos encaminhada pela escola.</div>
+    <p class="pad-fonte"><b>Base:</b> Art. 13 §5; Res. CFP 31/2022, art. 11</p>
+  </div>
+</div>
+<div class="pad tec">
+  <div class="pad-cab">
+    <span class="pad-em">🔢</span>
+    <div class="pad-id"><span class="pad-cod">T04 · TÉCNICO</span><h3>Escore que não existe</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Percentil negativo, percentil acima de 100, QI fora da faixa do manual, escore padrão inventado.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Todo número apresentado precisa ser rastreável a uma tabela do manual — e percentil vai de 0 a 100.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Fazer a conversão de cabeça em vez de usar a tabela e escrever sem conferir o intervalo.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos três laudos</span>Laudo 01, p. 7 (linha 306) e p. 8 (linha 330): “Percentil = -10” e “Percentil = -5”. Percentil negativo não existe em nenhuma tabela.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo B: “escore padrão 145 em escala cujo máximo é 130” — além do teto do instrumento.</div>
+    <p class="pad-fonte"><b>Base:</b> Res. CFP 31/2022, art. 11; manual do instrumento</p>
+  </div>
+</div>
+<div class="pad tec">
+  <div class="pad-cab">
+    <span class="pad-em">⏳</span>
+    <div class="pad-id"><span class="pad-cod">T05 · TÉCNICO</span><h3>Validade ausente ou sem razão</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">O documento não traz prazo de validade, ou traz um prazo solto sem explicar de onde veio.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">No último parágrafo: o prazo e a razão dele (norma vigente, natureza dinâmica, necessidade de atualização).</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Escrever “válido por 5 anos” sem norma que sustente, ou omitir o prazo por completo.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos três laudos</span>Laudo 02: nenhuma indicação de prazo de validade em todo o documento.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo A: “Validade: indeterminada” — a ausência do requisito com outro nome.</div>
+    <p class="pad-fonte"><b>Base:</b> Art. 17, §1 e §2 — vale para Atestado, Laudo e Relatório</p>
+  </div>
+</div>
+<div class="pad tec">
+  <div class="pad-cab">
+    <span class="pad-em">✍️</span>
+    <div class="pad-id"><span class="pad-cod">T06 · TÉCNICO</span><h3>Protocolo e assinatura irregulares</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Entrega sem protocolo, termo assinado por terceiro em nome do solicitante, documento sem CRP ou sem rubrica.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Protocolo de entrega com assinatura de quem recebeu, mais assinatura do psicólogo com CRP.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Aceitar que os pais assinem “ciente” no lugar do solicitante e considerar isso protocolo.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos três laudos</span>Laudo 01, seção 9: termo de entrega assinado pelos pais, três cópias, sem protocolo do solicitante.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo B: laudas numeradas, nenhuma rubricada, assinatura final sem número de CRP.</div>
+    <p class="pad-fonte"><b>Base:</b> Art. 16 §1; art. 5 §8</p>
+  </div>
+</div>
+<div class="pad tec">
+  <div class="pad-cab">
+    <span class="pad-em">📚</span>
+    <div class="pad-id"><span class="pad-cod">T07 · TÉCNICO</span><h3>Referência de área errada</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Sustentar conceito de psicologia com bibliografia de outra área, ou citar autor que não trata do tema.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Cada afirmação conceitual ancorada em referência da própria área, com autor, ano e página.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Citar livro de marketing para definir percepção, ou manual genérico para sustentar diagnóstico.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos três laudos</span>Laudo 01, linhas 211 e 629: Lamb, Hair & McDaniel (2012), livro de Marketing, definindo percepção — 3 menções.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo C: “conforme Kotler (2017), a atenção é seletiva” — marketing sustentando função cognitiva.</div>
+    <p class="pad-fonte"><b>Base:</b> Art. 13 §1, VI; art. 13 §5, III</p>
+  </div>
+</div>
+<div class="pad tec">
+  <div class="pad-cab">
+    <span class="pad-em">🔒</span>
+    <div class="pad-id"><span class="pad-cod">T08 · TÉCNICO</span><h3>Dado pessoal e sigilo</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">E-mail, telefone, endereço, escola, nome de terceiro ou de instituição no corpo do laudo.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Nenhum identificador além do necessário; casos ilustrativos anonimizados; sigilo declarado.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Anexar contato do avaliado “para retorno” dentro do documento técnico.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos três laudos</span>Laudo 01, seção 8: e-mail e telefone pessoais da avaliada impressos no corpo do laudo.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo C: “a mãe pode ser contatada no (00) 00000-0000” — contato de terceiro no documento.</div>
+    <p class="pad-fonte"><b>Base:</b> Art. 9º e 10 do Código de Ética; art. 5 §3</p>
+  </div>
+</div>
+<div class="pad tec">
+  <div class="pad-cab">
+    <span class="pad-em">🏷️</span>
+    <div class="pad-id"><span class="pad-cod">T09 · TÉCNICO</span><h3>Modalidade de documento trocada</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Chamar de laudo o que é relatório, de relatório o que é declaração, ou produzir parecer onde cabia atestado.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">O título e a estrutura têm de corresponder a uma das cinco modalidades, com a finalidade própria dela.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Usar “laudo” como sinônimo genérico de qualquer documento psicológico.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos três laudos</span>Laudo 02: intitula-se “Laudo de Avaliação Neuropsicológica”, mas a estrutura é de relatório — sem os seis itens do art. 13.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo B: “Declaração” que, no corpo, afirma diagnóstico e prognóstico — função que a declaração não tem.</div>
+    <p class="pad-fonte"><b>Base:</b> Arts. 8 a 14; art. 9 §1</p>
+  </div>
+</div>
+<div class="pad tec">
+  <div class="pad-cab">
+    <span class="pad-em">🧪</span>
+    <div class="pad-id"><span class="pad-cod">T10 · TÉCNICO</span><h3>Instrumento sem SATEPSI ou sem norma brasileira</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Usa teste não aprovado, sem parecer favorável, ou cita norma estrangeira como se fosse brasileira.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Todo instrumento precisa constar do SATEPSI com parecer favorável, e a norma citada precisa ser a brasileira da faixa correta.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Citar “norma americana” ou “padronização internacional” para um avaliado brasileiro.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos três laudos</span>Laudo 02, linha 95: VINELAND-3 e RAVLT mencionados sem norma brasileira declarada.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo C: “Rorschach pelo sistema Exner, normas norte-americanas” sem ressalva para avaliado brasileiro.</div>
+    <p class="pad-fonte"><b>Base:</b> Res. CFP 31/2022; SATEPSI</p>
+  </div>
+</div>
+<div class="pad tec">
+  <div class="pad-cab">
+    <span class="pad-em">🗂️</span>
+    <div class="pad-id"><span class="pad-cod">T11 · TÉCNICO</span><h3>Estrutura fora da ordem do art. 13</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Faltam itens, a ordem está trocada, ou há item que não existe na norma.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Os seis itens na ordem: identificação, descrição da demanda, procedimento, análise, conclusão e referências.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Começar pela conclusão, ou suprimir a análise e ir do procedimento ao resultado.</span></div>
+    <div class="pad-l"><span class="k">Inclui</span><span class="v">Redação em primeira pessoa e opinião (“na minha avaliação”) — o art. 6 §4 exige impessoalidade e terceira pessoa.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos três laudos</span>Laudo 02: salta da aplicação para o diagnóstico, sem seção de análise — a interpretação aparece misturada à conclusão.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo A: traz “6. Resultados” e “7. Considerações” — dois nomes que não correspondem a nenhum item da norma.</div>
+    <p class="pad-fonte"><b>Base:</b> Art. 13 §1, I a VI</p>
+  </div>
+</div>
+<div class="pad tec">
+  <div class="pad-cab">
+    <span class="pad-em">📄</span>
+    <div class="pad-id"><span class="pad-cod">T12 · TÉCNICO</span><h3>Lauda sem numeração nem rubrica</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Páginas soltas, sem número, sem rubrica, sem assinatura por lauda — impossível saber se faltou página.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Numeração sequencial, rubrica em cada lauda e assinatura com CRP ao final.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Numerar só a primeira página, ou rubricar apenas a última.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos três laudos</span>Só o Laudo 3 (o bom) tem numeração, validade e protocolo — os dois ruins não têm.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo B: 14 páginas numeradas, nenhuma rubricada, sem CRP na assinatura.</div>
+    <p class="pad-fonte"><b>Base:</b> Art. 5 §8</p>
+  </div>
+</div>
+</section>
+<section class="parte" id="teoricos">
+  <div class="parte-num"><span class="c">3</span><span>Parte três</span></div>
+  <h2 class="parte-t">Os 12 erros teóricos</h2>
+  <p class="parte-sub">Falhas de conceito. Aqui entra o conteúdo cumulativo do semestre: psicodiagnóstico, psicometria, teorias da inteligência, personalidade e nosologia.</p>
+  <div class="pad teo">
+  <div class="pad-cab">
+    <span class="pad-em">🎯</span>
+    <div class="pad-id"><span class="pad-cod">E01 · TEÓRICO</span><h3>Conclusão fechada sobre dado probabilístico</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Fecha diagnóstico categórico a partir de escore que só indica probabilidade, e depois reconhece o limite na mesma frase.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Conclusão como formulação provisória, com o limite normativo declarado antes da interpretação.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Fechar “TEA nível 1, CID F84.0” com base em instrumento de rastreio, e em seguida admitir que não se pode afirmar.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos laudos</span>Laudo 02, linha 495: “é considerado portador de TEA — Transtorno do espectro autista (nível 1 de suporte) CID 10: F84.0 [...] porém” — fecha e hesita na mesma frase.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo D: “confirma-se Transtorno de Ansiedade Generalizada, CID F41.1” a partir de um inventário de autorrelato.</div>
+    <p class="pad-fonte"><b>Base:</b> Art. 13 §5, III; art. 6 §4 (impessoalidade)</p>
+  </div>
+</div>
+<div class="pad teo">
+  <div class="pad-cab">
+    <span class="pad-em">🧩</span>
+    <div class="pad-id"><span class="pad-cod">E02 · TEÓRICO</span><h3>Transtorno de personalidade antes dos 18</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Diagnostica TP em adolescente ou criança, contrariando o critério de idade do DSM-5.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Descrever traços e prejuízo sem fechar TP antes dos 18; registrar a hipótese como em avaliação.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Confundir “fase do desenvolvimento” com “transtorno definitivo” e fechar o diagnóstico cedo.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos laudos</span>Não aparece nos três laudos — é erro que a banca pode plantar e que o material anterior já cobria.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo D: “adolescente de 15 anos com Transtorno de Personalidade Borderline (F60.3)”.</div>
+    <p class="pad-fonte"><b>Base:</b> DSM-5 (APA, 2013); Hutz, Bandeira & Trentini (2015), cap. 23</p>
+  </div>
+</div>
+<div class="pad teo">
+  <div class="pad-cab">
+    <span class="pad-em">⚖️</span>
+    <div class="pad-id"><span class="pad-cod">E03 · TEÓRICO</span><h3>Troca de Gf por Gc</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Trata conhecimento adquirido (vocabulário, informação geral) como inteligência fluida, ou o inverso.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Separar Gf (raciocínio em situação nova) de Gc (conhecimento cultural acumulado) e nomear qual foi medido.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Chamar vocabulário alto de “inteligência fluida elevada” — é Gc, por definição.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos laudos</span>Laudo 02 usa WISC-IV e interpreta escores verbais como capacidade de raciocínio novo.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo B: “o avaliado obteve vocabulário excepcional, indicando alta inteligência fluida”.</div>
+    <p class="pad-fonte"><b>Base:</b> Cattell & Horn; CHC; Hogan (2007), cap. 7</p>
+  </div>
+</div>
+<div class="pad teo">
+  <div class="pad-cab">
+    <span class="pad-em">🎨</span>
+    <div class="pad-id"><span class="pad-cod">E04 · TEÓRICO</span><h3>Projetiva lida como diagnóstico fechado</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Interpretar HTP, Rorschach ou desenho como prova direta de quadro psicótico, sem mediação teórica.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Interpretação projetiva como hipótese a compor com entrevista, história e demais instrumentos — nunca sozinha.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Ler “caixão” no desenho da casa e concluir quadro psicótico.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos laudos</span>Laudo 02, seção Personalidade: “A casa desenhada [...] se assemelha a um caixão [...] O sol [...] representa dor e angústia”.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo C: “no HTP, a ausência de janelas indica traço esquizoide”.</div>
+    <p class="pad-fonte"><b>Base:</b> Hutz et al. (2015), cap. 23; Res. CFP 31/2022</p>
+  </div>
+</div>
+<div class="pad teo">
+  <div class="pad-cab">
+    <span class="pad-em">📈</span>
+    <div class="pad-id"><span class="pad-cod">E05 · TEÓRICO</span><h3>Correlação tratada como causa</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Conclui que um fator causou o resultado só porque aparece junto dele.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Apontar coexistência e levantar hipótese concorrente, sem afirmar causalidade a partir de correlação.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Dizer “o TDAH causou o baixo desempenho” quando os dois apenas aparecem juntos na mesma avaliação.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos laudos</span>Laudo 02 atribui o prejuízo cognitivo ao quadro, sem excluir sono, medicação ou escolaridade.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo D: “o quadro depressivo determinou o rebaixamento de QI”.</div>
+    <p class="pad-fonte"><b>Base:</b> Hogan (2007), cap. 7; método científico aplicado à avaliação</p>
+  </div>
+</div>
+<div class="pad teo">
+  <div class="pad-cab">
+    <span class="pad-em">🏷️</span>
+    <div class="pad-id"><span class="pad-cod">E06 · TEÓRICO</span><h3>Rótulo no lugar de descrição</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Substitui a descrição do comportamento pelo nome do transtorno, sem mostrar o que foi observado.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Descrever o comportamento observado e só então nomear, se for o caso.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Escrever “comportamento borderline” em vez de descrever a oscilação e as atuações.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos laudos</span>Laudo 02 nomeia o quadro e não descreve os comportamentos que sustentariam o nome.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo A: “apresenta traços narcísicos” — sem uma única cena ou frase que mostre o traço.</div>
+    <p class="pad-fonte"><b>Base:</b> Art. 13 §5; art. 6 §4</p>
+  </div>
+</div>
+<div class="pad teo">
+  <div class="pad-cab">
+    <span class="pad-em">🧠</span>
+    <div class="pad-id"><span class="pad-cod">E07 · TEÓRICO</span><h3>Confusão entre os modelos de gravidade</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Atribui a um autor o modelo de outro: Kernberg, Kohut e Blatt têm critérios diferentes de gravidade.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Nomear o modelo usado e aplicar o critério dele: agressão (Kernberg), narcisismo (Kohut), self × relação (Blatt).</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Dizer que o PODF avalia a organização de Kohut — o PODF é de Kernberg.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos laudos</span>Base cumulativa das avaliações anteriores: pegadinha clássica de prova.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo C: “a gravidade foi estimada pelo modelo de Kohut, que mede o nível de agressividade”.</div>
+    <p class="pad-fonte"><b>Base:</b> Kernberg (1995); Kohut (1988); Blatt (2010); Hutz et al. (2015), cap. 23</p>
+  </div>
+</div>
+<div class="pad teo">
+  <div class="pad-cab">
+    <span class="pad-em">🕰️</span>
+    <div class="pad-id"><span class="pad-cod">E08 · TEÓRICO</span><h3>Desenvolvimento tratado como estático</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Interpreta resultado infantil com régua adulta, ou adulto com régua infantil, ignorando a fase de desenvolvimento.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">A régua é a da fase: o que é esperado aos 6 anos não é esperado aos 16, e o inverso também.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Comparar criança de 6 anos com norma de 12, ou ler declínio adulto como imaturidade.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos laudos</span>Laudo 02 aplica WISC-IV (infantil) e interpreta o resultado com expectativa adulta.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo D: “a criança de 6 anos apresentou desempenho abaixo do esperado para sua idade” usando norma de 9 a 12 anos.</div>
+    <p class="pad-fonte"><b>Base:</b> CHC; estágios do desenvolvimento; Hogan (2007)</p>
+  </div>
+</div>
+<div class="pad teo">
+  <div class="pad-cab">
+    <span class="pad-em">🗣️</span>
+    <div class="pad-id"><span class="pad-cod">E09 · TEÓRICO</span><h3>Traço confundido com estado</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Trata como traço permanente de personalidade o que o próprio material descreve como estado passageiro — sono, medicação, ansiedade situacional, fase do desenvolvimento.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Separar traço (estável, atravessa situações) de estado (situacional, reversível) e apontar qual dos dois o dado sustenta.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Converter “ficou agitado na sessão depois de dormir mal” em “traço de impulsividade”.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos laudos</span>Laudo 02 lê comportamento de uma sessão como traço estável de personalidade, sem controlar sono nem medicação.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo A: “o temperamento da criança é explosivo” — quando o próprio laudo registra sono irregular e troca recente de escola.</div>
+    <p class="pad-fonte"><b>Base:</b> Hutz, Bandeira &amp; Trentini (2015), cap. 23; critérios de traço × estado no DSM-5</p>
+  </div>
+</div>
+<div class="pad teo">
+  <div class="pad-cab">
+    <span class="pad-em">🎓</span>
+    <div class="pad-id"><span class="pad-cod">E10 · TEÓRICO</span><h3>Instrumento inadequado ao construto</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Usa um teste para medir construto que ele não mede — memória para inteligência, rastreio para diagnóstico.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Cada instrumento mede o que a sua base teórica define; o construto precisa estar nomeado e corresponder.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Usar inventário de rastreio de autismo como prova diagnóstica.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos laudos</span>Laudo 02 usa instrumento de rastreio para fechar diagnóstico de TEA (liga com E01).</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo B: “aplicou-se o RAVLT para avaliar inteligência geral”.</div>
+    <p class="pad-fonte"><b>Base:</b> Res. CFP 31/2022; SATEPSI; manuais</p>
+  </div>
+</div>
+<div class="pad teo">
+  <div class="pad-cab">
+    <span class="pad-em">📉</span>
+    <div class="pad-id"><span class="pad-cod">E11 · TEÓRICO</span><h3>Percentil interpretado como escore</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Trata percentil como pontuação absoluta, ou compara percentil de instrumentos diferentes como se fossem a mesma escala.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Percentil é posição relativa (0 a 100); só se compara com percentil do mesmo instrumento e mesma norma.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Dizer “percentil 50 é metade da nota máxima”.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos laudos</span>Laudo 01 usa percentil −5 e −10 (técnico) e o interpreta como se fosse escore bruto (teórico).</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo C: “percentil 90 em memória e percentil 20 em atenção, logo a diferença é de 70 pontos de QI”.</div>
+    <p class="pad-fonte"><b>Base:</b> Res. CFP 31/2022, art. 11; psicometria aplicada</p>
+  </div>
+</div>
+<div class="pad teo">
+  <div class="pad-cab">
+    <span class="pad-em">🧾</span>
+    <div class="pad-id"><span class="pad-cod">E12 · TEÓRICO</span><h3>Diagnóstico sem critério declarado</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <div class="pad-l"><span class="k">O que é</span><span class="v">Afirma um diagnóstico sem dizer qual critério usou — DSM-5, CID-10/11 — nem quais critérios foram satisfeitos.</span></div>
+    <div class="pad-l"><span class="k">Como deveria</span><span class="v">Nomear o sistema classificatório e mostrar quais critérios o avaliado preenche.</span></div>
+    <div class="pad-l"><span class="k">Erro comum</span><span class="v">Misturar CID-10 com DSM-5 na mesma frase, ou citar só o código sem critério.</span></div>
+    <div class="pad-ex real"><span class="rot">Nos laudos</span>Laudo 02 cita “CID 10: F84.0” sem declarar critério nem demonstrar preenchimento.</div>
+    <div class="pad-ex novo"><span class="rot">Laudo novo</span>Laudo novo D: “CID F41.1” sem dizer se usou DSM-5 ou CID-11 nem quais critérios foram atendidos.</div>
+    <p class="pad-fonte"><b>Base:</b> DSM-5 (APA, 2013); CID; art. 13 §5</p>
+  </div>
+</div>
+</section>
+<section class="parte" id="novos">
+  <div class="parte-num"><span class="c">4</span><span>Parte quatro</span></div>
+  <h2 class="parte-t">Quatro laudos novos para treinar</h2>
+  <p class="parte-sub">Os três laudos do professor já estão mapeados nos padrões. Estes quatro são inéditos: cada um traz oito erros plantados, misturando técnicos e teóricos, no formato que a prova cobra.</p>
+  <div class="lds"><details class="laudo">
+  <summary><span class="ld-em">🏥</span><span class="ld-tx"><b>Laudo novo A</b><span>Encaminhamento escolar · criança de 9 anos</span></span><span class="ld-n">8</span></summary>
+  <div class="ld-corpo">
+    <p class="ld-desc">Laudo curto, produzido em dois encontros, sobre queixa de aprendizagem. Erros plantados: T02 (procedimento sem número), T03 (WAIS em criança), T11 (estrutura fora da norma), E06 (rótulo sem descrição), E09 (primeira pessoa).</p>
+    <ol class="ld-lista"><li><span class="lc tec">TEC</span><span class="lcd">T02</span>“Realizou-se avaliação em dois momentos” — sem minutos, sem datas, sem local.</li><li><span class="lc tec">TEC</span><span class="lcd">T03</span>“Aplicou-se o WAIS-III, faixa de 16 a 89 anos” em criança de 9 anos.</li><li><span class="lc tec">TEC</span><span class="lcd">T11</span>Seções “6. Resultados” e “7. Considerações” — nomes que não existem no art. 13.</li><li><span class="lc tec">TEC</span><span class="lcd">T05</span>Nenhum prazo de validade em todo o documento.</li><li><span class="lc teo">TEO</span><span class="lcd">E06</span>“Apresenta traços narcísicos” sem uma cena ou frase que mostre o traço.</li><li><span class="lc teo">TEO</span><span class="lcd">E08</span>Interpreta o desempenho com régua adulta em criança de 9 anos.</li><li><span class="lc teo">TEO</span><span class="lcd">E09</span>“O temperamento da criança é explosivo” — quando o laudo registra sono irregular e troca de escola.</li><li><span class="lc teo">TEO</span><span class="lcd">E10</span>“Aplicou-se o WISC-IV para medir atenção sustentada” — mede inteligência, não atenção.</li></ol>
+    <p class="ld-nota"><b>Como usar:</b> leia o contexto, tente apontar os erros antes de abrir a lista. Cada item traz o código do padrão — se você errou o código mas achou o erro, o reconhecimento já está funcionando.</p>
+  </div>
+</details>
+<details class="laudo">
+  <summary><span class="ld-em">💼</span><span class="ld-tx"><b>Laudo novo B</b><span>Perícia trabalhista · adulto de 41 anos</span></span><span class="ld-n">8</span></summary>
+  <div class="ld-corpo">
+    <p class="ld-desc">Laudo extenso sobre incapacidade laborativa. Erros: T04 (escore além do teto), T06 (sem rubrica nem CRP), T12 (laudas não rubricadas), T09 (declaração com diagnóstico), E10 (instrumento para construto errado), E03 (Gf por Gc).</p>
+    <ol class="ld-lista"><li><span class="lc tec">TEC</span><span class="lcd">T04</span>“Escore padrão 145 em escala cujo máximo é 130” — número além do teto.</li><li><span class="lc tec">TEC</span><span class="lcd">T06</span>Assinatura final sem número de CRP.</li><li><span class="lc tec">TEC</span><span class="lcd">T12</span>14 páginas numeradas, nenhuma rubricada.</li><li><span class="lc tec">TEC</span><span class="lcd">T09</span>Intitula-se “Declaração” e no corpo afirma diagnóstico e prognóstico.</li><li><span class="lc teo">TEO</span><span class="lcd">E11</span>“Percentil 90 em memória e 20 em atenção, logo 70 pontos de QI de diferença” — percentil é posição, não escore.</li><li><span class="lc teo">TEO</span><span class="lcd">E10</span>“Aplicou-se o RAVLT para avaliar inteligência geral” — memória não mede inteligência.</li><li><span class="lc teo">TEO</span><span class="lcd">E03</span>“Vocabulário excepcional, indicando alta inteligência fluida” — é Gc, não Gf.</li><li><span class="lc teo">TEO</span><span class="lcd">E12</span>Cita “CID F41.1” sem declarar o sistema nem os critérios satisfeitos.</li></ol>
+    <p class="ld-nota"><b>Como usar:</b> leia o contexto, tente apontar os erros antes de abrir a lista. Cada item traz o código do padrão — se você errou o código mas achou o erro, o reconhecimento já está funcionando.</p>
+  </div>
+</details>
+<details class="laudo">
+  <summary><span class="ld-em">🧩</span><span class="ld-tx"><b>Laudo novo C</b><span>Clínica · adolescente de 15 anos</span></span><span class="ld-n">8</span></summary>
+  <div class="ld-corpo">
+    <p class="ld-desc">Laudo que fecha transtorno de personalidade em adolescente. Erros: E02 (TP antes dos 18), E07 (Kohut como medida de agressão), T07 (referência de marketing), T08 (telefone de terceiro), T10 (norma estrangeira), E04 (projetiva como diagnóstico).</p>
+    <ol class="ld-lista"><li><span class="lc tec">TEC</span><span class="lcd">T07</span>“Conforme Kotler (2017), a atenção é seletiva” — marketing sustentando função cognitiva.</li><li><span class="lc tec">TEC</span><span class="lcd">T08</span>“A mãe pode ser contatada no (00) 00000-0000” — contato de terceiro no documento.</li><li><span class="lc tec">TEC</span><span class="lcd">T10</span>“Rorschach pelo sistema Exner, normas norte-americanas” sem ressalva.</li><li><span class="lc tec">TEC</span><span class="lcd">T02</span>Diz “avaliação realizada no serviço” sem número de encontros nem duração.</li><li><span class="lc teo">TEO</span><span class="lcd">E01</span>“Confirma-se o diagnóstico” a partir de instrumento de rastreio, e duas linhas depois admite que não pode afirmar.</li><li><span class="lc teo">TEO</span><span class="lcd">E02</span>“Adolescente de 15 anos com Transtorno de Personalidade Borderline (F60.3)” — antes dos 18.</li><li><span class="lc teo">TEO</span><span class="lcd">E07</span>“Gravidade estimada pelo modelo de Kohut, que mede o nível de agressividade” — agressão é Kernberg.</li><li><span class="lc teo">TEO</span><span class="lcd">E04</span>“No HTP, a ausência de janelas indica traço esquizoide”.</li></ol>
+    <p class="ld-nota"><b>Como usar:</b> leia o contexto, tente apontar os erros antes de abrir a lista. Cada item traz o código do padrão — se você errou o código mas achou o erro, o reconhecimento já está funcionando.</p>
+  </div>
+</details>
+<details class="laudo">
+  <summary><span class="ld-em">🩺</span><span class="ld-tx"><b>Laudo novo D</b><span>Clínica · adulta de 29 anos</span></span><span class="ld-n">8</span></summary>
+  <div class="ld-corpo">
+    <p class="ld-desc">Laudo que confirma transtorno de ansiedade a partir de autorrelato. Erros: E01 (conclusão fechada), E05 (correlação como causa), E12 (diagnóstico sem critério), T01 (identificação trocada), T03 (norma de faixa errada), T09 (relatório como laudo).</p>
+    <ol class="ld-lista"><li><span class="lc tec">TEC</span><span class="lcd">T01</span>Nome trocado entre os campos: a solicitante aparece como avaliada.</li><li><span class="lc tec">TEC</span><span class="lcd">T03</span>Usa norma de 18 a 29 anos para avaliada de 29 anos e 7 meses, sem justificar o limite.</li><li><span class="lc tec">TEC</span><span class="lcd">T09</span>Estrutura de relatório publicada com o título de laudo.</li><li><span class="lc tec">TEC</span><span class="lcd">T06</span>Protocolo assinado pela irmã, não pela solicitante.</li><li><span class="lc teo">TEO</span><span class="lcd">E04</span>“No desenho da casa, a porta estreita indica dificuldade de vínculo” — projetiva lida como diagnóstico fechado.</li><li><span class="lc teo">TEO</span><span class="lcd">E01</span>“Confirma-se Transtorno de Ansiedade Generalizada, CID F41.1” a partir de inventário de autorrelato.</li><li><span class="lc teo">TEO</span><span class="lcd">E05</span>“O quadro depressivo determinou o rebaixamento de QI” — correlação lida como causa.</li><li><span class="lc teo">TEO</span><span class="lcd">E12</span>“CID F41.1” sem dizer se usou DSM-5 ou CID-11 nem quais critérios foram atendidos.</li></ol>
+    <p class="ld-nota"><b>Como usar:</b> leia o contexto, tente apontar os erros antes de abrir a lista. Cada item traz o código do padrão — se você errou o código mas achou o erro, o reconhecimento já está funcionando.</p>
+  </div>
+</details></div>
+</section>
+<section class="parte" id="simulado">
+  <div class="parte-num"><span class="c">5</span><span>Parte cinco</span></div>
+  <h2 class="parte-t">Simulado: técnico ou teórico?</h2>
+  <p class="parte-sub">18 trechos reais, embaralhados. Classifique cada um. A resposta só aparece depois do seu clique, e você pode refazer quantas vezes quiser.</p>
+  <div class="placar">
+    <div class="pi"><b><span id="ac">0</span>/<span id="tt">0</span></b><span>acertos</span></div>
+    <div class="pi"><b id="fe">0</b><span>respondidos</span></div>
+    <button type="button" onclick="ZERAR()">Zerar simulado</button>
+  </div>
+  <div class="chk" id="c1" data-ok="teo">
+  <p class="chk-q"><b>T1.</b> “No HTP, a ausência de janelas indica traço esquizoide”</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c1','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c1','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f1">Interpretação projetiva sem mediação teórica: erro de <b>leitura do instrumento</b>.</p>
+</div>
+<div class="chk" id="c2" data-ok="tec">
+  <p class="chk-q"><b>T2.</b> E-mail e telefone pessoais impressos no corpo do laudo</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c2','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c2','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f2">Dado pessoal no documento: falha de sigilo, sanável removendo o dado.</p>
+</div>
+<div class="chk" id="c3" data-ok="teo">
+  <p class="chk-q"><b>T3.</b> “Confirma-se TAG, CID F41.1” a partir de inventário de autorrelato</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c3','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c3','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f3">Rastreio não confirma diagnóstico: erro de <b>inferência</b>, mesmo que o instrumento esteja certo.</p>
+</div>
+<div class="chk" id="c4" data-ok="tec">
+  <p class="chk-q"><b>T4.</b> “Na minha avaliação, o quadro é grave e o prognóstico é ruim”</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c4','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c4','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f4">Impessoalidade e terceira pessoa são exigência de <b>forma</b> do art. 6 §4: falha na redação do documento, não no conceito.</p>
+</div>
+<div class="chk" id="c5" data-ok="teo">
+  <p class="chk-q"><b>T5.</b> “Aplicou-se o RAVLT para avaliar inteligência geral”</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c5','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c5','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f5">Instrumento mede memória, não inteligência: erro de <b>correspondência construto-instrumento</b>.</p>
+</div>
+<div class="chk" id="c6" data-ok="tec">
+  <p class="chk-q"><b>T6.</b> Lamb, Hair &amp; McDaniel (2012), livro de Marketing, definindo percepção</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c6','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c6','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f6">Referência de área errada: falha de sustentação, ataca a fonte, não o conceito em si.</p>
+</div>
+<div class="chk" id="c7" data-ok="tec">
+  <p class="chk-q"><b>T7.</b> “Realizou-se avaliação em dois momentos”, sem minutos nem datas</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c7','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c7','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f7">Procedimento sem número: falha formal do art. 13 §3.</p>
+</div>
+<div class="chk" id="c8" data-ok="teo">
+  <p class="chk-q"><b>T8.</b> “O quadro depressivo determinou o rebaixamento de QI”</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c8','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c8','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f8">Correlação lida como causa: erro de <b>raciocínio sobre o dado</b>.</p>
+</div>
+<div class="chk" id="c9" data-ok="tec">
+  <p class="chk-q"><b>T9.</b> “Percentil = -10” no Laudo 01, p. 7</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c9','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c9','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f9">Percentil negativo não existe: falha na conversão do escore, ou seja, no <b>como foi feito</b>. Trocando a tabela, o erro some.</p>
+</div>
+<div class="chk" id="c10" data-ok="teo">
+  <p class="chk-q"><b>T10.</b> “Vocabulário excepcional, indicando alta inteligência fluida”</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c10','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c10','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f10">Vocabulário é Gc (cristalizada), não Gf. Trocar o teste não conserta a frase: o <b>conceito</b> está errado.</p>
+</div>
+<div class="chk" id="c11" data-ok="teo">
+  <p class="chk-q"><b>T11.</b> “Gravidade estimada pelo modelo de Kohut, que mede agressividade”</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c11','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c11','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f11">Agressão é Kernberg; Kohut mede narcisismo. Erro de <b>atribuição teórica</b>.</p>
+</div>
+<div class="chk" id="c12" data-ok="tec">
+  <p class="chk-q"><b>T12.</b> “Declaração” que afirma diagnóstico e prognóstico</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c12','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c12','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f12">Modalidade trocada: a declaração não registra sintoma (art. 9 §1).</p>
+</div>
+<div class="chk" id="c13" data-ok="teo">
+  <p class="chk-q"><b>T13.</b> A casa desenhada “se assemelha a um caixão”, logo quadro psicótico</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c13','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c13','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f13">Ler projetiva como diagnóstico fechado é erro de <b>interpretação teórica</b>, não de aplicação.</p>
+</div>
+<div class="chk" id="c14" data-ok="tec">
+  <p class="chk-q"><b>T14.</b> Laudas numeradas, nenhuma rubricada, sem CRP na assinatura</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c14','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c14','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f14">Forma do documento: falha formal do art. 5 §8.</p>
+</div>
+<div class="chk" id="c15" data-ok="tec">
+  <p class="chk-q"><b>T15.</b> “Nome: [nome do avaliado] — Data de nascimento: [nome do avaliado]”</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c15','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c15','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f15">Identificação com o mesmo marcador em campos diferentes: falha formal do art. 13 §2.</p>
+</div>
+<div class="chk" id="c16" data-ok="tec">
+  <p class="chk-q"><b>T16.</b> “Validade: 5 anos” sem citar a norma que sustenta</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c16','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c16','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f16">Prazo solto, sem razão: falha formal do art. 17 §2.</p>
+</div>
+<div class="chk" id="c17" data-ok="teo">
+  <p class="chk-q"><b>T17.</b> “Adolescente de 15 anos com Transtorno de Personalidade Borderline”</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c17','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c17','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f17">O DSM-5 só permite diagnóstico formal de TP a partir dos 18 anos: erro de <b>critério nosológico</b>.</p>
+</div>
+<div class="chk" id="c18" data-ok="tec">
+  <p class="chk-q"><b>T18.</b> WISC-IV aplicado em avaliado de 23 anos</p>
+  <div class="chk-bs">
+    <button type="button" data-e="tec" onclick="CLS('c18','tec')">🔬 Erro técnico — falha no como foi feito</button>
+    <button type="button" data-e="teo" onclick="CLS('c18','teo')">🧠 Erro teórico — falha no conceito</button>
+  </div>
+  <p class="chk-fb" id="f18">Instrumento infantil em adulto: falha de execução na escolha do instrumento.</p>
+</div>
+</section>
+<script>
+(function(){
+  'use strict';
+  var AC=0, FE=0;
+  window.CLS=function(id,escolha){
+    var box=document.getElementById(id);
+    if(!box||box.dataset.travado==='1') return;
+    var ok=box.getAttribute('data-ok');
+    var acertou=(escolha===ok);
+    box.dataset.travado='1';
+    Array.prototype.forEach.call(box.querySelectorAll('.chk-bs button'),function(b){
+      b.disabled=true;
+      if(b.getAttribute('data-e')===escolha){ b.classList.add(acertou?'ok':'no'); }
+      if(!acertou && b.getAttribute('data-e')===ok){ b.classList.add('ok'); }
+    });
+    var fb=box.querySelector('.chk-fb');
+    if(fb){ fb.classList.add('show'); fb.style.borderLeftColor = acertou ? '#15803d' : '#b91c1c'; }
+    FE++; if(acertou) AC++;
+    atualiza();
+  };
+  window.ZERAR=function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.chk'),function(box){
+      box.dataset.travado='0';
+      Array.prototype.forEach.call(box.querySelectorAll('.chk-bs button'),function(b){ b.disabled=false; b.classList.remove('ok','no'); });
+      var fb=box.querySelector('.chk-fb'); if(fb) fb.classList.remove('show');
+    });
+    AC=0; FE=0; atualiza();
+  };
+  function atualiza(){
+    var a=document.getElementById('ac'), t=document.getElementById('tt'), f=document.getElementById('fe');
+    if(a) a.textContent=AC; if(f) f.textContent=FE;
+    if(t) t.textContent=document.querySelectorAll('.chk').length;
+  }
+  document.addEventListener('DOMContentLoaded', atualiza);
+})();
+</script>
+<section class="parte" id="vespera">
+  <div class="parte-num"><span class="c">6</span><span>Véspera</span></div>
+  <h2 class="parte-t">Trinta segundos antes de entrar</h2>
+  <p class="parte-sub">Se você só puder reler uma coisa, releia esta página.</p>
+
+  <div class="k30">
+    <div class="k30-l"><span class="k30-n">1</span><span><b>Técnico = como foi feito.</b> Instrumento, norma, escore, forma, ética formal.</span></div>
+    <div class="k30-l"><span class="k30-n">2</span><span><b>Teórico = o que se afirmou.</b> Conceito, desenvolvimento, psicometria, nosologia.</span></div>
+    <div class="k30-l"><span class="k30-n">3</span><span><b>O teste:</b> troque o instrumento. Sumiu o erro? Técnico. Continuou errado? Teórico.</span></div>
+    <div class="k30-l"><span class="k30-n">4</span><span><b>Toda acusação tem tríade:</b> trecho literal + dispositivo + correção.</span></div>
+    <div class="k30-l"><span class="k30-n">5</span><span><b>Cinco e cinco.</b> Se achar seis de um tipo, um deles está classificado errado.</span></div>
+  </div>
+
+  <h3 class="sub-t">As dez pegadinhas que a banca adora</h3>
+  <div class="peg">
+    <div class="peg-l"><span class="x">✗</span><span><b>“TP em criança”</b> → falso, só a partir dos 18.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“CHC abandonou o g”</b> → falso, o g está no terceiro estrato.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“Vocabulário = Gf”</b> → falso, é Gc.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“TP é doença orgânica”</b> → falso, é padrão psicológico inflexível.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“PODF avalia Kohut”</b> → falso, é Kernberg.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“Anamnese é entrevista livre”</b> → falso, é semiestruturada e investigativa.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“Percentil pode ser negativo”</b> → falso, vai de 0 a 100.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“Validade vale para todo documento”</b> → falso, só Atestado, Laudo e Relatório.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“Devolutiva é dever sempre”</b> → falso, é dever no laudo e no relatório.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“Declaração pode registrar sintoma”</b> → falso, o art. 9 §1 veda.</span></div>
+  </div>
+</section>
+
+<section class="parte" id="referencias">
+  <div class="parte-num"><span class="c">7</span><span>Base</span></div>
+  <h2 class="parte-t">Referências utilizadas</h2>
+  <p class="parte-sub">Todo padrão deste material se ancora em uma destas fontes.</p>
+  <div class="refs">
+    <p><b>Resolução CFP nº 06/2019</b> — documentos escritos produzidos pela psicóloga e pelo psicólogo. Artigos 5º a 18.</p>
+    <p><b>Resolução CFP nº 31/2022</b> — avaliação psicológica e uso de instrumentos; SATEPSI.</p>
+    <p><b>Hutz, C. S., Bandeira, D. R., &amp; Trentini, C. M. (2015).</b> <i>Psicodiagnóstico</i> — caps. 1, 2, 6 e 7. Artmed.</p>
+    <p><b>Hutz, C. S., Bandeira, D. R., &amp; Trentini, C. M. (2015).</b> <i>Psicodiagnóstico e patologias da personalidade</i> — cap. 23 (Wellausen &amp; Oliveira), pp. 274–314. Artmed.</p>
+    <p><b>Hogan, R. (2007).</b> <i>Manual de avaliação da personalidade e psicopatologia</i> — cap. 7. Artmed.</p>
+    <p><b>American Psychiatric Association (2013).</b> <i>DSM-5</i> — critérios diagnósticos e a regra dos 18 anos.</p>
+    <p><b>Cattell &amp; Horn; Carroll (CHC)</b> — Gf e Gc; modelo de três estratos.</p>
+    <p><b>Kernberg (1995); Kohut (1988); Blatt (2010)</b> — modelos de gravidade.</p>
+    <p><b>Código de Ética Profissional do Psicólogo</b> (Res. CFP nº 010/2005) — arts. 9º e 10.</p>
+    <p><b>SATEPSI/CFP</b> — Sistema de Avaliação dos Testes Psicológicos.</p>
+  </div>
+
+  <div class="aviso-etica">
+    <b>Material de apoio ao estudo.</b> Desenvolvido por <b>CAMILO DORNA</b> com auxílio de inteligência artificial. Pode conter erros: em caso de divergência, prevalece a norma oficial e a orientação do professor. Os casos citados são anonimizados. <a href="termo.html">Termo completo</a>.
+  </div>
+</section>
+
+<footer class="pe">
+  <div class="pe-adapta">
+    <div class="pe-tx">
+      <h4>Quer a mesma ferramenta que produziu este material?</h4>
+      <p>Produzido na <b>plataforma Adapta</b> com o <b>Maestro</b> — assinatura adicional, disponível para quem tem a <b>Adapta One</b>.</p>
+    </div>
+    <a class="pe-cta" href="https://go.adapta.org/campaign/ref-central?utm_content=2753ac66c7e27fcc" target="_blank" rel="noopener">Adapta One — assinar pelo meu link →</a>
+  </div>
+  <div class="pe-base">
+    <p><b>Material desenvolvido por CAMILO DORNA</b></p>
+    <p>Produzido com a plataforma de IA Adapta · Assinatura Maestro Pro</p>
+    <p class="fina">Base: Resolução CFP nº 06/2019 · Resolução CFP nº 31/2022 · DSM-5-TR</p>
+  </div>
+</footer>
+</div>
+
+</body>
+</html>
