@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova de Amanhã · 5 Erros Técnicos + 5 Erros Teóricos · Guia Padrão Ouro</title>
+<meta name="description" content="Guia de prova: como distinguir e encontrar 5 erros técnicos e 5 erros teóricos num laudo psicológico. 24 padrões, os três laudos mapeados, quatro laudos novos e simulado de classificação.">
+<style>
+:root{
+  --tinta:#1c1917; --texto:#292524; --cinza:#57534e; --suave:#78716c;
+  --borda:#e7e5e4; --fundo:#fafaf9; --branco:#fff;
+  --tec:#0f766e; --tec-bg:#f0fdfa; --tec-ln:#99f6e4;
+  --teo:#9a3412; --teo-bg:#fff7ed; --teo-ln:#fed7aa;
+  --ok:#15803d; --no:#b91c1c;
+  --raio:12px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--fundo);color:var(--texto);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  font-size:18px;line-height:1.68;-webkit-text-size-adjust:100%;
+}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 80px}
+
+/* ---------- topo ---------- */
+header.topo{background:#fff;border-bottom:1px solid var(--borda);padding:34px 0 30px}
+header.topo .wrap{padding-bottom:0}
+.selo{display:inline-block;background:#f5f5f4;color:var(--cinza);border:1px solid var(--borda);
+  border-radius:20px;padding:5px 13px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:16px 0 0;font-size:clamp(28px,5vw,42px);line-height:1.12;letter-spacing:-.02em;color:var(--tinta)}
+h1 em{font-style:normal;color:var(--teo)}
+.sub{margin:14px 0 0;font-size:19px;color:var(--cinza);line-height:1.5;max-width:640px}
+.meta{margin:18px 0 0;font-size:15px;color:var(--suave);line-height:1.5}
+
+/* ---------- a forma da prova ---------- */
+.forma{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:30px 0 0}
+.forma-c{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:20px 18px;text-align:center}
+.forma-c .n{display:block;font-size:40px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.forma-c.tec .n{color:var(--tec)}
+.forma-c.teo .n{color:var(--teo)}
+.forma-c .lb{display:block;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;margin:8px 0 0;color:var(--cinza)}
+.forma-x{font-size:22px;color:#a8a29e;font-weight:800}
+@media (max-width:520px){
+  .forma{grid-template-columns:1fr;gap:10px}
+  .forma-x{transform:rotate(90deg);text-align:center;font-size:18px}
+}
+
+/* ---------- a regra de ouro ---------- */
+.regra{margin:34px 0 0;border:1px solid var(--borda);border-radius:16px;overflow:hidden;background:#fff}
+.regra-cab{background:#1c1917;color:#fff;padding:18px 22px}
+.regra-cab h2{margin:0;font-size:20px;line-height:1.3;color:#fff}
+.regra-corpo{padding:22px}
+.regra-par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.regra-l{border-radius:12px;padding:18px 18px 16px;border:1px solid}
+.regra-l.tec{background:var(--tec-bg);border-color:var(--tec-ln)}
+.regra-l.teo{background:var(--teo-bg);border-color:var(--teo-ln)}
+.regra-l h3{margin:0 0 8px;font-size:17px;letter-spacing:.03em;text-transform:uppercase}
+.regra-l.tec h3{color:var(--tec)}
+.regra-l.teo h3{color:var(--teo)}
+.regra-l p{margin:0;font-size:16px;line-height:1.55;color:var(--texto)}
+.regra-l .fm{margin:11px 0 0;font-size:15px;font-weight:800;color:var(--cinza);line-height:1.45}
+@media (max-width:640px){.regra-par{grid-template-columns:1fr}}
+.regra-teste{margin:18px 0 0;padding:16px 18px;background:#fafaf9;border-left:3px solid #a8a29e;border-radius:8px;font-size:16px;line-height:1.55}
+.regra-teste b{color:var(--tinta)}
+
+/* ---------- seções ---------- */
+section.parte{margin:56px 0 0}
+.parte-num{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.parte-num .c{flex-shrink:0;width:34px;height:34px;border-radius:9px;background:#1c1917;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+.parte-num span{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--suave)}
+h2.parte-t{margin:0;font-size:clamp(23px,4vw,31px);line-height:1.2;letter-spacing:-.01em;color:var(--tinta)}
+.parte-sub{margin:10px 0 0;font-size:17px;color:var(--cinza);line-height:1.6;max-width:660px}
+
+/* ---------- detector ---------- */
+.det{display:flex;flex-direction:column;gap:10px;margin:26px 0 0}
+.det-p{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--borda);
+  border-radius:12px;padding:16px 18px}
+.det-n{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#1c1917;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.det-tx{min-width:0}
+.det-tx b{display:block;font-size:17px;color:var(--tinta);line-height:1.35;margin:0 0 3px}
+.det-tx span{display:block;font-size:16px;color:var(--cinza);line-height:1.5}
+.det-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.07em;padding:2px 8px;
+  border-radius:20px;margin-left:7px;vertical-align:2px;text-transform:uppercase}
+.det-tag.tec{background:var(--tec-bg);color:var(--tec);border:1px solid var(--tec-ln)}
+.det-tag.teo{background:var(--teo-bg);color:var(--teo);border:1px solid var(--teo-ln)}
+
+/* ---------- padrões ---------- */
+.pad{margin:22px 0 0;background:#fff;border:1px solid var(--borda);border-radius:14px;overflow:hidden}
+.pad.tec{border-left:4px solid var(--tec)}
+.pad.teo{border-left:4px solid var(--teo)}
+.pad-cab{display:flex;align-items:flex-start;gap:13px;padding:18px 20px 15px;border-bottom:1px solid #f5f5f4}
+.pad-em{flex-shrink:0;width:38px;height:38px;border-radius:10px;display:inline-flex;align-items:center;
+  justify-content:center;font-size:20px;line-height:1}
+.pad.tec .pad-em{background:var(--tec-bg);border:1px solid var(--tec-ln)}
+.pad.teo .pad-em{background:var(--teo-bg);border:1px solid var(--teo-ln)}
+.pad-id{min-width:0;flex:1}
+.pad-cod{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;padding:2px 8px;
+  border-radius:6px;margin:0 0 6px}
+.pad.tec .pad-cod{background:var(--tec);color:#fff}
+.pad.teo .pad-cod{background:var(--teo);color:#fff}
+.pad-id h3{margin:0;font-size:19px;line-height:1.28;color:var(--tinta)}
+.pad-corpo{padding:16px 20px 18px}
+.pad-l{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #f5f5f4;font-size:16px;line-height:1.55}
+.pad-l:last-of-type{border-bottom:0}
+.pad-l .k{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--suave);padding-top:3px}
+.pad-l .v{color:var(--texto);min-width:0}
+.pad-l .v b{color:var(--tinta)}
+.pad-ex{margin:12px 0 0;padding:13px 15px;border-radius:9px;background:#fafaf9;border-left:3px solid #a8a29e;font-size:16px;line-height:1.55}
+.pad-ex .rot{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--suave);margin:0 0 4px}
+.pad-ex.real{border-left-color:#57534e}
+.pad-ex.novo{border-left-color:var(--teo)}
+.pad-fonte{margin:11px 0 0;font-size:14px;color:var(--suave);line-height:1.5}
+@media (max-width:560px){
+  .pad-l{grid-template-columns:1fr;gap:2px}
+  .pad-l .k{padding-top:0}
+}
+
+/* ---------- check do padrão (Skinner) ---------- */
+.chk{margin:12px 0 0;padding:14px 16px;background:#fff;border:1px solid var(--borda);border-radius:10px}
+.chk-q{font-size:16px;font-weight:700;color:var(--tinta);margin:0 0 10px;line-height:1.45}
+.chk-bs{display:flex;flex-direction:column;gap:7px}
+.chk-bs button{font:inherit;font-size:16px;text-align:left;padding:11px 14px;border-radius:9px;
+  border:1px solid var(--borda);background:#fafaf9;color:var(--texto);cursor:pointer;line-height:1.4}
+.chk-bs button:hover{border-color:#a8a29e}
+.chk-bs button.ok{border-color:var(--ok);background:#f0fdf4;font-weight:700}
+.chk-bs button.no{border-color:var(--no);background:#fef2f2}
+.chk-fb{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--cinza);display:none;padding:10px 12px;
+  background:#fafaf9;border-radius:8px;border-left:3px solid var(--ok)}
+.chk-fb.show{display:block}
+.chk-fb b{color:var(--tinta)}
+
+/* ---------- laudos novos ---------- */
+.lds{display:flex;flex-direction:column;gap:12px;margin:24px 0 0}
+.laudo{background:#fff;border:1px solid var(--borda);border-radius:13px;overflow:hidden}
+.laudo summary{display:flex;align-items:center;gap:14px;padding:17px 19px;cursor:pointer;list-style:none}
+.laudo summary::-webkit-details-marker{display:none}
+.laudo[open] summary{border-bottom:1px solid #f5f5f4}
+.ld-em{flex-shrink:0;width:40px;height:40px;border-radius:11px;background:#fafaf9;border:1px solid var(--borda);
+  display:inline-flex;align-items:center;justify-content:center;font-size:20px}
+.ld-tx{flex:1;min-width:0}
+.ld-tx b{display:block;font-size:17px;color:var(--tinta);line-height:1.3}
+.ld-tx span{display:block;font-size:14px;color:var(--suave);line-height:1.4;margin-top:2px}
+.ld-n{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#1c1917;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.ld-corpo{padding:16px 19px 19px}
+.ld-desc{margin:0 0 14px;font-size:16px;color:var(--cinza);line-height:1.6;padding:12px 14px;
+  background:#fafaf9;border-radius:9px;border-left:3px solid #a8a29e}
+.ld-lista{margin:0;padding:0;list-style:none;counter-reset:l}
+.ld-lista li{counter-increment:l;position:relative;padding:11px 0 11px 0;border-bottom:1px solid #f5f5f4;
+  font-size:16px;line-height:1.55;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.ld-lista li:last-child{border-bottom:0}
+.ld-lista li:before{content:counter(l);flex-shrink:0;width:22px;height:22px;border-radius:50%;
+  background:#1c1917;color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;
+  justify-content:center;margin-top:2px}
+.lc{flex-shrink:0;font-size:11px;font-weight:800;letter-spacing:.07em;padding:2px 7px;border-radius:5px;margin-top:3px}
+.lc.tec{background:var(--tec);color:#fff}
+.lc.teo{background:var(--teo);color:#fff}
+.lcd{flex-shrink:0;font-size:12px;font-weight:800;color:var(--suave);margin-top:4px;letter-spacing:.05em}
+.ld-nota{margin:14px 0 0;font-size:15px;color:var(--cinza);line-height:1.55;padding:11px 13px;
+  background:#f0fdf4;border-radius:9px;border-left:3px solid var(--ok)}
+.ld-nota b{color:#166534}
+
+
+.placar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 0;padding:15px 18px;
+  background:#1c1917;border-radius:12px;color:#fff}
+.pi{display:flex;flex-direction:column;line-height:1.2}
+.pi b{font-size:21px;font-weight:800}
+.pi span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#a8a29e;margin-top:2px}
+.placar button{margin-left:auto;font:inherit;font-size:14px;font-weight:700;padding:9px 15px;
+  border-radius:8px;border:1px solid #57534e;background:transparent;color:#e7e5e4;cursor:pointer}
+.placar button:hover{background:#292524}
+@media (max-width:480px){.placar button{margin-left:0;width:100%}}
+
+
+/* ---------- vespera ---------- */
+.k30{display:flex;flex-direction:column;gap:9px;margin:22px 0 0}
+.k30-l{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--borda);
+  border-radius:11px;padding:14px 16px;font-size:16px;line-height:1.5}
+.k30-l b{color:var(--tinta)}
+.k30-n{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#1c1917;color:#fff;
+  font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.sub-t{margin:34px 0 0;font-size:19px;color:var(--tinta)}
+.peg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 0}
+.peg-l{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--borda);
+  border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.45;color:var(--cinza)}
+.peg-l b{color:var(--tinta)}
+.peg-l .x{flex-shrink:0;color:var(--no);font-weight:800;font-size:15px}
+@media (max-width:640px){.peg{grid-template-columns:1fr}}
+
+/* ---------- referencias ---------- */
+.refs{margin:20px 0 0;background:#fff;border:1px solid var(--borda);border-radius:12px;padding:18px 20px}
+.refs p{margin:0 0 11px;font-size:16px;line-height:1.6;color:var(--texto);padding-left:14px;
+  border-left:2px solid #e7e5e4}
+.refs p:last-child{margin-bottom:0}
+.refs b{color:var(--tinta)}
+.aviso-etica{margin:22px 0 0;padding:16px 18px;background:#fafaf9;border:1px solid var(--borda);
+  border-radius:11px;font-size:15px;line-height:1.6;color:var(--cinza)}
+.aviso-etica b{color:var(--tinta)}
+.aviso-etica a{color:var(--teo);font-weight:700}
+
+/* ---------- rodape ---------- */
+footer.pe{margin:48px 0 0;padding:0 0 44px;border-top:1px solid var(--borda)}
+.pe-adapta{display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap;
+  background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:20px 22px;margin:26px 0}
+.pe-tx{flex:1 1 300px;min-width:0}
+.pe-tx h4{margin:0 0 6px;font-size:18px;color:#166534;line-height:1.3}
+.pe-tx p{margin:0;font-size:15px;color:#3f6212;line-height:1.5}
+.pe-cta{flex-shrink:0;display:inline-block;background:#15803d;color:#fff;text-decoration:none;
+  font-weight:800;font-size:16px;padding:15px 22px;border-radius:11px;line-height:1.3;text-align:center}
+.pe-cta:hover{background:#166534}
+.pe-base p{margin:0 0 4px;font-size:15px;color:var(--cinza);line-height:1.55}
+.pe-base p b{color:var(--tinta)}
+.pe-base .fina{font-size:13px;color:var(--suave)}
+@media (max-width:520px){
+  .pe-adapta{flex-direction:column;align-items:stretch;padding:18px}
+  .pe-tx{flex:1 1 auto}
+  .pe-cta{text-align:center}
+}
+
+
+/* ===== EXEMPLOS EM 3 NIVEIS ===== */
+.ex3{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0 0}
+.ex3-c{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--borda);
+  border-radius:11px;padding:14px 15px}
+.ex3-em{flex-shrink:0;width:34px;height:34px;border-radius:9px;background:#fafaf9;border:1px solid var(--borda);
+  display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
+.ex3-tx{min-width:0;flex:1}
+.ex3-tx b{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--suave);margin:0 0 4px}
+.ex3-tx p{margin:0;font-size:16px;line-height:1.55;color:var(--texto)}
+@media (min-width:761px){.ex3{grid-template-columns:repeat(3,1fr)}.ex3-c{flex-direction:column;gap:9px}}
+
+/* ===== VERIFICACAO POR TOPICO (Skinner) ===== */
+.verif{margin:18px 0 0;background:#fff;border:1px solid var(--borda);border-radius:12px;overflow:hidden}
+.verif-cab{display:flex;align-items:center;gap:9px;padding:12px 16px;background:#fafaf9;border-bottom:1px solid #f5f5f4}
+.verif-cab span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--suave)}
+.verif-corpo{padding:16px}
+.verif-q{margin:0 0 13px;font-size:17px;font-weight:700;color:var(--tinta);line-height:1.45}
+.verif-ops{display:flex;flex-direction:column;gap:8px}
+.verif-ops button{font:inherit;font-size:16px;text-align:left;padding:13px 15px;border-radius:10px;
+  border:1px solid var(--borda);background:#fafaf9;color:var(--texto);cursor:pointer;line-height:1.45;
+  display:flex;gap:10px;align-items:flex-start}
+.verif-ops button:hover:not(:disabled){border-color:#a8a29e;background:#f5f5f4}
+.verif-ops button:disabled{cursor:default}
+.verif-ops .letra{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#e7e5e4;color:#57534e;
+  font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.verif-ops button.ok{border-color:var(--ok);background:#f0fdf4}
+.verif-ops button.ok .letra{background:var(--ok);color:#fff}
+.verif-ops button.no{border-color:var(--no);background:#fef2f2}
+.verif-ops button.no .letra{background:var(--no);color:#fff}
+.verif-fb{margin:13px 0 0;padding:13px 15px;border-radius:10px;font-size:16px;line-height:1.6;display:none}
+.verif-fb.show{display:block}
+.verif-fb.ok{background:#f0fdf4;border-left:3px solid var(--ok)}
+.verif-fb.no{background:#fef2f2;border-left:3px solid var(--no)}
+.verif-fb b{display:block;font-size:14px;text-transform:uppercase;letter-spacing:.07em;margin:0 0 5px}
+.verif-fb.ok b{color:#166534}
+.verif-fb.no b{color:#991b1b}
+.verif-fb p{margin:0 0 8px;color:var(--texto)}
+.verif-fb p:last-child{margin-bottom:0}
+.verif-rodape{display:flex;gap:10px;align-items:center;margin:12px 0 0;flex-wrap:wrap}
+.verif-refazer{font:inherit;font-size:14px;font-weight:700;padding:9px 15px;border-radius:9px;
+  border:1px solid var(--borda);background:#fff;color:var(--cinza);cursor:pointer;display:none}
+.verif-refazer.show{display:inline-block}
+.verif-refazer:hover{background:#f5f5f4}
+
+/* ===== BARRA LATERAL ===== */
+#tab{position:fixed;right:0;top:42%;transform:translateY(-50%);z-index:90;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:#1c1917;color:#fff;border:0;border-radius:14px 0 0 14px;
+  padding:15px 10px;font:inherit;line-height:1;cursor:pointer;box-shadow:-3px 2px 14px rgba(0,0,0,.22)}
+#tab .ic{font-size:21px;display:block}
+#tab .lb{writing-mode:vertical-rl;font-size:11px;font-weight:800;letter-spacing:.1em}
+@keyframes chama{0%,100%{transform:translateY(-50%) translateX(0)}
+  18%{transform:translateY(-50%) translateX(-7px)}36%{transform:translateY(-50%) translateX(2px)}
+  54%{transform:translateY(-50%) translateX(-5px)}72%{transform:translateY(-50%) translateX(1px)}}
+#tab.chama{animation:chama .62s ease-in-out 3}
+@media (prefers-reduced-motion:reduce){#tab.chama{animation:none}}
+#nav{position:fixed;right:0;top:0;bottom:0;width:min(88vw,340px);z-index:85;background:#fff;
+  border-left:1px solid var(--borda);box-shadow:-8px 0 26px rgba(0,0,0,.18);
+  transform:translateX(100%);transition:transform .24s ease;display:flex;flex-direction:column}
+#nav.aberto{transform:translateX(0)}
+#fundo{position:fixed;inset:0;background:rgba(28,25,23,.42);z-index:80;opacity:0;pointer-events:none;transition:opacity .24s}
+#fundo.on{opacity:1;pointer-events:auto}
+.nav-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;
+  border-bottom:1px solid var(--borda);background:#fafaf9}
+.nav-cab-tx span{display:block;font-weight:800;font-size:18px;color:var(--tinta);line-height:1.2}
+.nav-cab-tx small{display:block;font-size:12px;color:var(--suave);margin-top:2px}
+.nav-min{background:#1c1917;color:#fff;border:0;border-radius:12px;width:52px;height:52px;min-width:52px;
+  font-size:22px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav-lista{overflow-y:auto;padding:6px 0 46px;-webkit-overflow-scrolling:touch}
+.nav-i{display:flex;align-items:center;gap:12px;padding:12px 16px;text-decoration:none;
+  border-bottom:1px solid #f5f5f4;color:var(--texto)}
+.nav-i:active{background:#f5f5f4}
+.nav-em{font-size:20px;width:26px;text-align:center;flex-shrink:0;line-height:1}
+.nav-tx{display:flex;flex-direction:column;min-width:0}
+.nav-tx b{font-size:14px;color:var(--tinta);line-height:1.25}
+.nav-tx span{font-size:14px;color:var(--cinza);line-height:1.3;margin-top:1px}
+.nav-sec{padding:12px 16px 6px;font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--suave);background:#fafaf9;border-top:1px solid #f0efed}
+@media print{#tab,#nav,#fundo{display:none!important}}
+
+
+/* ===== CONCEITO BREVE ===== */
+.conceito-breve{margin:0 0 4px;font-size:17px;line-height:1.62;color:var(--texto)}
+.pad-corpo>.conceito-breve:first-child{margin-top:0}
+
+/* ===== MINI-LAUDOS ===== */
+.mini{background:#fff;border:1px solid var(--borda);border-radius:13px;overflow:hidden;margin:0 0 12px}
+.mini.bom{border-left:4px solid #15803d}
+.mini.ruim{border-left:4px solid #b91c1c}
+.mini summary{display:flex;align-items:center;gap:13px;padding:16px 18px;cursor:pointer;list-style:none}
+.mini summary::-webkit-details-marker{display:none}
+.mini[open] summary{border-bottom:1px solid #f5f5f4}
+.mn-em{flex-shrink:0;width:38px;height:38px;border-radius:10px;display:inline-flex;align-items:center;
+  justify-content:center;font-size:19px;background:#fafaf9;border:1px solid var(--borda)}
+.mn-tx{flex:1;min-width:0}
+.mn-tx b{display:block;font-size:17px;line-height:1.3;color:var(--tinta)}
+.mn-tx span{display:block;font-size:14px;color:var(--suave);line-height:1.4;margin-top:2px}
+.mn-seta{flex-shrink:0;color:var(--suave);font-size:15px}
+.mini[open] .mn-seta{transform:rotate(180deg)}
+.mn-corpo{padding:16px 18px 18px}
+.mn-nota{margin:0 0 16px;padding:12px 14px;background:#fafaf9;border-left:3px solid #a8a29e;
+  border-radius:8px;font-size:15px;line-height:1.55;color:var(--cinza)}
+.doc{display:flex;flex-direction:column;gap:11px}
+.mi{border:1px solid var(--borda);border-radius:10px;overflow:hidden;background:#fff}
+.mi.ok{border-left:3px solid #15803d}
+.mi.erro{border-left:3px solid #b91c1c}
+.mi-cab{display:flex;align-items:center;gap:9px;padding:10px 14px;background:#fafaf9;border-bottom:1px solid #f5f5f4;flex-wrap:wrap}
+.mi-n{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#1c1917;color:#fff;
+  font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.mi-t{font-size:14px;font-weight:800;color:var(--tinta)}
+.mi-top{font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:5px;
+  background:#e7e5e4;color:#44403c}
+.mi.ok .mi-top{background:#dcfce7;color:#166534}
+.mi.erro .mi-top{background:#fee2e2;color:#991b1b}
+.mi-txt{margin:0;padding:13px 14px;font-size:16px;line-height:1.6;color:var(--texto)}
+.mi-txt b{color:var(--tinta)}
+.mi-anot{display:flex;gap:9px;align-items:flex-start;padding:12px 14px;border-top:1px dashed #e7e5e4}
+.mi.ok .mi-anot{background:#f0fdf4}
+.mi.erro .mi-anot{background:#fef2f2}
+.mi-marca{flex-shrink:0;font-weight:800;font-size:15px;line-height:1.4}
+.mi.ok .mi-marca{color:#15803d}
+.mi.erro .mi-marca{color:#b91c1c}
+.mi-obs{font-size:15px;line-height:1.55;color:var(--texto)}
+.mi-obs b{color:var(--tinta)}
+
+/* ===== DESTAQUE INICIAL ===== */
+.aviso-escopo{margin:24px 0 0;padding:16px 18px;background:#eff6ff;border:1px solid #bfdbfe;
+  border-radius:12px;font-size:16px;line-height:1.6;color:#1e3a5f}
+.aviso-escopo b{color:#1e40af}
+.aviso-escopo ul{margin:9px 0 0;padding-left:20px}
+.aviso-escopo li{margin:5px 0}
+@media (max-width:520px){.mi-cab{gap:7px}.mi-top{font-size:10px}}
+
+</style>
+</head>
+<body>
+
+<button type="button" id="tab" onclick="N()"><span class="ic">☰</span><span class="lb">Atalhos</span></button>
+<nav id="nav">
+  <div class="nav-cab">
+    <div class="nav-cab-tx"><span>Ir para</span><small>24 tópicos · 5 laudos · simulado</small></div>
+    <button type="button" class="nav-min" onclick="N()">✕</button>
+  </div>
+  <div class="nav-lista">
+<div class="nav-sec">Comece aqui</div>
+<a class="nav-i" href="#regra"><span class="nav-em">🧭</span><span class="nav-tx"><b>A regra de ouro</b><span>Técnico × teórico</span></span></a>
+<a class="nav-i" href="#escopo"><span class="nav-em">📌</span><span class="nav-tx"><b>O que a prova cobra</b><span>e o que não cobra</span></span></a>
+<a class="nav-i" href="#detector"><span class="nav-em">🔍</span><span class="nav-tx"><b>O detector</b><span>10 perguntas na ordem</span></span></a>
+<div class="nav-sec">Os 12 erros técnicos</div>
+<a class="nav-i" href="#T01"><span class="nav-em">🪪</span><span class="nav-tx"><b>T01</b><span>Identificação completa</span></span></a>
+<a class="nav-i" href="#T02"><span class="nav-em">📋</span><span class="nav-tx"><b>T02</b><span>Procedimento com número</span></span></a>
+<a class="nav-i" href="#T03"><span class="nav-em">🎂</span><span class="nav-tx"><b>T03</b><span>Instrumento adequado à idade</span></span></a>
+<a class="nav-i" href="#T04"><span class="nav-em">🔢</span><span class="nav-tx"><b>T04</b><span>Escore que existe na tabela</span></span></a>
+<a class="nav-i" href="#T05"><span class="nav-em">⏳</span><span class="nav-tx"><b>T05</b><span>Validade declarada e justificada</span></span></a>
+<a class="nav-i" href="#T06"><span class="nav-em">✍️</span><span class="nav-tx"><b>T06</b><span>Protocolo e assinatura</span></span></a>
+<a class="nav-i" href="#T07"><span class="nav-em">📚</span><span class="nav-tx"><b>T07</b><span>Referência da área certa</span></span></a>
+<a class="nav-i" href="#T08"><span class="nav-em">🔒</span><span class="nav-tx"><b>T08</b><span>Sigilo e dados pessoais</span></span></a>
+<a class="nav-i" href="#T09"><span class="nav-em">🏷️</span><span class="nav-tx"><b>T09</b><span>Modalidade de documento correta</span></span></a>
+<a class="nav-i" href="#T10"><span class="nav-em">🧪</span><span class="nav-tx"><b>T10</b><span>Instrumento aprovado pelo SATEPSI</span></span></a>
+<a class="nav-i" href="#T11"><span class="nav-em">🗂️</span><span class="nav-tx"><b>T11</b><span>Estrutura e redação técnica</span></span></a>
+<a class="nav-i" href="#T12"><span class="nav-em">📄</span><span class="nav-tx"><b>T12</b><span>Laudas numeradas e rubricadas</span></span></a>
+<div class="nav-sec">Os 12 erros teóricos</div>
+<a class="nav-i" href="#E01"><span class="nav-em">🎯</span><span class="nav-tx"><b>E01</b><span>Conclusão fechada sobre dado probabilístico</span></span></a>
+<a class="nav-i" href="#E02"><span class="nav-em">🧩</span><span class="nav-tx"><b>E02</b><span>Transtorno de personalidade antes dos 18</span></span></a>
+<a class="nav-i" href="#E03"><span class="nav-em">⚖️</span><span class="nav-tx"><b>E03</b><span>Gf e Gc não se confundem</span></span></a>
+<a class="nav-i" href="#E04"><span class="nav-em">🎨</span><span class="nav-tx"><b>E04</b><span>Projetiva não fecha diagnóstico</span></span></a>
+<a class="nav-i" href="#E05"><span class="nav-em">📈</span><span class="nav-tx"><b>E05</b><span>Correlação não é causa</span></span></a>
+<a class="nav-i" href="#E06"><span class="nav-em">🏷️</span><span class="nav-tx"><b>E06</b><span>Descrição antes do rótulo</span></span></a>
+<a class="nav-i" href="#E07"><span class="nav-em">🧠</span><span class="nav-tx"><b>E07</b><span>Modelos de gravidade não se misturam</span></span></a>
+<a class="nav-i" href="#E08"><span class="nav-em">🕰️</span><span class="nav-tx"><b>E08</b><span>A régua é a do desenvolvimento</span></span></a>
+<a class="nav-i" href="#E09"><span class="nav-em">🌊</span><span class="nav-tx"><b>E09</b><span>Traço não é estado</span></span></a>
+<a class="nav-i" href="#E10"><span class="nav-em">🎓</span><span class="nav-tx"><b>E10</b><span>Instrumento mede o que ele mede</span></span></a>
+<a class="nav-i" href="#E11"><span class="nav-em">📉</span><span class="nav-tx"><b>E11</b><span>Percentil é posição, não escore</span></span></a>
+<a class="nav-i" href="#E12"><span class="nav-em">🧾</span><span class="nav-tx"><b>E12</b><span>Diagnóstico com critério declarado</span></span></a>
+<div class="nav-sec">Laudos para treinar</div>
+<a class="nav-i" href="#laudos"><span class="nav-em">📚</span><span class="nav-tx"><b>Os 5 laudos</b><span>1 bom + 4 ruins, anotados</span></span></a>
+<div class="nav-sec">Feche a preparação</div>
+<a class="nav-i" href="#vespera"><span class="nav-em">⏱️</span><span class="nav-tx"><b>Véspera</b><span>30 segundos</span></span></a>
+<a class="nav-i" href="#simulado"><span class="nav-em">🎲</span><span class="nav-tx"><b>Simulado</b><span>técnico ou teórico?</span></span></a>
+<a class="nav-i" href="#referencias"><span class="nav-em">📖</span><span class="nav-tx"><b>Referências</b><span>a base do material</span></span></a>
+  </div>
+</nav>
+<div id="fundo" onclick="N()"></div>
+
+<header class="topo">
+  <div class="wrap">
+    <span class="selo">Prova de amanhã · Medidas 2 · versão master</span>
+    <h1>5 erros <em>técnicos</em> + 5 erros <em>teóricos</em></h1>
+    <p class="sub">Vinte e quatro tópicos, cada um com o conceito, três níveis de exemplo e uma verificação imediata. Depois, cinco laudos anotados trecho por trecho — um bom para imitar, quatro ruins para reconhecer.</p>
+    <p class="meta">24 tópicos · 72 exemplos · 24 verificações · 5 laudos com 30 trechos anotados · funciona offline</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="forma">
+  <div class="forma-c tec"><span class="n">5</span><span class="lb">Erros técnicos</span></div>
+  <div class="forma-x">+</div>
+  <div class="forma-c teo"><span class="n">5</span><span class="lb">Erros teóricos</span></div>
+</div>
+
+<div class="aviso-escopo" id="escopo">
+  <b>O que a prova cobra — e o que ela não cobra.</b>
+  <p style="margin:10px 0 0">Você <b>não</b> precisa dominar o funcionamento de cada teste psicológico: quais itens compõem, como se aplica, como se corrige. O professor não vai cobrar isso. O que você precisa é o <b>básico</b>, e ele resolve a maior parte dos erros técnicos:</p>
+  <ul>
+    <li>Teste de adultos não se aplica em crianças — e o inverso também não.</li>
+    <li>Todo teste usado precisa ser aprovado pelo <b>SATEPSI</b>.</li>
+    <li>Escore tem de existir na tabela do manual.</li>
+    <li>O documento tem prazo de validade, protocolo, rubrica e CRP.</li>
+  </ul>
+  <p style="margin:10px 0 0">O resto é <b>análise</b>: se a conclusão decorre do que foi apresentado, se o conceito foi aplicado corretamente, se há contradição. É nisso que este material treina.</p>
+</div>
+
+<div class="regra" id="regra">
+  <div class="regra-cab"><h2>A regra de ouro: a pergunta que separa os dois</h2></div>
+  <div class="regra-corpo">
+    <div class="regra-par">
+      <div class="regra-l tec">
+        <h3>🔬 Técnico</h3>
+        <p>Falha no <b>como foi feito</b>: o instrumento, a norma, o escore, a forma do documento, o protocolo.</p>
+        <p class="fm">Pergunte: “isto foi executado errado?”</p>
+      </div>
+      <div class="regra-l teo">
+        <h3>🧠 Teórico</h3>
+        <p>Falha no <b>que se afirmou</b>: conceito mal aplicado, inferência indevida, nosologia, desenvolvimento.</p>
+        <p class="fm">Pergunte: “isto está conceitualmente errado?”</p>
+      </div>
+    </div>
+    <div class="regra-teste">
+      <b>O teste que nunca falha:</b> troque o instrumento por outro e veja se o erro some. Se sumir, era <b>técnico</b>. Se continuar errado mesmo com o instrumento certo, era <b>teórico</b>.<br><br>
+      “Aplicou teste infantil em adulto” — troque o teste e o erro desaparece → <b>técnico</b>.<br>
+      “Vocabulário alto indica inteligência fluida” — troque o teste e a frase continua errada → <b>teórico</b>.
+    </div>
+  </div>
+</div>
+
+<section class="parte" id="detector">
+  <div class="parte-num"><span class="c">1</span><span>Antes de tudo</span></div>
+  <h2 class="parte-t">O detector: dez perguntas na ordem</h2>
+  <p class="parte-sub">Leia o laudo inteiro uma vez, sem marcar nada. Depois volte com esta lista. Cada pergunta que responde “não” é um erro candidato — e a marcação TEC/TEO já vem indicada.</p>
+  <div class="det">
+    <div class="det-p"><span class="det-n">1</span><div class="det-tx"><b>Tem os cinco campos de identificação?<span class="det-tag tec">TEC</span></b><span>Nome, idade, solicitante, finalidade e quem informou. Campo vazio, repetido ou trocado é falha.</span></div></div>
+    <div class="det-p"><span class="det-n">2</span><div class="det-tx"><b>Diz quantos encontros, quanto tempo, onde e com que instrumentos?<span class="det-tag tec">TEC</span></b><span>Sem número e sem duração, o procedimento não é replicável.</span></div></div>
+    <div class="det-p"><span class="det-n">3</span><div class="det-tx"><b>O instrumento cabe na idade e está no SATEPSI?<span class="det-tag tec">TEC</span></b><span>Teste infantil em adulto, teste não aprovado, norma de outra faixa.</span></div></div>
+    <div class="det-p"><span class="det-n">4</span><div class="det-tx"><b>Todo escore existe na tabela?<span class="det-tag tec">TEC</span></b><span>Percentil negativo, escore acima do teto: número que não existe.</span></div></div>
+    <div class="det-p"><span class="det-n">5</span><div class="det-tx"><b>Há validade no último parágrafo, com a razão?<span class="det-tag tec">TEC</span></b><span>E vale só para Atestado, Laudo e Relatório.</span></div></div>
+    <div class="det-p"><span class="det-n">6</span><div class="det-tx"><b>Há protocolo assinado por quem recebeu, e CRP na assinatura?<span class="det-tag tec">TEC</span></b><span>Termo assinado por terceiro não substitui.</span></div></div>
+    <div class="det-p"><span class="det-n">7</span><div class="det-tx"><b>As laudas estão numeradas e rubricadas?<span class="det-tag tec">TEC</span></b><span>Sem rubrica, não há como saber se faltou página.</span></div></div>
+    <div class="det-p"><span class="det-n">8</span><div class="det-tx"><b>As referências são da área certa?<span class="det-tag tec">TEC</span></b><span>Marketing sustentando psicologia não sustenta nada.</span></div></div>
+    <div class="det-p"><span class="det-n">9</span><div class="det-tx"><b>Há dado pessoal no corpo do documento?<span class="det-tag tec">TEC</span></b><span>E-mail, telefone, escola, nome de terceiro.</span></div></div>
+    <div class="det-p"><span class="det-n">10</span><div class="det-tx"><b>A conclusão decorre do que foi apresentado?<span class="det-tag teo">TEO</span></b><span>Aqui começa o conceito: o salto entre dado e afirmação.</span></div></div>
+  </div>
+</section>
+
+<section class="parte" id="tecnicos">
+  <div class="parte-num"><span class="c">2</span><span>Parte dois</span></div>
+  <h2 class="parte-t">Os 12 erros técnicos</h2>
+  <p class="parte-sub">Cada tópico traz o conceito em uma frase, os três níveis de exemplo e uma verificação imediata. Errou? A justificativa aparece nos dois casos e você pode responder de novo.</p>
+<section class="pad tec" id="T01">
+  <div class="pad-cab">
+    <span class="pad-em">🪪</span>
+    <div class="pad-id"><span class="pad-cod">T01 · TEC</span><h3>Identificação completa</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">A identificação tem cinco campos: nome do avaliado, idade ou data de nascimento, solicitante, finalidade e quem forneceu a informação. Se um campo vem vazio, repetido ou trocado, o documento deixa de ser atribuível a alguém.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como a etiqueta do caderno: se no lugar do seu nome estiver escrito “nome” três vezes, ninguém sabe de quem é o caderno.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Um laudo que repete o mesmo marcador em todos os campos não identifica ninguém. Sem nome e sem idade, não há como saber de quem ele fala.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>O art. 13 §2 exige os cinco campos. A ausência de nome completo retira do documento o valor probatório: não há sujeito a quem atribuir as conclusões.</p></div></div></div>
+    <div class="verif" id="v-T01" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">No laudo aparece: “Nome: [nome do avaliado] (23 anos) — Data de nascimento: [nome do avaliado]”. O que há de errado?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('T01',0)"><span class="letra">A</span><span>Nada: o marcador protege a identidade do avaliado.</span></button><button type="button" data-i="1" onclick="V('T01',1)"><span class="letra">B</span><span>O mesmo marcador foi repetido em campos diferentes, e a identificação ficou incompleta.</span></button><button type="button" data-i="2" onclick="V('T01',2)"><span class="letra">C</span><span>A idade deveria vir por extenso, não em algarismos.</span></button></div>
+        <div class="verif-fb" id="fb-T01"><b></b><p>O problema não é o anonimato, é a <b>repetição</b>: três campos distintos com o mesmo conteúdo não informam nada. O art. 13 §2 exige cada campo preenchido com a informação própria dele. A idade em algarismos é perfeitamente aceitável.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-T01" onclick="RF('T01')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad tec" id="T02">
+  <div class="pad-cab">
+    <span class="pad-em">📋</span>
+    <div class="pad-id"><span class="pad-cod">T02 · TEC</span><h3>Procedimento com número</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">O procedimento precisa dizer quantos encontros houve, quanto tempo total, em que local e com que instrumentos. Frase que serve para qualquer laudo não informa nada.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como dizer “eu estudei bastante” sem dizer quantas páginas leu. Quem ouve não sabe se foi muito ou pouco.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>“Foram realizadas entrevistas e testes” não diz nada: quantas? quanto tempo? Sem número, ninguém consegue conferir nem repetir o trabalho.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>O art. 13 §3 exige a descrição do procedimento. Sem contagem de encontros e duração, o processo não é replicável e a análise perde o lastro empírico.</p></div></div></div>
+    <div class="verif" id="v-T02" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">Qual trecho de procedimento está tecnicamente adequado?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('T02',0)"><span class="letra">A</span><span>“Realizaram-se avaliações psicológicas no consultório.”</span></button><button type="button" data-i="1" onclick="V('T02',1)"><span class="letra">B</span><span>“O processo avaliativo compreendeu oito encontros, de 12 a 30 de janeiro, totalizando 440 minutos.”</span></button><button type="button" data-i="2" onclick="V('T02',2)"><span class="letra">C</span><span>“Aplicaram-se os instrumentos necessários ao caso.”</span></button></div>
+        <div class="verif-fb" id="fb-T02"><b></b><p>Só a segunda opção traz <b>número, período e duração</b>. As outras duas são frases genéricas que serviriam para qualquer laudo — e é exatamente isso que o art. 13 §3 veda.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-T02" onclick="RF('T02')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad tec" id="T03">
+  <div class="pad-cab">
+    <span class="pad-em">🎂</span>
+    <div class="pad-id"><span class="pad-cod">T03 · TEC</span><h3>Instrumento adequado à idade</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">Cada instrumento tem uma faixa etária de validade. Teste feito para adulto não vale em criança, e o inverso também. A idade do avaliado precisa estar dentro da faixa declarada.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como medir seu sapato com a régua do pé do seu pai: o número sai, mas não serve para você.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Um teste de inteligência para crianças, aplicado num adulto, dá um número que não significa nada. A régua é de outra fase da vida.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>A validade de um instrumento é circunscrita à população de normatização. Aplicar fora da faixa etária invalida a inferência, ainda que o escore seja calculável.</p></div></div></div>
+    <div class="verif" id="v-T03" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">Um laudo de avaliado de 23 anos informa que foi aplicado um teste de inteligência para crianças. Isso é erro?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('T03',0)"><span class="letra">A</span><span>Não, desde que o psicólogo adapte as perguntas.</span></button><button type="button" data-i="1" onclick="V('T03',1)"><span class="letra">B</span><span>Sim: o instrumento não tem faixa etária que contenha 23 anos, e o escore perde validade.</span></button><button type="button" data-i="2" onclick="V('T03',2)"><span class="letra">C</span><span>Não, porque inteligência se mede igual em qualquer idade.</span></button></div>
+        <div class="verif-fb" id="fb-T03"><b></b><p>A normatização é o que dá sentido ao escore. Fora da faixa etária, o número existe mas <b>não significa</b> nada. “Adaptar as perguntas” não resolve: altera o instrumento e destrói a comparabilidade com a norma.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-T03" onclick="RF('T03')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad tec" id="T04">
+  <div class="pad-cab">
+    <span class="pad-em">🔢</span>
+    <div class="pad-id"><span class="pad-cod">T04 · TEC</span><h3>Escore que existe na tabela</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">Todo número apresentado precisa existir na tabela do manual. Percentil vai de 0 a 100: percentil negativo ou acima de cem é sinal de conversão feita de cabeça.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como dizer que você tirou nota −2 numa prova que vale de 0 a 10. Não existe essa nota.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Percentil é uma posição entre 0 e 100. Se o laudo escreve percentil −10, o número foi inventado ou calculado errado.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>O percentil é, por definição, um ponto de corte em distribuição de frequências acumuladas. Valores fora do intervalo [0,100] denunciam erro de conversão ou de transcrição.</p></div></div></div>
+    <div class="verif" id="v-T04" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">No laudo consta “Percentil = −10”. Qual é o problema?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('T04',0)"><span class="letra">A</span><span>Nenhum: percentis podem ser negativos quando o desempenho é muito baixo.</span></button><button type="button" data-i="1" onclick="V('T04',1)"><span class="letra">B</span><span>Percentil varia de 0 a 100; um valor negativo não existe em nenhuma tabela.</span></button><button type="button" data-i="2" onclick="V('T04',2)"><span class="letra">C</span><span>O percentil deveria ser escrito por extenso.</span></button></div>
+        <div class="verif-fb" id="fb-T04"><b></b><p>Desempenho muito baixo corresponde a percentil <b>próximo de zero</b>, nunca negativo. Percentil −10 é número que não existe: indica conversão refeita sem consultar a tabela do manual.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-T04" onclick="RF('T04')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad tec" id="T05">
+  <div class="pad-cab">
+    <span class="pad-em">⏳</span>
+    <div class="pad-id"><span class="pad-cod">T05 · TEC</span><h3>Validade declarada e justificada</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">O prazo de validade vai no último parágrafo, acompanhado da razão. Vale para Atestado, Laudo e Relatório — não para Declaração nem Parecer.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como o prazo de validade do iogurte: precisa estar escrito, e precisa dizer por que dura aquele tempo.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Um laudo sem prazo de validade deixa você sem saber até quando aquelas informações valem. E prazo sem explicação também não serve.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>O art. 17 exige o prazo no último parágrafo, considerando a normatização vigente e a natureza dinâmica dos fenômenos psicológicos. Escopo: Atestado, Laudo e Relatório.</p></div></div></div>
+    <div class="verif" id="v-T05" data-ok="0">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">Um laudo termina sem qualquer indicação de prazo de validade. Isso configura erro?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('T05',0)"><span class="letra">A</span><span>Sim: o art. 17 exige o prazo no último parágrafo do laudo.</span></button><button type="button" data-i="1" onclick="V('T05',1)"><span class="letra">B</span><span>Não: validade é opcional quando o documento é recente.</span></button><button type="button" data-i="2" onclick="V('T05',2)"><span class="letra">C</span><span>Só seria erro se fosse uma declaração.</span></button></div>
+        <div class="verif-fb" id="fb-T05"><b></b><p>No <b>laudo</b>, a validade é obrigatória e tem endereço fixo: o último parágrafo. A terceira opção inverte a regra — é justamente na Declaração que o art. 17 <b>não</b> se aplica.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-T05" onclick="RF('T05')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad tec" id="T06">
+  <div class="pad-cab">
+    <span class="pad-em">✍️</span>
+    <div class="pad-id"><span class="pad-cod">T06 · TEC</span><h3>Protocolo e assinatura</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">A entrega precisa de protocolo assinado por quem recebeu, e o documento precisa de assinatura do psicólogo com o número do CRP. Termo assinado por terceiro não substitui o protocolo.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como o recibo do material escolar: quem assina é quem recebeu, não o colega que estava do lado.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Se os pais assinam “ciente” no lugar de quem pediu o laudo, não há prova de que o solicitante recebeu o documento.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>O art. 16 §1 exige protocolo com assinatura do solicitante, comprovando recebimento e responsabilização pelo uso e pelo sigilo. Assinatura de terceiro não cumpre essa função.</p></div></div></div>
+    <div class="verif" id="v-T06" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">O laudo traz um termo assinado pelos pais do avaliado, mas nenhum protocolo assinado pelo solicitante. Está correto?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('T06',0)"><span class="letra">A</span><span>Sim: a assinatura dos pais vale como protocolo.</span></button><button type="button" data-i="1" onclick="V('T06',1)"><span class="letra">B</span><span>Não: o protocolo precisa ser assinado por quem solicitou e recebeu o documento.</span></button><button type="button" data-i="2" onclick="V('T06',2)"><span class="letra">C</span><span>Sim, desde que haja três cópias do termo.</span></button></div>
+        <div class="verif-fb" id="fb-T06"><b></b><p>O protocolo tem duas funções: provar o <b>recebimento</b> e registrar a <b>responsabilidade pelo uso e pelo sigilo</b>. Os pais assinando por si não comprovam nenhuma das duas em relação ao solicitante. O número de cópias é irrelevante.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-T06" onclick="RF('T06')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad tec" id="T07">
+  <div class="pad-cab">
+    <span class="pad-em">📚</span>
+    <div class="pad-id"><span class="pad-cod">T07 · TEC</span><h3>Referência da área certa</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">Cada afirmação conceitual precisa de referência da própria área. Livro de marketing não sustenta conceito de psicologia, e autor que não trata do tema não fundamenta a afirmação.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como usar o livro de receitas da sua avó para provar que dinossauros existiram. O livro é bom, mas não fala disso.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Citar um livro de vendas para explicar como a percepção funciona não prova nada sobre psicologia. A fonte tem de ser da área.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>O art. 13 §1, VI exige referências. A pertinência temática da fonte é condição de sustentação: bibliografia estranha à área não confere falseabilidade ao enunciado.</p></div></div></div>
+    <div class="verif" id="v-T07" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">O laudo define percepção citando um livro de marketing. Isso é problema?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('T07',0)"><span class="letra">A</span><span>Não, se o livro for de autor reconhecido.</span></button><button type="button" data-i="1" onclick="V('T07',1)"><span class="letra">B</span><span>Sim: a fonte precisa ser da área para sustentar o conceito psicológico.</span></button><button type="button" data-i="2" onclick="V('T07',2)"><span class="letra">C</span><span>Não, desde que a definição esteja correta.</span></button></div>
+        <div class="verif-fb" id="fb-T07"><b></b><p>A autoridade do autor <b>na área dele</b> não se transfere para a psicologia. E mesmo uma definição correta precisa de lastro pertinente: sem fonte adequada, a afirmação fica sem verificabilidade.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-T07" onclick="RF('T07')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad tec" id="T08">
+  <div class="pad-cab">
+    <span class="pad-em">🔒</span>
+    <div class="pad-id"><span class="pad-cod">T08 · TEC</span><h3>Sigilo e dados pessoais</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">O laudo não deve trazer e-mail, telefone, endereço, escola ou nome de terceiros. Sigilo é dever profissional, não cortesia.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como escrever o telefone da sua casa num desenho que vai ficar pendurado na escola: não é lugar para isso.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Colocar o contato pessoal do avaliado dentro do laudo expõe a pessoa. O documento circula, e o dado vai junto.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>Os arts. 9º e 10 do Código de Ética impõem o sigilo. A inclusão de identificadores pessoais no corpo técnico viola o dever de proteção da intimidade.</p></div></div></div>
+    <div class="verif" id="v-T08" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">O laudo traz o e-mail e o telefone pessoais do avaliado “para retorno”. Isso é adequado?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('T08',0)"><span class="letra">A</span><span>Sim, facilita o contato com o avaliado.</span></button><button type="button" data-i="1" onclick="V('T08',1)"><span class="letra">B</span><span>Não: dado pessoal de contato não deve constar no corpo do documento técnico.</span></button><button type="button" data-i="2" onclick="V('T08',2)"><span class="letra">C</span><span>Sim, desde que o avaliado tenha autorizado.</span></button></div>
+        <div class="verif-fb" id="fb-T08"><b></b><p>A finalidade prática não justifica a exposição. O laudo é documento que <b>circula</b> — e o dado pessoal circula com ele. O canal de contato pertence ao cadastro do serviço, não ao texto técnico.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-T08" onclick="RF('T08')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad tec" id="T09">
+  <div class="pad-cab">
+    <span class="pad-em">🏷️</span>
+    <div class="pad-id"><span class="pad-cod">T09 · TEC</span><h3>Modalidade de documento correta</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">São cinco modalidades: Declaração, Atestado, Relatório (Psicológico ou Multiprofissional), Laudo e Parecer. O título e a estrutura têm de corresponder à finalidade de cada uma.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como chamar de “prova” uma lição de casa: são coisas diferentes, com regras diferentes.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Uma declaração só registra que houve atendimento. Se ela afirma diagnóstico, está fazendo o que não pode.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>O art. 8 fixa rol taxativo de cinco incisos (seis documentos, pois o III desdobra). Cada modalidade tem finalidade própria, e a declaração não registra sintoma (art. 9 §1).</p></div></div></div>
+    <div class="verif" id="v-T09" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">Um documento intitulado “Declaração” afirma diagnóstico e prognóstico no corpo. Está correto?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('T09',0)"><span class="letra">A</span><span>Sim, desde que assinado pelo psicólogo.</span></button><button type="button" data-i="1" onclick="V('T09',1)"><span class="letra">B</span><span>Não: a declaração não registra sintoma nem diagnóstico — é outra modalidade.</span></button><button type="button" data-i="2" onclick="V('T09',2)"><span class="letra">C</span><span>Sim, se o diagnóstico estiver fundamentado.</span></button></div>
+        <div class="verif-fb" id="fb-T09"><b></b><p>O problema não é a fundamentação, é a <b>modalidade</b>. O art. 9 §1 veda o registro de sintomas na Declaração. Para afirmar diagnóstico, o documento adequado seria o laudo ou o atestado.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-T09" onclick="RF('T09')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad tec" id="T10">
+  <div class="pad-cab">
+    <span class="pad-em">🧪</span>
+    <div class="pad-id"><span class="pad-cod">T10 · TEC</span><h3>Instrumento aprovado pelo SATEPSI</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">Todo instrumento usado em avaliação precisa ter parecer favorável do SATEPSI, o sistema do Conselho Federal de Psicologia que avalia os testes psicológicos.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como um remédio que só pode ser vendido depois de aprovado: o teste também precisa de avaliação antes de ser usado.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Nem todo teste que existe pode ser usado. O SATEPSI é quem diz se aquele instrumento tem condições técnicas de ser aplicado.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>A Resolução CFP 31/2022 condiciona o uso de instrumentos à avaliação pelo SATEPSI. Instrumento sem parecer favorável não fundamenta conclusão técnica.</p></div></div></div>
+    <div class="verif" id="v-T10" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">O laudo usa um instrumento que não consta do SATEPSI com parecer favorável. Isso é erro?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('T10',0)"><span class="letra">A</span><span>Não, se o psicólogo conhecer bem o instrumento.</span></button><button type="button" data-i="1" onclick="V('T10',1)"><span class="letra">B</span><span>Sim: o uso em avaliação exige parecer favorável do SATEPSI.</span></button><button type="button" data-i="2" onclick="V('T10',2)"><span class="letra">C</span><span>Não, desde que o instrumento seja usado no exterior.</span></button></div>
+        <div class="verif-fb" id="fb-T10"><b></b><p>O conhecimento do profissional não substitui a avaliação do instrumento. E uso no exterior <b>não equivale</b> a aprovação no Brasil: a normatização e a validação precisam ser verificadas para a população avaliada.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-T10" onclick="RF('T10')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad tec" id="T11">
+  <div class="pad-cab">
+    <span class="pad-em">🗂️</span>
+    <div class="pad-id"><span class="pad-cod">T11 · TEC</span><h3>Estrutura e redação técnica</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">O laudo tem seis itens na ordem do art. 13: identificação, descrição da demanda, procedimento, análise, conclusão e referências. A redação é impessoal e em terceira pessoa.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como uma receita de bolo: tem ordem. E não se escreve “eu acho que o bolo ficou bom”, escreve-se “o bolo ficou assado”.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Pular da aplicação dos testes direto para o diagnóstico deixa de fora a parte mais importante: a análise. E escrever “na minha opinião” tira o caráter técnico.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>O art. 13 §1 estabelece a sequência obrigatória, e o art. 6 §4 exige impessoalidade e terceira pessoa. Ambas são exigências de forma, portanto falhas técnicas.</p></div></div></div>
+    <div class="verif" id="v-T11" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">Num laudo, a conclusão aparece logo depois do procedimento, sem seção de análise. Qual é o problema?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('T11',0)"><span class="letra">A</span><span>Nenhum: a conclusão pode vir onde o psicólogo preferir.</span></button><button type="button" data-i="1" onclick="V('T11',1)"><span class="letra">B</span><span>Falta a análise, item obrigatório do art. 13 §1, e a ordem da estrutura foi quebrada.</span></button><button type="button" data-i="2" onclick="V('T11',2)"><span class="letra">C</span><span>O problema é apenas estético, sem consequência técnica.</span></button></div>
+        <div class="verif-fb" id="fb-T11"><b></b><p>A análise é o item que <b>liga o dado à conclusão</b>. Sem ela, o leitor não consegue verificar o raciocínio — e a conclusão vira afirmação gratuita. A ordem do art. 13 não é opção de estilo.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-T11" onclick="RF('T11')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad tec" id="T12">
+  <div class="pad-cab">
+    <span class="pad-em">📄</span>
+    <div class="pad-id"><span class="pad-cod">T12 · TEC</span><h3>Laudas numeradas e rubricadas</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">Cada lauda precisa de numeração sequencial e rubrica, com assinatura e CRP ao final. Sem isso, não há como saber se falta página nem a quem atribuir o texto.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como um gibizinho sem número de página: se cair uma folha, ninguém percebe que faltou.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Páginas soltas sem rubrica podem ser trocadas sem deixar sinal. A numeração e a rubrica protegem o documento.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>O art. 5 §8 exige laudas numeradas e rubricadas. A função é assegurar a integridade documental e a rastreabilidade da autoria.</p></div></div></div>
+    <div class="verif" id="v-T12" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">Um laudo de 14 páginas traz numeração, mas nenhuma rubrica e nenhum CRP na assinatura. Está adequado?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('T12',0)"><span class="letra">A</span><span>Sim: a numeração já garante a integridade do documento.</span></button><button type="button" data-i="1" onclick="V('T12',1)"><span class="letra">B</span><span>Não: faltam a rubrica nas laudas e a identificação profissional com CRP.</span></button><button type="button" data-i="2" onclick="V('T12',2)"><span class="letra">C</span><span>Sim, desde que a última página esteja assinada.</span></button></div>
+        <div class="verif-fb" id="fb-T12"><b></b><p>A numeração mostra a sequência, mas <b>não impede a substituição</b> de uma lauda. A rubrica em cada página é o que assegura a integridade, e o CRP é o que atribui a responsabilidade técnica.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-T12" onclick="RF('T12')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</section>
+
+<section class="parte" id="teoricos">
+  <div class="parte-num"><span class="c">3</span><span>Parte três</span></div>
+  <h2 class="parte-t">Os 12 erros teóricos</h2>
+  <p class="parte-sub">Aqui entra o conteúdo do semestre: inferência, nosologia, teorias da inteligência, personalidade e desenvolvimento.</p>
+<section class="pad teo" id="E01">
+  <div class="pad-cab">
+    <span class="pad-em">🎯</span>
+    <div class="pad-id"><span class="pad-cod">E01 · TEO</span><h3>Conclusão fechada sobre dado probabilístico</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">Escore indica probabilidade, não certeza. Fechar diagnóstico categórico a partir de um instrumento de rastreio é erro de inferência — sobretudo quando o próprio texto admite o limite logo depois.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como olhar uma nuvem escura e dizer “vai chover às três da tarde”. A nuvem sugere, não garante.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Um teste de rastreio aponta que vale investigar. Ele não fecha diagnóstico — e fechar é afirmar mais do que o dado permite.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>A inferência diagnóstica exige convergência de fontes. Instrumento de rastreio tem função de triagem; concluir a partir dele é salto inferencial, vedado pelo art. 13 §5, III.</p></div></div></div>
+    <div class="verif" id="v-E01" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">O laudo afirma “confirma-se o diagnóstico” com base num inventário de rastreio e, duas linhas depois, admite que não pode afirmar. Qual é o erro?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('E01',0)"><span class="letra">A</span><span>Nenhum: o instrumento confirmou o quadro.</span></button><button type="button" data-i="1" onclick="V('E01',1)"><span class="letra">B</span><span>Conclusão fechada sobre dado probabilístico, agravada pela contradição interna.</span></button><button type="button" data-i="2" onclick="V('E01',2)"><span class="letra">C</span><span>Apenas um problema de digitação.</span></button></div>
+        <div class="verif-fb" id="fb-E01"><b></b><p>São dois problemas somados: o <b>salto inferencial</b> (rastreio não confirma) e a <b>autocontradição</b> (afirmar e negar no mesmo parágrafo). Um laudo que se contradiz não sustenta a própria conclusão.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-E01" onclick="RF('E01')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad teo" id="E02">
+  <div class="pad-cab">
+    <span class="pad-em">🧩</span>
+    <div class="pad-id"><span class="pad-cod">E02 · TEO</span><h3>Transtorno de personalidade antes dos 18</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">O DSM-5 só permite o diagnóstico formal de transtorno da personalidade a partir dos 18 anos. Antes disso, descrevem-se traços e prejuízos, sem fechar o diagnóstico.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como decidir que profissão uma criança vai ter olhando o que ela brinca hoje. Ela ainda está mudando.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Na adolescência a personalidade ainda está em formação. Fechar um diagnóstico definitivo cedo confunde fase do desenvolvimento com transtorno.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>O DSM-5 estabelece o critério etário para os transtornos da personalidade. Traços podem ser descritos, mas o diagnóstico formal antes dos 18 contraria o critério nosológico.</p></div></div></div>
+    <div class="verif" id="v-E02" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">Um laudo de adolescente de 15 anos fecha o diagnóstico de Transtorno de Personalidade Borderline. Está correto?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('E02',0)"><span class="letra">A</span><span>Sim, se os sintomas forem intensos.</span></button><button type="button" data-i="1" onclick="V('E02',1)"><span class="letra">B</span><span>Não: o diagnóstico formal de transtorno da personalidade só cabe a partir dos 18 anos.</span></button><button type="button" data-i="2" onclick="V('E02',2)"><span class="letra">C</span><span>Sim, desde que dois instrumentos confirmem.</span></button></div>
+        <div class="verif-fb" id="fb-E02"><b></b><p>A intensidade dos sintomas <b>não altera o critério etário</b>, e a convergência de instrumentos também não. O correto é descrever os traços e o prejuízo, registrando a hipótese como em avaliação — sem fechar o diagnóstico.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-E02" onclick="RF('E02')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad teo" id="E03">
+  <div class="pad-cab">
+    <span class="pad-em">⚖️</span>
+    <div class="pad-id"><span class="pad-cod">E03 · TEO</span><h3>Gf e Gc não se confundem</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">Inteligência fluida (Gf) é raciocinar em situação nova. Inteligência cristalizada (Gc) é o conhecimento adquirido pela cultura. Vocabulário e informação geral são Gc, não Gf.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>Saber muitas palavras é ter uma biblioteca cheia. Resolver um problema que você nunca viu é outra coisa: é saber pensar sem livro.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Uma pessoa pode saber muitas palavras e ter dificuldade com problemas novos — ou o contrário. São capacidades diferentes.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>Na teoria de Cattell-Horn, Gf designa o raciocínio em situações novas e Gc o conhecimento aculturado. Vocabulário é marcador clássico de Gc; atribuí-lo a Gf é erro conceitual.</p></div></div></div>
+    <div class="verif" id="v-E03" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">O laudo diz: “vocabulário excepcional, indicando alta inteligência fluida”. Qual é o erro?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('E03',0)"><span class="letra">A</span><span>Nenhum: vocabulário mede inteligência fluida.</span></button><button type="button" data-i="1" onclick="V('E03',1)"><span class="letra">B</span><span>Vocabulário é indicador de inteligência cristalizada (Gc), não fluida (Gf).</span></button><button type="button" data-i="2" onclick="V('E03',2)"><span class="letra">C</span><span>O erro é usar a palavra “excepcional”.</span></button></div>
+        <div class="verif-fb" id="fb-E03"><b></b><p>Trocar o instrumento <b>não resolve</b> esse erro: a frase continuaria errada com qualquer teste. É exatamente isso que o caracteriza como erro teórico — o conceito atribuído ao dado está invertido.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-E03" onclick="RF('E03')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad teo" id="E04">
+  <div class="pad-cab">
+    <span class="pad-em">🎨</span>
+    <div class="pad-id"><span class="pad-cod">E04 · TEO</span><h3>Projetiva não fecha diagnóstico</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">Técnicas projetivas geram hipóteses a compor com entrevista, história e demais instrumentos. Ler um desenho como prova direta de um quadro clínico é interpretação sem mediação teórica.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como dizer que quem desenha sol está feliz e quem desenha chuva está triste. O desenho sozinho não conta a história toda.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Ver uma casa parecida com um caixão no desenho e concluir que a pessoa tem um quadro grave é ir longe demais com uma pista só.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>A interpretação projetiva depende de sistema de análise e de integração com outras fontes. A leitura literal do signo gráfico como indicador diagnóstico carece de sustentação.</p></div></div></div>
+    <div class="verif" id="v-E04" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">O laudo lê a casa desenhada como “caixão” e conclui quadro psicótico. Qual é o problema?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('E04',0)"><span class="letra">A</span><span>Nenhum: o desenho revela o conteúdo latente.</span></button><button type="button" data-i="1" onclick="V('E04',1)"><span class="letra">B</span><span>Interpretação projetiva usada como prova diagnóstica, sem integração com outras fontes.</span></button><button type="button" data-i="2" onclick="V('E04',2)"><span class="letra">C</span><span>O desenho deveria ter sido feito com lápis de cor.</span></button></div>
+        <div class="verif-fb" id="fb-E04"><b></b><p>Mesmo admitindo que a técnica projetiva acesse conteúdos latentes, <b>um signo isolado não fecha quadro clínico</b>. A hipótese precisa ser confrontada com entrevista, história e os demais instrumentos.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-E04" onclick="RF('E04')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad teo" id="E05">
+  <div class="pad-cab">
+    <span class="pad-em">📈</span>
+    <div class="pad-id"><span class="pad-cod">E05 · TEO</span><h3>Correlação não é causa</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">Dois fenômenos aparecerem juntos não prova que um causou o outro. O laudo precisa levantar hipóteses concorrentes antes de afirmar causalidade.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>Sorvete e afogamento aumentam no verão, mas sorvete não causa afogamento. Os dois aumentam por causa do calor.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Se alguém dormiu mal e foi mal na avaliação, não dá para afirmar que o problema de atenção causou o mau desempenho. Pode ser o sono.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>A inferência causal exige controle de variáveis concorrentes. Na avaliação psicológica, sono, medicação e escolaridade são explicações rivais que precisam ser consideradas.</p></div></div></div>
+    <div class="verif" id="v-E05" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">O laudo afirma: “o quadro depressivo determinou o rebaixamento de QI”. O que há de errado?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('E05',0)"><span class="letra">A</span><span>Nada: a depressão sempre rebaixa o QI.</span></button><button type="button" data-i="1" onclick="V('E05',1)"><span class="letra">B</span><span>Afirma causalidade a partir de associação, sem excluir explicações concorrentes.</span></button><button type="button" data-i="2" onclick="V('E05',2)"><span class="letra">C</span><span>O QI não pode ser medido em pessoas deprimidas.</span></button></div>
+        <div class="verif-fb" id="fb-E05"><b></b><p>A afirmação erra duas vezes: trata associação como causa e usa “sempre” de forma implícita. O adequado seria apontar a <b>hipótese</b> e declarar as alternativas que não foram controladas.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-E05" onclick="RF('E05')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad teo" id="E06">
+  <div class="pad-cab">
+    <span class="pad-em">🏷️</span>
+    <div class="pad-id"><span class="pad-cod">E06 · TEO</span><h3>Descrição antes do rótulo</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">O laudo deve descrever o comportamento observado antes de nomeá-lo. Escrever “comportamento borderline” sem descrever nada é substituir a observação pelo rótulo.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como dizer “ele é bagunceiro” sem contar o que ele fez. Conte primeiro: deixou os brinquedos espalhados três vezes.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Dizer que alguém “tem traços narcísicos” sem dar um único exemplo não ensina nada a quem lê. O comportamento precisa aparecer.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>O art. 13 §5 exige que a análise se sustente nos dados coletados. A nomeação sem descrição comportamental rompe a cadeia entre observação e interpretação.</p></div></div></div>
+    <div class="verif" id="v-E06" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">O laudo registra apenas “apresenta traços narcísicos”, sem nenhum exemplo. O que falta?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('E06',0)"><span class="letra">A</span><span>Nada: o rótulo técnico já é suficiente.</span></button><button type="button" data-i="1" onclick="V('E06',1)"><span class="letra">B</span><span>A descrição dos comportamentos observados que sustentariam essa interpretação.</span></button><button type="button" data-i="2" onclick="V('E06',2)"><span class="letra">C</span><span>A assinatura de um segundo profissional.</span></button></div>
+        <div class="verif-fb" id="fb-E06"><b></b><p>Sem a descrição, o leitor não tem como <b>verificar</b> a interpretação. O rótulo passa a valer pela autoridade de quem escreve, não pelo dado — e é isso que a norma veda.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-E06" onclick="RF('E06')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad teo" id="E07">
+  <div class="pad-cab">
+    <span class="pad-em">🧠</span>
+    <div class="pad-id"><span class="pad-cod">E07 · TEO</span><h3>Modelos de gravidade não se misturam</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">Kernberg mede gravidade pela agressão, Kohut pelo narcisismo, Blatt pela relação entre self e outro. Atribuir a um autor o modelo de outro é erro de referencial.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como dizer que a regra do futebol vale para o basquete. Cada jogo tem a sua regra.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Se o laudo diz que usou o modelo de Kohut para medir agressividade, trocou o autor: agressão é o critério de Kernberg.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>Os modelos psicanalíticos de organização da personalidade têm critérios distintos de gravidade. A atribuição cruzada denuncia desconhecimento do referencial declarado.</p></div></div></div>
+    <div class="verif" id="v-E07" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">O laudo afirma: “a gravidade foi estimada pelo modelo de Kohut, que mede o nível de agressividade”. Qual é o erro?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('E07',0)"><span class="letra">A</span><span>Nenhum: Kohut trabalha com agressividade.</span></button><button type="button" data-i="1" onclick="V('E07',1)"><span class="letra">B</span><span>O critério de agressão pertence a Kernberg; Kohut trabalha com narcisismo.</span></button><button type="button" data-i="2" onclick="V('E07',2)"><span class="letra">C</span><span>O modelo de Kohut não pode ser usado em laudos.</span></button></div>
+        <div class="verif-fb" id="fb-E07"><b></b><p>A confusão é de <b>atribuição teórica</b>, não de aplicação. Kernberg organiza a gravidade pelo continuum de agressão; Kohut, pelo narcisismo. O PODF, aliás, é instrumento associado a Kernberg.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-E07" onclick="RF('E07')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad teo" id="E08">
+  <div class="pad-cab">
+    <span class="pad-em">🕰️</span>
+    <div class="pad-id"><span class="pad-cod">E08 · TEO</span><h3>A régua é a do desenvolvimento</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">O que é esperado numa fase do desenvolvimento não é esperado em outra. Interpretar resultado infantil com expectativa adulta, ou o contrário, distorce a análise.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>Não se espera que uma criança de 6 anos leia como uma de 12. Cada idade tem o que é normal para ela.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Comparar o desempenho de uma criança com a régua de outra faixa etária faz parecer problema o que é apenas desenvolvimento.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>A interpretação do desempenho exige referencial desenvolvimentista. A norma etária inadequada produz tanto falso positivo quanto falso negativo.</p></div></div></div>
+    <div class="verif" id="v-E08" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">Um laudo avalia uma criança de 6 anos usando norma de 9 a 12 anos e conclui desempenho abaixo do esperado. Qual é o erro?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('E08',0)"><span class="letra">A</span><span>Nenhum: norma mais exige mais rigor.</span></button><button type="button" data-i="1" onclick="V('E08',1)"><span class="letra">B</span><span>A régua de comparação é de outra fase do desenvolvimento, e a conclusão perde validade.</span></button><button type="button" data-i="2" onclick="V('E08',2)"><span class="letra">C</span><span>Crianças de 6 anos não podem ser avaliadas.</span></button></div>
+        <div class="verif-fb" id="fb-E08"><b></b><p>O rigor aparente é na verdade <b>erro de referencial</b>: a criança é comparada ao que ela ainda não deveria saber fazer. O resultado é um falso positivo de déficit.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-E08" onclick="RF('E08')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad teo" id="E09">
+  <div class="pad-cab">
+    <span class="pad-em">🌊</span>
+    <div class="pad-id"><span class="pad-cod">E09 · TEO</span><h3>Traço não é estado</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">Traço é estável e atravessa situações; estado é situacional e reversível. Comportamento de uma sessão, sob sono irregular ou medicação, não prova traço de personalidade.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>Ficar bravo num dia em que você dormiu mal não quer dizer que você seja uma pessoa brava. Foi aquele dia.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Se o laudo descreve agitação numa sessão e conclui “temperamento explosivo”, transformou um momento numa característica permanente.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>A distinção traço–estado é central na avaliação da personalidade. Inferir traço a partir de observação única, sem controlar condições situacionais, é erro de generalização.</p></div></div></div>
+    <div class="verif" id="v-E09" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">O laudo diz “o temperamento da criança é explosivo”, mas registra sono irregular e troca recente de escola. O que há de errado?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('E09',0)"><span class="letra">A</span><span>Nada: o comportamento observado define o temperamento.</span></button><button type="button" data-i="1" onclick="V('E09',1)"><span class="letra">B</span><span>Conclui um traço permanente a partir de estado situacional, sem controlar as condições.</span></button><button type="button" data-i="2" onclick="V('E09',2)"><span class="letra">C</span><span>O sono não interfere no comportamento infantil.</span></button></div>
+        <div class="verif-fb" id="fb-E09"><b></b><p>O próprio texto oferece as <b>explicações concorrentes</b> e as ignora. Antes de falar em temperamento, seria preciso observar o comportamento em condições estáveis e em mais de uma situação.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-E09" onclick="RF('E09')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad teo" id="E10">
+  <div class="pad-cab">
+    <span class="pad-em">🎓</span>
+    <div class="pad-id"><span class="pad-cod">E10 · TEO</span><h3>Instrumento mede o que ele mede</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">Cada instrumento mede o construto que a sua base teórica define. Teste de memória não mede inteligência geral, e instrumento de rastreio não confirma diagnóstico.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como usar o termômetro para medir a altura: o aparelho é bom, mas mede outra coisa.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Aplicar um teste de memória e concluir sobre inteligência geral é tirar do instrumento uma resposta que ele não dá.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>A correspondência entre construto e instrumento é condição de validade da inferência. Usar medida de um domínio para concluir sobre outro é erro de interpretação.</p></div></div></div>
+    <div class="verif" id="v-E10" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">O laudo informa que aplicou um teste de memória “para avaliar inteligência geral”. Qual é o problema?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('E10',0)"><span class="letra">A</span><span>Nenhum: memória e inteligência são a mesma coisa.</span></button><button type="button" data-i="1" onclick="V('E10',1)"><span class="letra">B</span><span>O instrumento mede memória, não inteligência geral — a conclusão extrapola o construto medido.</span></button><button type="button" data-i="2" onclick="V('E10',2)"><span class="letra">C</span><span>O teste de memória não pode ser usado em laudos.</span></button></div>
+        <div class="verif-fb" id="fb-E10"><b></b><p>Memória é um <b>componente</b> do funcionamento cognitivo, não sinônimo de inteligência geral. O instrumento pode estar perfeitamente aplicado e a conclusão continua errada — por isso o erro é teórico.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-E10" onclick="RF('E10')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad teo" id="E11">
+  <div class="pad-cab">
+    <span class="pad-em">📉</span>
+    <div class="pad-id"><span class="pad-cod">E11 · TEO</span><h3>Percentil é posição, não escore</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">Percentil indica a posição relativa numa distribuição, de 0 a 100. Não é nota, não é ponto de QI e não se compara entre instrumentos diferentes.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>Estar em percentil 90 é estar à frente de 90 crianças num grupo de 100. Não quer dizer que acertou 90 questões.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Dizer que a diferença entre percentil 90 e percentil 20 é de “70 pontos de QI” mistura duas medidas que não têm nada a ver.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>O percentil é uma medida ordinal de posição. Diferenças de percentil não correspondem a diferenças lineares de escore, sobretudo entre instrumentos distintos.</p></div></div></div>
+    <div class="verif" id="v-E11" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">O laudo afirma: “percentil 90 em memória e 20 em atenção, logo a diferença é de 70 pontos de QI”. Qual é o erro?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('E11',0)"><span class="letra">A</span><span>Nenhum: a subtração está correta.</span></button><button type="button" data-i="1" onclick="V('E11',1)"><span class="letra">B</span><span>Percentil é posição relativa, não escore de QI — a diferença não pode ser convertida assim.</span></button><button type="button" data-i="2" onclick="V('E11',2)"><span class="letra">C</span><span>O percentil deveria ser calculado sobre 200.</span></button></div>
+        <div class="verif-fb" id="fb-E11"><b></b><p>A conta aritmética está certa e a conclusão está errada: <b>subtrair percentis não produz pontos de QI</b>. Além disso, os percentis vêm de instrumentos diferentes, com distribuições diferentes.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-E11" onclick="RF('E11')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad teo" id="E12">
+  <div class="pad-cab">
+    <span class="pad-em">🧾</span>
+    <div class="pad-id"><span class="pad-cod">E12 · TEO</span><h3>Diagnóstico com critério declarado</h3></div>
+  </div>
+  <div class="pad-corpo">
+    <p class="conceito-breve">Afirmar um diagnóstico exige dizer qual sistema classificatório foi usado e quais critérios o avaliado preenche. Citar só o código, sem critério, não fundamenta.</p>
+    <div class="ex3"><div class="ex3-c"><span class="ex3-em">🧒</span><div class="ex3-tx"><b>Criança</b><p>É como dizer “ele faltou à aula” sem dizer em que dia. Quem ouve não consegue conferir.</p></div></div><div class="ex3-c"><span class="ex3-em">💬</span><div class="ex3-tx"><b>Leigo</b><p>Escrever só o código do transtorno, sem mostrar quais sinais a pessoa apresenta, deixa o diagnóstico sem prova.</p></div></div><div class="ex3-c"><span class="ex3-em">🎓</span><div class="ex3-tx"><b>Acadêmico</b><p>O diagnóstico nosológico pressupõe a verificação de critérios. A menção ao código sem a demonstração do preenchimento é afirmação sem lastro verificável.</p></div></div></div>
+    <div class="verif" id="v-E12" data-ok="1">
+      <div class="verif-cab"><span>✓ Verificação de aprendizado</span></div>
+      <div class="verif-corpo">
+        <p class="verif-q">O laudo cita apenas “CID F41.1”, sem declarar o sistema nem os critérios atendidos. O que falta?</p>
+        <div class="verif-ops"><button type="button" data-i="0" onclick="V('E12',0)"><span class="letra">A</span><span>Nada: o código já identifica o transtorno.</span></button><button type="button" data-i="1" onclick="V('E12',1)"><span class="letra">B</span><span>A declaração do sistema classificatório e a demonstração dos critérios que o avaliado preenche.</span></button><button type="button" data-i="2" onclick="V('E12',2)"><span class="letra">C</span><span>A tradução do código para o português.</span></button></div>
+        <div class="verif-fb" id="fb-E12"><b></b><p>O código identifica a <b>categoria</b>, não prova que a pessoa a preenche. Sem os critérios demonstrados, o leitor não tem como verificar se o diagnóstico se sustenta — e é essa verificação que a prova cobra.</p></div>
+        <div class="verif-rodape"><button type="button" class="verif-refazer" id="rf-E12" onclick="RF('E12')">↻ Responder novamente</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</section>
+
+<section class="parte" id="laudos">
+  <div class="parte-num"><span class="c">4</span><span>Parte quatro</span></div>
+  <h2 class="parte-t">Cinco laudos, trecho por trecho</h2>
+  <p class="parte-sub">Comece pelo laudo <b>bom</b> — ele mostra o padrão a imitar, com cada trecho anotado pelo tópico que cumpre. Depois os quatro ruins: leia o trecho, tente identificar o erro, e só então abra a anotação.</p>
+<details class="mini bom" id="L0" open>
+  <summary>
+    <span class="mn-em">✅</span>
+    <span class="mn-tx"><b>Laudo BOM — o modelo a imitar</b><span>Criança de 9 anos · encaminhamento escolar · laudo completo</span></span>
+    <span class="mn-seta">▾</span>
+  </summary>
+  <div class="mn-corpo">
+    <p class="mn-nota">Este é o modelo de referência. Cada trecho abaixo está anotado com o tópico que ele cumpre. Leia primeiro o texto, depois a anotação.</p>
+    <div class="doc">    <div class="mi ok">
+      <div class="mi-cab"><span class="mi-n">1</span><span class="mi-t">1. Identificação</span><span class="mi-top">T01</span></div>
+      <p class="mi-txt"><b>1. Identificação.</b> Nome: [avaliado], 9 anos, nascido em [data]. Solicitante: [escola]. Finalidade: investigar queixa de dificuldade de aprendizagem. Informações fornecidas pela mãe e pela professora.</p>
+      <div class="mi-anot"><span class="mi-marca">✓</span><span class="mi-obs">Os cinco campos estão presentes e distintos: nome, idade, solicitante, finalidade e quem informou. É o T01 cumprido.</span></div>
+    </div>
+    <div class="mi ok">
+      <div class="mi-cab"><span class="mi-n">2</span><span class="mi-t">2. Descrição da demanda</span><span class="mi-top">T03</span></div>
+      <p class="mi-txt"><b>2. Descrição da demanda.</b> A escola relata dificuldade persistente em leitura desde o 2º ano. A mãe relata que a criança evita tarefas de leitura em casa. Não há relato de alteração de sono ou alimentação.</p>
+      <div class="mi-anot"><span class="mi-marca">✓</span><span class="mi-obs">A demanda vem de quem a formulou, com o relato de cada fonte separado. Nada é afirmado sem atribuição.</span></div>
+    </div>
+    <div class="mi ok">
+      <div class="mi-cab"><span class="mi-n">3</span><span class="mi-t">3. Procedimento</span><span class="mi-top">T02</span></div>
+      <p class="mi-txt"><b>3. Procedimento.</b> Foram realizados cinco encontros entre 10 de março e 4 de abril, totalizando 300 minutos, em sala do serviço-escola. Instrumentos: entrevista com a mãe, entrevista com a professora, observação em sala e um teste de desempenho escolar com norma brasileira para a faixa de 6 a 11 anos, aprovado pelo SATEPSI.</p>
+      <div class="mi-anot"><span class="mi-marca">✓</span><span class="mi-obs">Número de encontros, período, duração, local, instrumentos e a faixa etária do instrumento — tudo declarado. É o T02 no seu formato mais completo.</span></div>
+    </div>
+    <div class="mi ok">
+      <div class="mi-cab"><span class="mi-n">4</span><span class="mi-t">4. Análise</span><span class="mi-top">T11</span></div>
+      <p class="mi-txt"><b>4. Análise.</b> O desempenho em leitura situa-se abaixo do esperado para a idade e a escolaridade, com percentil 12 no instrumento aplicado. Observou-se que o resultado se concentra em tarefas de decodificação; a compreensão oral permanece adequada. Não se observou prejuízo em atenção sustentada nas duas sessões de observação.</p>
+      <div class="mi-anot"><span class="mi-marca">✓</span><span class="mi-obs">A análise descreve o dado, localiza o prejuízo, controla uma hipótese concorrente e não rotula. É o T11 com a redação impessoal exigida.</span></div>
+    </div>
+    <div class="mi ok">
+      <div class="mi-cab"><span class="mi-n">5</span><span class="mi-t">5. Conclusão</span><span class="mi-top">E01</span></div>
+      <p class="mi-txt"><b>5. Conclusão.</b> Os dados são compatíveis com dificuldade específica em leitura, de caráter provisório. Esta conclusão não fecha diagnóstico nosológico: o instrumento aplicado é de desempenho escolar e não substitui avaliação diagnóstica específica. Recomenda-se avaliação complementar e acompanhamento pedagógico.</p>
+      <div class="mi-anot"><span class="mi-marca">✓</span><span class="mi-obs">Conclusão como formulação provisória, com o limite do instrumento declarado e o encaminhamento indicado. É o E01 bem resolvido — o oposto da conclusão fechada.</span></div>
+    </div>
+    <div class="mi ok">
+      <div class="mi-cab"><span class="mi-n">6</span><span class="mi-t">6. Referências</span><span class="mi-top">T05</span></div>
+      <p class="mi-txt"><b>6. Referências.</b> [Autor da área] (ano), obra de avaliação escolar. Os achados deste documento têm validade de 2 anos, considerando a natureza dinâmica do desenvolvimento infantil e a necessidade de reavaliação pedagógica. [Local], [data]. [Nome], CRP [número]. Laudas numeradas e rubricadas.</p>
+      <div class="mi-anot"><span class="mi-marca">✓</span><span class="mi-obs">Referência da área, prazo de validade no último parágrafo com a razão declarada, assinatura com CRP e laudas rubricadas. Fecha T05, T07, T12 e T06 de uma vez.</span></div>
+    </div></div>
+  </div>
+</details>
+<details class="mini ruim" id="L1">
+  <summary>
+    <span class="mn-em">🏥</span>
+    <span class="mn-tx"><b>Laudo RUIM 1 — identificação e forma</b><span>Criança de 9 anos · queixa de aprendizagem · documento curto</span></span>
+    <span class="mn-seta">▾</span>
+  </summary>
+  <div class="mn-corpo">
+    <p class="mn-nota">Erros concentrados na forma do documento. Leia o trecho e tente identificar o erro antes de abrir a anotação.</p>
+    <div class="doc">    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">1</span><span class="mi-t">Identificação</span><span class="mi-top">T01</span></div>
+      <p class="mi-txt"><b>Identificação.</b> Paciente: J. (sexo M) — Data de nascimento: ___ — Solicitante: ___ — Naturalidade: ___</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro T01.</b> Três campos obrigatórios em branco. O documento não é atribuível: não há nome completo, não há data de nascimento, não há solicitante identificado.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">2</span><span class="mi-t">Procedimento</span><span class="mi-top">T02</span></div>
+      <p class="mi-txt"><b>Procedimento.</b> Realizou-se avaliação em dois momentos, com aplicação dos instrumentos necessários.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro T02.</b> Sem número de minutos, sem datas, sem local, sem nomear os instrumentos. A frase serviria para qualquer laudo do mundo.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">3</span><span class="mi-t">Instrumento</span><span class="mi-top">T03</span></div>
+      <p class="mi-txt"><b>Instrumento.</b> Aplicou-se o WAIS-III — Escala de Inteligência Wechsler para Adultos, faixa de 16 a 89 anos.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro T03.</b> Instrumento de adultos aplicado em criança de 9 anos. A faixa etária não contém a idade do avaliado: o escore perde validade, ainda que seja calculável.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">4</span><span class="mi-t">Estrutura</span><span class="mi-top">T11</span></div>
+      <p class="mi-txt"><b>Seções do documento:</b> 1. Identificação · 2. Procedimento · 3. Resultados · 4. Considerações</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro T11.</b> “Resultados” e “Considerações” não correspondem a nenhum item do art. 13. Falta a <b>análise</b> — o item que liga o dado à conclusão — e falta a descrição da demanda.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">5</span><span class="mi-t">Conclusão</span><span class="mi-top">E06</span></div>
+      <p class="mi-txt"><b>Conclusão.</b> A criança apresenta traços narcísicos e temperamento explosivo. Na minha avaliação, o quadro é reservado.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro E06 + forma.</b> Dois rótulos sem uma única descrição de comportamento — o leitor não tem como verificar. E a primeira pessoa (“na minha avaliação”) quebra a impessoalidade do art. 6 §4.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">6</span><span class="mi-t">Fecho do documento</span><span class="mi-top">T05</span></div>
+      <p class="mi-txt"><b>Fecho.</b> Sem indicação de prazo de validade. Assinatura sem número de CRP. Nenhuma lauda rubricada.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro T05 + T06 + T12.</b> Três falhas formais somadas: ausência de validade, ausência de CRP e ausência de rubrica. Qualquer uma delas já bastaria para reprovar o documento.</span></div>
+    </div></div>
+  </div>
+</details>
+<details class="mini ruim" id="L2">
+  <summary>
+    <span class="mn-em">💼</span>
+    <span class="mn-tx"><b>Laudo RUIM 2 — escore e interpretação</b><span>Adulto de 41 anos · perícia trabalhista · documento longo</span></span>
+    <span class="mn-seta">▾</span>
+  </summary>
+  <div class="mn-corpo">
+    <p class="mn-nota">Erros concentrados no número e no que se conclui dele. O documento é extenso — o que não o torna correto.</p>
+    <div class="doc">    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">1</span><span class="mi-t">Escore</span><span class="mi-top">T04</span></div>
+      <p class="mi-txt"><b>Resultado.</b> O avaliado obteve escore padrão 145 em uma escala cujo máximo é 130.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro T04.</b> Número que não existe no instrumento: ultrapassa o teto da escala. Indica conversão feita de cabeça, sem consultar a tabela.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">2</span><span class="mi-t">Instrumento</span><span class="mi-top">E10</span></div>
+      <p class="mi-txt"><b>Instrumento.</b> Aplicou-se o RAVLT — teste de aprendizagem auditivo-verbal — para avaliar inteligência geral.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro E10.</b> O instrumento mede aprendizagem e memória auditivo-verbal. Concluir sobre inteligência geral extrapola o construto medido — e o erro continua mesmo com o instrumento corretamente aplicado.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">3</span><span class="mi-t">Interpretação</span><span class="mi-top">E03</span></div>
+      <p class="mi-txt"><b>Interpretação.</b> O vocabulário excepcional do avaliado indica alta inteligência fluida.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro E03.</b> Vocabulário é marcador de inteligência <b>cristalizada</b> (Gc), não fluida (Gf). Gf é o raciocínio em situação nova. Trocar o teste não conserta a frase: é erro de conceito.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">4</span><span class="mi-t">Diagnóstico</span><span class="mi-top">E12</span></div>
+      <p class="mi-txt"><b>Diagnóstico.</b> CID F41.1.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro E12.</b> Cita o código sem declarar o sistema classificatório e sem demonstrar quais critérios o avaliado preenche. O código identifica a categoria, não prova que a pessoa a preenche.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">5</span><span class="mi-t">Modalidade</span><span class="mi-top">T09</span></div>
+      <p class="mi-txt"><b>Título do documento:</b> “Declaração” — e o corpo afirma diagnóstico, prognóstico e incapacidade laborativa.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro T09.</b> A declaração registra serviço prestado e não registra sintoma (art. 9 §1). Afirmar diagnóstico e prognóstico sob esse título é usar a modalidade errada para a finalidade.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">6</span><span class="mi-t">Fecho</span><span class="mi-top">T12</span></div>
+      <p class="mi-txt"><b>Fecho.</b> 14 páginas numeradas, nenhuma rubricada. Assinatura final sem número de CRP. Validade de 5 anos declarada, sem citar a norma que a sustenta.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro T12 + T06 + T05.</b> Numeração sem rubrica não impede troca de lauda. Sem CRP não há responsabilidade técnica atribuída. E o prazo sem razão é prazo inventado.</span></div>
+    </div></div>
+  </div>
+</details>
+<details class="mini ruim" id="L3">
+  <summary>
+    <span class="mn-em">🧩</span>
+    <span class="mn-tx"><b>Laudo RUIM 3 — conceito e nosologia</b><span>Adolescente de 15 anos · clínica · documento médio</span></span>
+    <span class="mn-seta">▾</span>
+  </summary>
+  <div class="mn-corpo">
+    <p class="mn-nota">Erros concentrados no conceito: idade, modelo teórico, projetiva e referência. Este é o tipo que a banca mais cobra.</p>
+    <div class="doc">    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">1</span><span class="mi-t">Diagnóstico</span><span class="mi-top">E02</span></div>
+      <p class="mi-txt"><b>Diagnóstico.</b> Adolescente de 15 anos com Transtorno de Personalidade Borderline (F60.3).</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro E02.</b> O DSM-5 só permite diagnóstico formal de transtorno da personalidade a partir dos 18 anos. Antes disso, descrevem-se traços e prejuízo, sem fechar o diagnóstico.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">2</span><span class="mi-t">Referencial teórico</span><span class="mi-top">E07</span></div>
+      <p class="mi-txt"><b>Referencial.</b> A gravidade foi estimada pelo modelo de Kohut, que mede o nível de agressividade.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro E07.</b> Agressão é o critério de <b>Kernberg</b>. Kohut trabalha com narcisismo. Atribuição cruzada: o autor citado não é o dono do critério usado.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">3</span><span class="mi-t">Referência</span><span class="mi-top">T07</span></div>
+      <p class="mi-txt"><b>Fundamentação.</b> Conforme Kotler (2017), a atenção é seletiva e o consumidor filtra estímulos.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro T07.</b> Livro de marketing sustentando conceito de psicologia cognitiva. A fonte não é da área: não confere sustentação ao enunciado.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">4</span><span class="mi-t">Técnica projetiva</span><span class="mi-top">E04</span></div>
+      <p class="mi-txt"><b>Personalidade.</b> No HTP, a ausência de janelas na casa indica traço esquizoide.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro E04.</b> Um signo gráfico isolado não fecha traço ou quadro clínico. A interpretação projetiva gera hipótese a compor com entrevista, história e demais instrumentos.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">5</span><span class="mi-t">Sigilo</span><span class="mi-top">T08</span></div>
+      <p class="mi-txt"><b>Contato.</b> A mãe pode ser contatada no (00) 00000-0000 para esclarecimentos.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro T08.</b> Telefone de terceiro no corpo do documento técnico. O laudo circula, e o dado pessoal circula com ele. Contato pertence ao cadastro do serviço.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">6</span><span class="mi-t">Instrumento</span><span class="mi-top">T10</span></div>
+      <p class="mi-txt"><b>Instrumento.</b> Rorschach pelo sistema Exner, com normas norte-americanas, sem ressalva de adaptação.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro T10.</b> Norma estrangeira apresentada sem ressalva para avaliado brasileiro. Uso no exterior não equivale a aprovação e normatização para a nossa população.</span></div>
+    </div></div>
+  </div>
+</details>
+<details class="mini ruim" id="L4">
+  <summary>
+    <span class="mn-em">🩺</span>
+    <span class="mn-tx"><b>Laudo RUIM 4 — inferência e causalidade</b><span>Adulta de 29 anos · clínica · documento médio</span></span>
+    <span class="mn-seta">▾</span>
+  </summary>
+  <div class="mn-corpo">
+    <p class="mn-nota">Erros concentrados no raciocínio: o que se conclui a partir do dado. É o tipo mais sutil — o texto parece bem escrito.</p>
+    <div class="doc">    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">1</span><span class="mi-t">Conclusão</span><span class="mi-top">E01</span></div>
+      <p class="mi-txt"><b>Conclusão.</b> Confirma-se Transtorno de Ansiedade Generalizada, CID F41.1, a partir do inventário de autorrelato aplicado. Ressalte-se que o instrumento não permite confirmação diagnóstica isolada.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro E01.</b> Afirma e nega na mesma passagem. O salto inferencial (rastreio confirmando diagnóstico) fica explícito pela contradição que o próprio texto admite.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">2</span><span class="mi-t">Causalidade</span><span class="mi-top">E05</span></div>
+      <p class="mi-txt"><b>Análise.</b> O quadro depressivo determinou o rebaixamento de QI observado.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro E05.</b> Afirma causalidade a partir de associação, sem excluir explicações concorrentes — sono, medicação, escolaridade. O adequado seria apresentar a hipótese e declarar o que não foi controlado.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">3</span><span class="mi-t">Percentil</span><span class="mi-top">E11</span></div>
+      <p class="mi-txt"><b>Escores.</b> Percentil 90 em memória e percentil 20 em atenção, logo a diferença é de 70 pontos de QI.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro E11.</b> Percentil é posição relativa (0 a 100), não escore de QI. Subtrair percentis não produz pontos de QI, sobretudo entre instrumentos diferentes.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">4</span><span class="mi-t">Identificação</span><span class="mi-top">T01</span></div>
+      <p class="mi-txt"><b>Identificação.</b> Nome: [nome da solicitante]. Avaliada: [nome da solicitante]. Idade: 29 anos.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro T01.</b> O nome da solicitante ocupa o campo do avaliado. Os campos estão preenchidos, mas trocados — o que é pior que vazio, porque parece correto.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">5</span><span class="mi-t">Protocolo</span><span class="mi-top">T06</span></div>
+      <p class="mi-txt"><b>Entrega.</b> Protocolo assinado pela irmã da avaliada, declarando ciência do conteúdo.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro T06.</b> O protocolo precisa ser assinado por quem solicitou e recebeu o documento. A irmã não tem essa função: não há prova de recebimento pelo solicitante.</span></div>
+    </div>
+    <div class="mi erro">
+      <div class="mi-cab"><span class="mi-n">6</span><span class="mi-t">Forma</span><span class="mi-top">T12</span></div>
+      <p class="mi-txt"><b>Forma.</b> 11 laudas numeradas, nenhuma rubricada. Título: “Laudo”. Estrutura interna: de relatório.</p>
+      <div class="mi-anot"><span class="mi-marca">✗</span><span class="mi-obs"><b>Erro T12 + T09.</b> Falta a rubrica em todas as laudas. E o título diz laudo enquanto a estrutura é de relatório — modalidade trocada, erro que a banca cobra com frequência.</span></div>
+    </div></div>
+  </div>
+</details>
+</section>
+<section class="parte" id="vespera">
+  <div class="parte-num"><span class="c">5</span><span>Véspera</span></div>
+  <h2 class="parte-t">Trinta segundos antes de entrar</h2>
+  <p class="parte-sub">Se você só puder reler uma coisa, releia esta página.</p>
+
+  <div class="k30">
+    <div class="k30-l"><span class="k30-n">1</span><span><b>Técnico = como foi feito.</b> Instrumento, idade, SATEPSI, escore, forma, protocolo.</span></div>
+    <div class="k30-l"><span class="k30-n">2</span><span><b>Teórico = o que se afirmou.</b> Conceito, inferência, nosologia, desenvolvimento.</span></div>
+    <div class="k30-l"><span class="k30-n">3</span><span><b>O teste:</b> troque o instrumento. Sumiu o erro? Técnico. Continuou errado? Teórico.</span></div>
+    <div class="k30-l"><span class="k30-n">4</span><span><b>Toda acusação tem tríade:</b> trecho literal + dispositivo + correção.</span></div>
+    <div class="k30-l"><span class="k30-n">5</span><span><b>Cinco e cinco.</b> Se achar seis de um tipo, um deles está classificado errado.</span></div>
+  </div>
+
+  <h3 class="sub-t">As dez pegadinhas que a banca adora</h3>
+  <div class="peg">
+    <div class="peg-l"><span class="x">✗</span><span><b>“TP em criança”</b> → falso, só a partir dos 18.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“CHC abandonou o g”</b> → falso, o g está no terceiro estrato.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“Vocabulário = Gf”</b> → falso, é Gc.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“TP é doença orgânica”</b> → falso, é padrão psicológico inflexível.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“PODF avalia Kohut”</b> → falso, é Kernberg.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“Anamnese é entrevista livre”</b> → falso, é semiestruturada.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“Percentil pode ser negativo”</b> → falso, vai de 0 a 100.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“Validade vale para todo documento”</b> → falso, só Atestado, Laudo e Relatório.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“Devolutiva é dever sempre”</b> → falso, só no laudo e no relatório.</span></div>
+    <div class="peg-l"><span class="x">✗</span><span><b>“Declaração pode registrar sintoma”</b> → falso, o art. 9 §1 veda.</span></div>
+  </div>
+</section>
+<section class="parte" id="simulado">
+  <div class="parte-num"><span class="c">6</span><span>Parte seis</span></div>
+  <h2 class="parte-t">Simulado: técnico ou teórico?</h2>
+  <p class="parte-sub">Dezoito trechos embaralhados. Classifique cada um. A justificativa só aparece depois do seu clique, e você pode zerar e refazer.</p>
+  <div class="placar">
+    <div class="pi"><b><span id="ac">0</span>/<span id="tt">0</span></b><span>acertos</span></div>
+    <div class="pi"><b id="fe">0</b><span>respondidos</span></div>
+    <button type="button" onclick="Z()">Zerar simulado</button>
+  </div>
+    <div class="chk" id="S1" data-ok="teo">
+      <p class="chk-q"><b>1.</b> Ausência de janelas no HTP indicando traço esquizoide</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S1','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S1','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS1">Signo gráfico isolado não fecha quadro: erro conceitual de leitura.</p>
+    </div>
+    <div class="chk" id="S2" data-ok="tec">
+      <p class="chk-q"><b>2.</b> E-mail e telefone pessoais no corpo do laudo</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S2','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S2','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS2">Sigilo: falha sanável removendo o dado.</p>
+    </div>
+    <div class="chk" id="S3" data-ok="teo">
+      <p class="chk-q"><b>3.</b> “Confirma-se TAG” a partir de inventário de rastreio</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S3','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S3','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS3">Rastreio não confirma: erro de <b>inferência</b>, mesmo com o instrumento certo.</p>
+    </div>
+    <div class="chk" id="S4" data-ok="tec">
+      <p class="chk-q"><b>4.</b> “Na minha avaliação, o quadro é grave”</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S4','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S4','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS4">Impessoalidade é exigência de <b>forma</b> (art. 6 §4): falha na redação do documento.</p>
+    </div>
+    <div class="chk" id="S5" data-ok="teo">
+      <p class="chk-q"><b>5.</b> Teste de memória usado “para avaliar inteligência geral”</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S5','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S5','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS5">Erro de <b>correspondência construto-instrumento</b>.</p>
+    </div>
+    <div class="chk" id="S6" data-ok="tec">
+      <p class="chk-q"><b>6.</b> Livro de marketing definindo percepção</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S6','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S6','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS6">Referência de área errada: falha de sustentação, sanável trocando a fonte.</p>
+    </div>
+    <div class="chk" id="S7" data-ok="tec">
+      <p class="chk-q"><b>7.</b> “Realizou-se avaliação em dois momentos”, sem minutos</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S7','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S7','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS7">Procedimento sem número: art. 13 §3.</p>
+    </div>
+    <div class="chk" id="S8" data-ok="teo">
+      <p class="chk-q"><b>8.</b> “O quadro depressivo determinou o rebaixamento de QI”</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S8','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S8','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS8">Correlação lida como causa: erro de <b>raciocínio sobre o dado</b>.</p>
+    </div>
+    <div class="chk" id="S9" data-ok="tec">
+      <p class="chk-q"><b>9.</b> “Percentil = -10” no laudo</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S9','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S9','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS9">Percentil negativo não existe: falha na conversão do escore, no <b>como foi feito</b>.</p>
+    </div>
+    <div class="chk" id="S10" data-ok="teo">
+      <p class="chk-q"><b>10.</b> “Vocabulário excepcional, indicando alta inteligência fluida”</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S10','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S10','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS10">Vocabulário é Gc, não Gf. Trocar o teste não conserta a frase: o <b>conceito</b> está errado.</p>
+    </div>
+    <div class="chk" id="S11" data-ok="teo">
+      <p class="chk-q"><b>11.</b> “Modelo de Kohut, que mede agressividade”</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S11','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S11','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS11">Agressão é Kernberg; Kohut mede narcisismo. Erro de <b>atribuição teórica</b>.</p>
+    </div>
+    <div class="chk" id="S12" data-ok="tec">
+      <p class="chk-q"><b>12.</b> “Declaração” que afirma diagnóstico</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S12','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S12','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS12">Modalidade trocada: art. 9 §1.</p>
+    </div>
+    <div class="chk" id="S13" data-ok="teo">
+      <p class="chk-q"><b>13.</b> Casa desenhada “como um caixão”, logo quadro psicótico</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S13','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S13','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS13">Projetiva lida como diagnóstico fechado: erro de <b>interpretação</b>.</p>
+    </div>
+    <div class="chk" id="S14" data-ok="tec">
+      <p class="chk-q"><b>14.</b> Laudas numeradas, nenhuma rubricada, sem CRP</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S14','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S14','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS14">Forma do documento: art. 5 §8.</p>
+    </div>
+    <div class="chk" id="S15" data-ok="tec">
+      <p class="chk-q"><b>15.</b> Mesmo marcador em três campos da identificação</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S15','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S15','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS15">Falha formal do art. 13 §2 — execução, não conceito.</p>
+    </div>
+    <div class="chk" id="S16" data-ok="tec">
+      <p class="chk-q"><b>16.</b> “Validade: 5 anos” sem citar a norma</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S16','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S16','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS16">Prazo sem razão: art. 17 §2.</p>
+    </div>
+    <div class="chk" id="S17" data-ok="teo">
+      <p class="chk-q"><b>17.</b> “Adolescente de 15 anos com Transtorno de Personalidade Borderline”</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S17','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S17','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS17">O DSM-5 só permite o diagnóstico a partir dos 18: erro de <b>critério nosológico</b>.</p>
+    </div>
+    <div class="chk" id="S18" data-ok="tec">
+      <p class="chk-q"><b>18.</b> Teste de inteligência para crianças aplicado em adulto de 23 anos</p>
+      <div class="chk-bs">
+        <button type="button" data-e="tec" onclick="C('S18','tec')">🔬 Técnico — falha no como foi feito</button>
+        <button type="button" data-e="teo" onclick="C('S18','teo')">🧠 Teórico — falha no conceito</button>
+      </div>
+      <p class="chk-fb" id="FS18">Instrumento fora da faixa etária: falha de execução na escolha.</p>
+    </div>
+</section>
+
+<section class="parte" id="referencias">
+  <div class="parte-num"><span class="c">7</span><span>Base</span></div>
+  <h2 class="parte-t">Referências utilizadas</h2>
+  <p class="parte-sub">Todo tópico deste material se ancora em uma destas fontes.</p>
+  <div class="refs">
+    <p><b>Resolução CFP nº 06/2019</b> — documentos escritos produzidos pela psicóloga e pelo psicólogo. Arts. 5º a 18.</p>
+    <p><b>Resolução CFP nº 31/2022</b> — avaliação psicológica e uso de instrumentos; SATEPSI.</p>
+    <p><b>Hutz, Bandeira &amp; Trentini (2015).</b> <i>Psicodiagnóstico</i> — caps. 1, 2, 6 e 7. Artmed.</p>
+    <p><b>Hutz, Bandeira &amp; Trentini (2015).</b> <i>Psicodiagnóstico e patologias da personalidade</i> — cap. 23, pp. 274–314. Artmed.</p>
+    <p><b>Hogan (2007).</b> <i>Manual de avaliação da personalidade e psicopatologia</i> — cap. 7. Artmed.</p>
+    <p><b>APA (2013).</b> <i>DSM-5</i> — critérios diagnósticos e a regra dos 18 anos.</p>
+    <p><b>Cattell &amp; Horn; Carroll (CHC)</b> — Gf e Gc; modelo de três estratos.</p>
+    <p><b>Kernberg (1995); Kohut (1988); Blatt (2010)</b> — modelos de gravidade.</p>
+    <p><b>Código de Ética Profissional do Psicólogo</b> (Res. CFP 010/2005) — arts. 9º e 10.</p>
+    <p><b>SATEPSI/CFP</b> — Sistema de Avaliação dos Testes Psicológicos.</p>
+  </div>
+
+  <div class="aviso-etica">
+    <b>Material de apoio ao estudo.</b> Desenvolvido por <b>CAMILO DORNA</b> com auxílio de inteligência artificial. Pode conter erros: em caso de divergência, prevalece a norma oficial e a orientação do professor. Os casos citados são simulados e anonimizados. <a href="termo.html">Termo completo</a>.
+  </div>
+</section>
+
+<footer class="pe">
+  <div class="pe-adapta">
+    <div class="pe-tx">
+      <h4>Quer a mesma ferramenta que produziu este material?</h4>
+      <p>Produzido na <b>plataforma Adapta</b> com o <b>Maestro</b> — assinatura adicional, para quem tem a <b>Adapta One</b>.</p>
+    </div>
+    <a class="pe-cta" href="https://go.adapta.org/campaign/ref-central?utm_id=2753ac66c7e27fcc" target="_blank" rel="noopener">Adapta One — assinar pelo meu link →</a>
+  </div>
+  <div class="pe-base">
+    <p><b>Material desenvolvido por CAMILO DORNA</b></p>
+    <p>Produzido com a plataforma de IA Adapta · Assinatura Maestro Pro</p>
+    <p class="fina">Base: Resolução CFP nº 06/2019 · Resolução CFP nº 31/2022 · DSM-5-TR</p>
+  </div>
+</footer>
+
+</div>
+<script>
+(function(){
+'use strict';
+var AC=0, FE=0;
+
+// verificação por tópico
+window.V=function(id,i){
+  var box=document.getElementById('v-'+id);
+  if(!box||box.dataset.travado==='1') return;
+  var ok=parseInt(box.getAttribute('data-ok'),10);
+  var acertou=(i===ok);
+  box.dataset.travado='1';
+  var bs=box.querySelectorAll('.verif-ops button');
+  Array.prototype.forEach.call(bs,function(b){
+    b.disabled=true;
+    var bi=parseInt(b.getAttribute('data-i'),10);
+    if(bi===i) b.classList.add(acertou?'ok':'no');
+    if(!acertou&&bi===ok) b.classList.add('ok');
+  });
+  var fb=document.getElementById('fb-'+id);
+  if(fb){
+    fb.className='verif-fb show '+(acertou?'ok':'no');
+    fb.querySelector('b').textContent=acertou?'✓ Correto':'✗ Não é essa';
+    fb.style.borderLeftColor=acertou?'#15803d':'#b91c1c';
+  }
+  var rf=document.getElementById('rf-'+id);
+  if(rf) rf.classList.add('show');
+};
+window.RF=function(id){
+  var box=document.getElementById('v-'+id);
+  if(!box) return;
+  box.dataset.travado='0';
+  Array.prototype.forEach.call(box.querySelectorAll('.verif-ops button'),function(b){
+    b.disabled=false; b.classList.remove('ok','no');
+  });
+  var fb=document.getElementById('fb-'+id);
+  if(fb) fb.className='verif-fb';
+  var rf=document.getElementById('rf-'+id);
+  if(rf) rf.classList.remove('show');
+};
+
+// simulado
+window.C=function(id,escolha){
+  var box=document.getElementById(id);
+  if(!box||box.dataset.travado==='1') return;
+  var ok=box.getAttribute('data-ok');
+  var acertou=(escolha===ok);
+  box.dataset.travado='1';
+  Array.prototype.forEach.call(box.querySelectorAll('.chk-bs button'),function(b){
+    b.disabled=true;
+    if(b.getAttribute('data-e')===escolha) b.classList.add(acertou?'ok':'no');
+    if(!acertou&&b.getAttribute('data-e')===ok) b.classList.add('ok');
+  });
+  var fb=box.querySelector('.chk-fb');
+  if(fb){ fb.classList.add('show'); fb.style.borderLeftColor=acertou?'#15803d':'#b91c1c'; }
+  FE++; if(acertou) AC++; AT();
+};
+window.Z=function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.chk'),function(box){
+    box.dataset.travado='0';
+    Array.prototype.forEach.call(box.querySelectorAll('.chk-bs button'),function(b){
+      b.disabled=false; b.classList.remove('ok','no');
+    });
+    var fb=box.querySelector('.chk-fb'); if(fb) fb.classList.remove('show');
+  });
+  AC=0; FE=0; AT();
+};
+function AT(){
+  var a=document.getElementById('ac'),t=document.getElementById('tt'),f=document.getElementById('fe');
+  if(a)a.textContent=AC; if(f)f.textContent=FE;
+  if(t)t.textContent=document.querySelectorAll('.chk').length;
+}
+
+// barra lateral
+window.N=function(){
+  var n=document.getElementById('nav'),f=document.getElementById('fundo');
+  if(n.classList.contains('aberto')){ n.classList.remove('aberto'); f.classList.remove('on'); document.body.style.overflow=''; }
+  else { n.classList.add('aberto'); f.classList.add('on'); document.body.style.overflow='hidden'; }
+};
+document.addEventListener('DOMContentLoaded',function(){
+  AT();
+  var tab=document.getElementById('tab');
+  if(tab){
+    setTimeout(function(){tab.classList.add('chama');},800);
+    tab.addEventListener('animationend',function h(e){
+      if(e.animationName==='chama'){tab.classList.remove('chama');tab.removeEventListener('animationend',h);}
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.nav-i'),function(a){
+    a.addEventListener('click',function(){ 
+      document.getElementById('nav').classList.remove('aberto');
+      document.getElementById('fundo').classList.remove('on');
+      document.body.style.overflow='';
+    });
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){
+    document.getElementById('nav').classList.remove('aberto');
+    document.getElementById('fundo').classList.remove('on');
+    document.body.style.overflow='';
+  }});
+});
+})();
+</script>
+</body>
+</html>
