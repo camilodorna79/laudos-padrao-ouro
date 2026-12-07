@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laudo RUIM 4 — inferência e causalidade · Guia de Prova Medidas 2</title>
+<meta name="description" content="Erros concentrados no raciocínio: o que se conclui a partir do dado. O tipo mais sutil — o texto parece correto.">
+<style>
+
+:root{--tinta:#1c1917;--texto:#292524;--cinza:#57534e;--suave:#78716c;
+ --borda:#e7e5e4;--fundo:#fafaf9;--branco:#fff;
+ --tec:#0f766e;--teo:#9a3412;--ok:#15803d;--no:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Color Emoji","Apple Color Emoji",sans-serif;
+ font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 80px}
+
+header.t{background:#fff;border-bottom:1px solid var(--borda);padding:26px 0 22px}
+header.t .wrap{padding-bottom:0}
+.volta{display:inline-flex;align-items:center;gap:7px;color:var(--cinza);text-decoration:none;
+ font-size:15px;font-weight:700;margin-bottom:16px}
+.volta:hover{color:var(--tinta)}
+.selo{display:inline-block;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:800;
+ letter-spacing:.08em;text-transform:uppercase}
+.selo.bom{background:#dcfce7;color:#166534}
+.selo.ruim{background:#fee2e2;color:#991b1b}
+h1{margin:13px 0 0;font-size:clamp(24px,5vw,33px);line-height:1.18;letter-spacing:-.02em;color:var(--tinta)}
+.sub{margin:11px 0 0;font-size:16px;color:var(--cinza);line-height:1.5}
+
+.aviso{margin:24px 0 0;padding:15px 17px;background:#fff;border:1px solid var(--borda);
+ border-radius:12px;font-size:15px;line-height:1.6;color:var(--cinza)}
+.aviso b{color:var(--tinta)}
+.aviso .dica{display:flex;gap:9px;margin:10px 0 0;padding-top:10px;border-top:1px solid #f5f5f4}
+
+/* documento do laudo */
+.doc{margin:24px 0 0;background:#fff;border:1px solid var(--borda);border-radius:14px;
+ padding:22px 20px 26px;box-shadow:0 1px 3px rgba(28,25,23,.04)}
+.doc-cab{text-align:center;padding:0 0 18px;border-bottom:2px solid #1c1917;margin:0 0 20px}
+.doc-cab h2{margin:0;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta)}
+.doc-cab p{margin:5px 0 0;font-size:14px;color:var(--suave)}
+
+/* trecho */
+.tr{margin:0 0 18px;padding:0 0 18px;border-bottom:1px solid #f5f5f4;position:relative}
+.tr:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.tr-cab{display:flex;align-items:center;gap:9px;margin:0 0 9px;flex-wrap:wrap}
+.tr-n{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:#1c1917;color:#fff;
+ font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.tr-t{font-size:15px;font-weight:800;color:var(--tinta)}
+.tr-top{font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:5px;
+ background:#e7e5e4;color:#44403c}
+.tr.ok .tr-top{background:#dcfce7;color:#166534}
+.tr.erro .tr-top{background:#fee2e2;color:#991b1b}
+.tr-txt{margin:0;font-size:16px;line-height:1.68;color:var(--texto)}
+.tr-txt b{color:var(--tinta)}
+
+/* botao compacto de verificacao, inline no texto */
+.vb{display:inline-flex;align-items:center;gap:6px;margin:11px 0 0;padding:8px 14px;
+ border-radius:20px;border:1px solid #d6d3d1;background:#fafaf9;color:var(--tinta);
+ font:inherit;font-size:14px;font-weight:800;cursor:pointer;line-height:1.2}
+.vb:hover{background:#f5f5f4;border-color:#a8a29e}
+.vb:active{transform:translateY(1px)}
+.vb .n{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
+ border-radius:50%;background:#1c1917;color:#fff;font-size:11px}
+.vb.visto{border-color:var(--ok);color:#166534;background:#f0fdf4}
+.vb.visto .n{background:var(--ok)}
+
+/* MODAL de 3 etapas */
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.modal-fundo{position:absolute;inset:0;background:rgba(28,25,23,.55)}
+.modal-cx{position:relative;z-index:1;background:#fff;width:100%;max-width:620px;
+ max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;
+ box-shadow:0 -6px 30px rgba(0,0,0,.28);-webkit-overflow-scrolling:touch}
+@media (min-width:700px){
+ .modal{align-items:center}
+ .modal-cx{border-radius:16px;max-height:88vh}
+}
+.modal-cab{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;
+ justify-content:space-between;gap:10px;padding:15px 18px;border-bottom:1px solid var(--borda)}
+.modal-cab h3{margin:0;font-size:16px;color:var(--tinta);line-height:1.3}
+.modal-x{flex-shrink:0;width:40px;height:40px;border-radius:10px;border:0;background:#f5f5f4;
+ color:var(--cinza);font-size:19px;font-weight:800;cursor:pointer;line-height:1}
+.modal-x:hover{background:#e7e5e4}
+.modal-corpo{padding:18px}
+
+/* etapas */
+.etapa{margin:0 0 20px;padding:0 0 20px;border-bottom:1px dashed var(--borda)}
+.etapa:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.et-cab{display:flex;align-items:center;gap:9px;margin:0 0 12px}
+.et-n{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:#1c1917;color:#fff;
+ font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.et-t{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--suave)}
+.et-q{margin:0 0 13px;font-size:16px;font-weight:700;color:var(--tinta);line-height:1.5}
+.ops{display:flex;flex-direction:column;gap:8px}
+.ops button{font:inherit;font-size:15px;text-align:left;padding:12px 14px;border-radius:10px;
+ border:1px solid var(--borda);background:#fafaf9;color:var(--texto);cursor:pointer;line-height:1.45;
+ display:flex;gap:10px;align-items:flex-start}
+.ops button:hover:not(:disabled){border-color:#a8a29e;background:#f5f5f4}
+.ops button:disabled{cursor:default}
+.ops .lt{flex-shrink:0;width:21px;height:21px;border-radius:50%;background:#e7e5e4;color:#57534e;
+ font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.ops button.ok{border-color:var(--ok);background:#f0fdf4}
+.ops button.ok .lt{background:var(--ok);color:#fff}
+.ops button.no{border-color:var(--no);background:#fef2f2}
+.ops button.no .lt{background:var(--no);color:#fff}
+.fb{margin:12px 0 0;padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.6;display:none}
+.fb.on{display:block}
+.fb.ok{background:#f0fdf4;border-left:3px solid var(--ok)}
+.fb.no{background:#fef2f2;border-left:3px solid var(--no)}
+.fb .rot{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:0 0 5px}
+.fb.ok .rot{color:#166534}
+.fb.no .rot{color:#991b1b}
+.refazer{margin:11px 0 0;font:inherit;font-size:14px;font-weight:800;padding:9px 15px;
+ border-radius:9px;border:1px solid var(--borda);background:#fff;color:var(--cinza);cursor:pointer;display:none}
+.refazer.on{display:inline-block}
+.refazer:hover{background:#f5f5f4}
+
+/* etapa 3: conceitos */
+.conc{font-size:15px;line-height:1.65;color:var(--texto)}
+.conc b{color:var(--tinta)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 0}
+.chip{font-size:11px;font-weight:800;letter-spacing:.05em;padding:4px 9px;border-radius:6px;
+ background:#f5f5f4;color:#44403c;border:1px solid #e7e5e4}
+.demo{font-size:15px;line-height:1.65;color:var(--texto);background:#fafaf9;padding:12px 14px;
+ border-radius:9px;border-left:3px solid #a8a29e}
+.demo i{color:#44403c}
+
+/* progresso */
+.prog{position:sticky;top:0;z-index:20;background:rgba(250,250,249,.96);backdrop-filter:blur(6px);
+ border-bottom:1px solid var(--borda);padding:9px 0;margin:0 0 -1px}
+.prog .wrap{display:flex;align-items:center;gap:11px;padding-bottom:0}
+.prog-tx{font-size:13px;font-weight:700;color:var(--cinza);white-space:nowrap}
+.barra{flex:1;height:7px;background:#e7e5e4;border-radius:4px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s;border-radius:4px}
+
+footer.pe{margin:36px 0 0;padding:20px 0 30px;border-top:1px solid var(--borda);
+ font-size:14px;color:var(--suave);line-height:1.6;text-align:center}
+footer.pe b{color:var(--cinza)}
+
+</style>
+</head>
+<body>
+
+<header class="t">
+  <div class="wrap">
+    <a class="volta" href="master.html">← Voltar ao guia</a>
+    <span class="selo ruim">MODELO RUIM</span>
+    <h1>Laudo RUIM 4 — inferência e causalidade</h1>
+    <p class="sub">Adulta de 29 anos · clínica · documento bem escrito, mal raciocinado</p>
+  </div>
+</header>
+
+<div class="prog">
+  <div class="wrap">
+    <span class="prog-tx"><b id="pf">0</b>/<span id="pt">7</span> verificados</span>
+    <div class="barra"><i id="pb"></i></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="aviso">
+  <b>Como ler este laudo.</b> Erros concentrados no raciocínio: o que se conclui a partir do dado. O tipo mais sutil — o texto parece correto.
+  <div class="dica"><span>💡</span><span>Leia o trecho e tente identificar o problema antes de tocar em <b>Verificar este trecho</b>. A janela traz três etapas: a questão, como deveria ser apresentado, e os conceitos e normas envolvidos.</span></div>
+</div>
+
+<div class="doc">
+  <div class="doc-cab">
+    <h2>Laudo Psicológico</h2>
+    <p>Avaliação psicológica · documento de estudo</p>
+  </div>
+<div class="tr erro" id="tr1">
+  <div class="tr-cab"><span class="tr-n">1</span><span class="tr-t">1. Identificação</span><span class="tr-top">T01</span></div>
+  <p class="tr-txt"><b>1. Identificação.</b><br>Nome: [nome da solicitante].<br>Avaliada: [nome da solicitante].<br>Idade: 29 anos.<br>Solicitante: a própria.</p>
+  <button type="button" class="vb" id="vb1" onclick="ABRIR('L4',1)"><span class="n">?</span> Verificar este trecho</button>
+</div>
+<div class="tr ok" id="tr2">
+  <div class="tr-cab"><span class="tr-n">2</span><span class="tr-t">2. Procedimento</span><span class="tr-top">T02</span></div>
+  <p class="tr-txt"><b>2. Procedimento.</b><br>Três encontros, em 2, 9 e 16 de julho, totalizando 180 minutos. Instrumentos: entrevista clínica e inventário de autorrelato de sintomas ansiosos, com parecer favorável do SATEPSI.</p>
+  <button type="button" class="vb" id="vb2" onclick="ABRIR('L4',2)"><span class="n">?</span> Verificar este trecho</button>
+</div>
+<div class="tr erro" id="tr3">
+  <div class="tr-cab"><span class="tr-n">3</span><span class="tr-t">3. Análise</span><span class="tr-top">E05</span></div>
+  <p class="tr-txt"><b>3. Análise.</b><br>O quadro depressivo determinou o rebaixamento de QI observado na avaliação. Essa relação explica o desempenho inferior ao esperado.</p>
+  <button type="button" class="vb" id="vb3" onclick="ABRIR('L4',3)"><span class="n">?</span> Verificar este trecho</button>
+</div>
+<div class="tr erro" id="tr4">
+  <div class="tr-cab"><span class="tr-n">4</span><span class="tr-t">4. Escores</span><span class="tr-top">E11</span></div>
+  <p class="tr-txt"><b>4. Escores.</b><br>Percentil 90 em memória e percentil 20 em atenção, indicando diferença de 70 pontos de QI entre os dois domínios.</p>
+  <button type="button" class="vb" id="vb4" onclick="ABRIR('L4',4)"><span class="n">?</span> Verificar este trecho</button>
+</div>
+<div class="tr erro" id="tr5">
+  <div class="tr-cab"><span class="tr-n">5</span><span class="tr-t">5. Conclusão</span><span class="tr-top">E01</span></div>
+  <p class="tr-txt"><b>5. Conclusão.</b><br>Confirma-se Transtorno de Ansiedade Generalizada, CID F41.1, a partir do inventário de autorrelato aplicado. Ressalte-se que o instrumento não permite confirmação diagnóstica isolada.</p>
+  <button type="button" class="vb" id="vb5" onclick="ABRIR('L4',5)"><span class="n">?</span> Verificar este trecho</button>
+</div>
+<div class="tr erro" id="tr6">
+  <div class="tr-cab"><span class="tr-n">6</span><span class="tr-t">6. Protocolo</span><span class="tr-top">T06</span></div>
+  <p class="tr-txt"><b>6. Entrega.</b><br>Protocolo assinado pela irmã da avaliada, declarando ciência do conteúdo e responsabilidade pelo sigilo.</p>
+  <button type="button" class="vb" id="vb6" onclick="ABRIR('L4',6)"><span class="n">?</span> Verificar este trecho</button>
+</div>
+<div class="tr erro" id="tr7">
+  <div class="tr-cab"><span class="tr-n">7</span><span class="tr-t">7. Forma</span><span class="tr-top">T12</span></div>
+  <p class="tr-txt"><b>7. Forma.</b><br>Documento intitulado “Laudo Psicológico”, com 11 laudas numeradas e nenhuma rubricada. Estrutura interna: relato de atendimentos, sem análise nem conclusão nosológica.</p>
+  <button type="button" class="vb" id="vb7" onclick="ABRIR('L4',7)"><span class="n">?</span> Verificar este trecho</button>
+</div>
+</div>
+
+<footer class="pe">
+  <p><b>Material desenvolvido por CAMILO DORNA</b><br>
+  Produzido com a plataforma de IA Adapta · Assinatura Maestro Pro<br>
+  Documento de estudo: casos simulados e anonimizados.</p>
+</footer>
+
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-fundo" onclick="FECHAR()"></div>
+  <div class="modal-cx">
+    <div class="modal-cab">
+      <h3 id="m-tit">Verificação</h3>
+      <button type="button" class="modal-x" onclick="FECHAR()" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-corpo">
+      <div class="etapa">
+        <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
+        <p class="et-q" id="m-q"></p>
+        <div class="ops" id="m-ops"></div>
+        <div class="fb" id="m-fb"><span class="rot" id="m-rot"></span><span id="m-fbtx"></span></div>
+        <button type="button" class="refazer" id="m-rf" onclick="REFAZER()">↻ Responder novamente</button>
+      </div>
+      <div class="etapa">
+        <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
+        <div class="demo" id="m-demo"></div>
+      </div>
+      <div class="etapa">
+        <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
+        <div class="conc" id="m-conc"></div>
+        <div class="chips" id="m-chips"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var DADOS = [{"i": 1, "t": "1. Identificação", "q": "Qual é o problema desta identificação?", "ops": ["Nenhum: a pessoa se autoencaminhou.", "Os campos estão preenchidos, mas o nome da solicitante ocupa o campo da avaliada — campos trocados.", "A idade deveria vir por extenso."], "ok": 1, "fb": "Campo trocado é <b>pior que campo vazio</b>, porque parece correto. A solicitante e a avaliada são a mesma pessoa, mas os campos têm funções distintas e precisam ser preenchidos como tais.", "demo": "Como deveria: <i>Pessoa avaliada: [nome], 29 anos. Solicitante: a própria avaliada, por demanda espontânea. Finalidade: avaliar funcionamento emocional.</i>", "conc": "<b>Art. 13 §2</b> — cada campo tem função própria. Preencher com o conteúdo errado produz documento formalmente completo e materialmente incorreto.", "top": "T01"}, {"i": 2, "t": "2. Procedimento", "q": "Este procedimento está adequado?", "ops": ["Não, porque inventário de autorrelato não é válido.", "Sim: traz número, datas, duração e instrumentos com SATEPSI.", "Não, porque deveria incluir teste projetivo."], "ok": 1, "fb": "Está adequado. O inventário de autorrelato <b>é instrumento legítimo</b> — o problema, como veremos, não é usá-lo, é o que se conclui a partir dele.", "demo": "Modelo mantido: <i>Três encontros, em 2, 9 e 16 de julho, totalizando 180 minutos. Instrumentos: entrevista clínica e inventário de autorrelato com parecer favorável do SATEPSI.</i>", "conc": "<b>Art. 13 §3</b> — procedimento replicável. <b>G2</b> — o instrumento é válido para o que se propõe a medir; o erro está na inferência, não no instrumento.", "top": "T02"}, {"i": 3, "t": "3. Análise", "q": "Qual é o erro desta análise?", "ops": ["Nenhum: a depressão rebaixa o QI.", "Afirma causalidade a partir de associação, sem excluir explicações concorrentes.", "O QI não deveria ter sido medido."], "ok": 1, "fb": "Afirmar que um quadro <b>determinou</b> um resultado exige controle de alternativas — sono, medicação, escolaridade. O texto não controla nenhuma e ainda usa “determinou”.", "demo": "Como deveria: <i>Observa-se desempenho abaixo do esperado, concomitante a sintomas depressivos. Essa associação pode ser explicada por fatores como sono e medicação, que não foram controlados nesta avaliação.</i>", "conc": "<b>E05</b> — correlação não é causa. <b>G7</b> — a inferência causal exige controle de variáveis concorrentes.", "top": "E05"}, {"i": 4, "t": "4. Escores", "q": "Qual é o erro desta interpretação?", "ops": ["A subtração está errada.", "Percentil é posição relativa, não escore de QI — a diferença não pode ser convertida dessa forma.", "Os percentis deveriam ser somados."], "ok": 1, "fb": "A conta está certa e a conclusão errada: <b>subtrair percentis não produz pontos de QI</b>. Além disso, os dois percentis vêm de instrumentos diferentes, com distribuições diferentes.", "demo": "Como deveria: <i>O desempenho em memória situa-se no percentil 90 e em atenção no percentil 20, indicando discrepância entre os domínios, a ser interpretada qualitativamente, sem conversão em pontos de QI.</i>", "conc": "<b>E11</b> — percentil é posição, não escore. <b>G3</b> — percentil é medida ordinal de posição em distribuição acumulada.", "top": "E11"}, {"i": 5, "t": "5. Conclusão", "q": "Por que esta conclusão é especialmente problemática?", "ops": ["Porque o código CID está errado.", "Porque afirma e nega na mesma passagem — o salto inferencial fica explícito pela contradição.", "Porque deveria citar mais instrumentos."], "ok": 1, "fb": "O texto <b>se contradiz</b>: confirma o diagnóstico e, na frase seguinte, admite que o instrumento não permite confirmação. Um laudo que se contradiz não sustenta a própria conclusão.", "demo": "Como deveria: <i>Os dados do inventário sugerem sintomatologia ansiosa significativa, compatível com hipótese de transtorno de ansiedade, a ser confirmada por avaliação clínica complementar.</i>", "conc": "<b>E01</b> — conclusão fechada sobre dado probabilístico. <b>G1</b> — psicodiagnóstico é processo multifonte, não confirmação por instrumento único.", "top": "E01"}, {"i": 6, "t": "6. Protocolo", "q": "Qual é o problema deste protocolo?", "ops": ["Nenhum: a irmã é familiar próximo.", "O protocolo precisa ser assinado por quem solicitou e recebeu o documento — a irmã não tem essa função.", "O protocolo deveria ter duas vias."], "ok": 1, "fb": "O protocolo tem duas funções: provar o <b>recebimento</b> e registrar a <b>responsabilidade pelo uso e pelo sigilo</b>. A irmã não comprova nenhuma das duas em relação à solicitante.", "demo": "Como deveria: <i>Protocolo de entrega assinado pela solicitante, comprovando o recebimento e a responsabilização pelo uso e pelo sigilo das informações.</i>", "conc": "<b>Art. 16 §1</b> — protocolo com assinatura do solicitante. <b>T06</b> — termo assinado por terceiro não substitui o protocolo.", "top": "T06"}, {"i": 7, "t": "7. Forma", "q": "Quais são os problemas deste fecho?", "ops": ["Apenas a ausência de rubrica.", "Ausência de rubrica e modalidade trocada: o título diz laudo, a estrutura é de relatório.", "O número de laudas é insuficiente."], "ok": 1, "fb": "Dois problemas: <b>sem rubrica</b> não há garantia de integridade das laudas, e a <b>modalidade</b> está trocada — laudo exige os seis itens do art. 13, não relato de atendimentos.", "demo": "Como deveria: <i>Laudo Psicológico, com os seis itens do art. 13. Laudas numeradas e rubricadas. Assinatura com CRP.</i>", "conc": "<b>Art. 5 §8</b> — laudas numeradas e rubricadas. <b>T09</b> — modalidade de documento. <b>Art. 13 §1</b> — os seis itens obrigatórios.", "top": "T12"}];
+var atual = null, vistos = {};
+
+window.ABRIR = function(lid, i){
+  var d = DADOS[i-1];
+  if(!d) return;
+  atual = d;
+  document.getElementById('m-tit').textContent = d.t + '  ·  ' + d.top;
+  document.getElementById('m-q').innerHTML = d.q;
+  var ops = document.getElementById('m-ops');
+  ops.innerHTML = '';
+  var letras = ['A','B','C'];
+  d.ops.forEach(function(o, k){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="lt">'+letras[k]+'</span><span>'+o+'</span>';
+    b.onclick = function(){ RESP(k); };
+    ops.appendChild(b);
+  });
+  var fb = document.getElementById('m-fb');
+  fb.className = 'fb';
+  document.getElementById('m-rf').classList.remove('on');
+  Array.prototype.forEach.call(ops.children, function(b){ b.disabled = false; b.classList.remove('ok','no'); });
+  document.getElementById('m-demo').innerHTML = d.demo;
+  document.getElementById('m-conc').innerHTML = d.conc;
+  document.getElementById('m-chips').innerHTML = '<span class="chip">'+d.top+'</span><span class="chip">Res. CFP 06/2019</span><span class="chip">Res. CFP 31/2022</span>';
+  document.getElementById('modal').classList.add('on');
+  document.body.style.overflow = 'hidden';
+};
+
+window.FECHAR = function(){
+  document.getElementById('modal').classList.remove('on');
+  document.body.style.overflow = '';
+};
+
+window.RESP = function(k){
+  if(!atual) return;
+  var ops = document.getElementById('m-ops');
+  var acertou = (k === atual.ok);
+  Array.prototype.forEach.call(ops.children, function(b, idx){
+    b.disabled = true;
+    if(idx === k) b.classList.add(acertou ? 'ok' : 'no');
+    if(!acertou && idx === atual.ok) b.classList.add('ok');
+  });
+  var fb = document.getElementById('m-fb');
+  fb.className = 'fb on ' + (acertou ? 'ok' : 'no');
+  document.getElementById('m-rot').textContent = acertou ? '✓ Correto' : '✗ Não é essa';
+  document.getElementById('m-fbtx').innerHTML = atual.fb;
+  document.getElementById('m-rf').classList.add('on');
+  if(!vistos[atual.i]){
+    vistos[atual.i] = 1;
+    var n = Object.keys(vistos).length;
+    document.getElementById('pf').textContent = n;
+    document.getElementById('pb').style.width = Math.round(n/TOTAL*100)+'%';
+    var vb = document.getElementById('vb'+atual.i);
+    if(vb) vb.classList.add('visto');
+  }
+};
+
+window.REFAZER = function(){
+  if(!atual) return;
+  var ops = document.getElementById('m-ops');
+  Array.prototype.forEach.call(ops.children, function(b){ b.disabled = false; b.classList.remove('ok','no'); });
+  document.getElementById('m-fb').className = 'fb';
+  document.getElementById('m-rf').classList.remove('on');
+};
+
+var TOTAL = 7;
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') FECHAR(); });
+})();
+</script>
+</body>
+</html>
