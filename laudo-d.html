@@ -6,7 +6,6 @@
 <title>Laudo RUIM 3 — conceito e nosologia · Guia de Prova Medidas 2</title>
 <meta name="description" content="Erros concentrados no conceito: idade, modelo teórico, projetiva e referência. O tipo que a banca mais cobra.">
 <style>
-
 :root{--tinta:#1c1917;--texto:#292524;--cinza:#57534e;--suave:#78716c;
  --borda:#e7e5e4;--fundo:#fafaf9;--branco:#fff;
  --tec:#0f766e;--teo:#9a3412;--ok:#15803d;--no:#b91c1c}
@@ -14,34 +13,43 @@
 body{margin:0;background:var(--fundo);color:var(--texto);
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Color Emoji","Apple Color Emoji",sans-serif;
  font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
-.wrap{max-width:820px;margin:0 auto;padding:0 16px 80px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 90px}
 
-header.t{background:#fff;border-bottom:1px solid var(--borda);padding:26px 0 22px}
+header.t{background:#fff;border-bottom:1px solid var(--borda);padding:22px 0 20px}
 header.t .wrap{padding-bottom:0}
 .volta{display:inline-flex;align-items:center;gap:7px;color:var(--cinza);text-decoration:none;
- font-size:15px;font-weight:700;margin-bottom:16px}
+ font-size:15px;font-weight:700;margin-bottom:14px}
 .volta:hover{color:var(--tinta)}
 .selo{display:inline-block;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:800;
  letter-spacing:.08em;text-transform:uppercase}
 .selo.bom{background:#dcfce7;color:#166534}
 .selo.ruim{background:#fee2e2;color:#991b1b}
-h1{margin:13px 0 0;font-size:clamp(24px,5vw,33px);line-height:1.18;letter-spacing:-.02em;color:var(--tinta)}
-.sub{margin:11px 0 0;font-size:16px;color:var(--cinza);line-height:1.5}
+h1{margin:13px 0 0;font-size:clamp(23px,5vw,31px);line-height:1.18;letter-spacing:-.02em;color:var(--tinta)}
+.sub{margin:10px 0 0;font-size:16px;color:var(--cinza);line-height:1.5}
 
-.aviso{margin:24px 0 0;padding:15px 17px;background:#fff;border:1px solid var(--borda);
+/* atalho para trocar de laudo */
+.troca{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:20px 0 0}
+.troca a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 5px;
+ border-radius:10px;border:1px solid var(--borda);background:#fff;text-decoration:none;
+ color:var(--cinza);font-size:12px;font-weight:800;line-height:1.2;text-align:center}
+.troca a .e{font-size:19px;line-height:1}
+.troca a:hover{border-color:#a8a29e;background:#fafaf9}
+.troca a.atual{background:#1c1917;color:#fff;border-color:#1c1917}
+.troca a.atual .e{filter:grayscale(0)}
+@media (max-width:400px){.troca{gap:5px}.troca a{font-size:11px;padding:9px 3px}.troca a .e{font-size:17px}}
+
+.aviso{margin:22px 0 0;padding:15px 17px;background:#fff;border:1px solid var(--borda);
  border-radius:12px;font-size:15px;line-height:1.6;color:var(--cinza)}
 .aviso b{color:var(--tinta)}
-.aviso .dica{display:flex;gap:9px;margin:10px 0 0;padding-top:10px;border-top:1px solid #f5f5f4}
+.aviso .dica{display:flex;gap:9px;margin:11px 0 0;padding-top:11px;border-top:1px solid #f5f5f4}
 
-/* documento do laudo */
-.doc{margin:24px 0 0;background:#fff;border:1px solid var(--borda);border-radius:14px;
+.doc{margin:22px 0 0;background:#fff;border:1px solid var(--borda);border-radius:14px;
  padding:22px 20px 26px;box-shadow:0 1px 3px rgba(28,25,23,.04)}
-.doc-cab{text-align:center;padding:0 0 18px;border-bottom:2px solid #1c1917;margin:0 0 20px}
-.doc-cab h2{margin:0;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta)}
-.doc-cab p{margin:5px 0 0;font-size:14px;color:var(--suave)}
+.doc-cab{text-align:center;padding:0 0 16px;border-bottom:2px solid #1c1917;margin:0 0 20px}
+.doc-cab h2{margin:0;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta)}
+.doc-cab p{margin:5px 0 0;font-size:13px;color:var(--suave)}
 
-/* trecho */
-.tr{margin:0 0 18px;padding:0 0 18px;border-bottom:1px solid #f5f5f4;position:relative}
+.tr{margin:0 0 20px;padding:0 0 20px;border-bottom:1px solid #f5f5f4}
 .tr:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
 .tr-cab{display:flex;align-items:center;gap:9px;margin:0 0 9px;flex-wrap:wrap}
 .tr-n{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:#1c1917;color:#fff;
@@ -53,9 +61,7 @@ h1{margin:13px 0 0;font-size:clamp(24px,5vw,33px);line-height:1.18;letter-spacin
 .tr.erro .tr-top{background:#fee2e2;color:#991b1b}
 .tr-txt{margin:0;font-size:16px;line-height:1.68;color:var(--texto)}
 .tr-txt b{color:var(--tinta)}
-
-/* botao compacto de verificacao, inline no texto */
-.vb{display:inline-flex;align-items:center;gap:6px;margin:11px 0 0;padding:8px 14px;
+.vb{display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;padding:9px 15px;
  border-radius:20px;border:1px solid #d6d3d1;background:#fafaf9;color:var(--tinta);
  font:inherit;font-size:14px;font-weight:800;cursor:pointer;line-height:1.2}
 .vb:hover{background:#f5f5f4;border-color:#a8a29e}
@@ -65,36 +71,36 @@ h1{margin:13px 0 0;font-size:clamp(24px,5vw,33px);line-height:1.18;letter-spacin
 .vb.visto{border-color:var(--ok);color:#166534;background:#f0fdf4}
 .vb.visto .n{background:var(--ok)}
 
-/* MODAL de 3 etapas */
-.modal{position:fixed;inset:0;z-index:200;display:none;align-items:flex-end;justify-content:center}
-.modal.on{display:flex}
-.modal-fundo{position:absolute;inset:0;background:rgba(28,25,23,.55)}
-.modal-cx{position:relative;z-index:1;background:#fff;width:100%;max-width:620px;
- max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;
- box-shadow:0 -6px 30px rgba(0,0,0,.28);-webkit-overflow-scrolling:touch}
-@media (min-width:700px){
- .modal{align-items:center}
- .modal-cx{border-radius:16px;max-height:88vh}
-}
-.modal-cab{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;
- justify-content:space-between;gap:10px;padding:15px 18px;border-bottom:1px solid var(--borda)}
-.modal-cab h3{margin:0;font-size:16px;color:var(--tinta);line-height:1.3}
-.modal-x{flex-shrink:0;width:40px;height:40px;border-radius:10px;border:0;background:#f5f5f4;
- color:var(--cinza);font-size:19px;font-weight:800;cursor:pointer;line-height:1}
-.modal-x:hover{background:#e7e5e4}
-.modal-corpo{padding:18px}
+/* painel inline — abre ABAIXO do trecho, contexto sempre visivel */
+.painel{display:none;margin:14px 0 0;padding:16px 15px;background:#fafaf9;border:1px solid var(--borda);
+ border-radius:12px;border-left:4px solid #1c1917}
+.painel.on{display:block}
+.pn-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.pn-tit{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--suave)}
+.pn-x{flex-shrink:0;width:34px;height:34px;border-radius:9px;border:0;background:#e7e5e4;
+ color:var(--cinza);font-size:16px;font-weight:800;cursor:pointer;line-height:1}
+.pn-x:hover{background:#d6d3d1}
 
-/* etapas */
-.etapa{margin:0 0 20px;padding:0 0 20px;border-bottom:1px dashed var(--borda)}
+/* contexto do trecho, dentro do painel */
+.ctx{background:#fff;border:1px solid #e7e5e4;border-radius:9px;padding:12px 13px;margin:0 0 15px}
+.ctx-lb{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;
+ color:var(--suave);margin:0 0 6px}
+.ctx-tx{margin:0;font-size:15px;line-height:1.6;color:var(--texto);font-style:italic}
+.ctx-tx b{font-style:normal;color:var(--tinta)}
+
+.etapa{margin:0 0 16px;padding:0 0 16px;border-bottom:1px dashed #d6d3d1}
 .etapa:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
-.et-cab{display:flex;align-items:center;gap:9px;margin:0 0 12px}
-.et-n{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:#1c1917;color:#fff;
- font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
-.et-t{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--suave)}
-.et-q{margin:0 0 13px;font-size:16px;font-weight:700;color:var(--tinta);line-height:1.5}
+.et-cab{display:flex;align-items:center;gap:9px;margin:0 0 11px}
+.et-n{flex-shrink:0;width:24px;height:24px;border-radius:7px;background:#1c1917;color:#fff;
+ font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.et-t{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--suave)}
+.etapa.bloq{opacity:.45;pointer-events:none}
+.etapa.bloq .et-cab:after{content:"responda primeiro";margin-left:auto;font-size:10px;font-weight:800;
+ text-transform:uppercase;letter-spacing:.07em;color:var(--suave)}
+.et-q{margin:0 0 12px;font-size:16px;font-weight:700;color:var(--tinta);line-height:1.5}
 .ops{display:flex;flex-direction:column;gap:8px}
 .ops button{font:inherit;font-size:15px;text-align:left;padding:12px 14px;border-radius:10px;
- border:1px solid var(--borda);background:#fafaf9;color:var(--texto);cursor:pointer;line-height:1.45;
+ border:1px solid var(--borda);background:#fff;color:var(--texto);cursor:pointer;line-height:1.45;
  display:flex;gap:10px;align-items:flex-start}
 .ops button:hover:not(:disabled){border-color:#a8a29e;background:#f5f5f4}
 .ops button:disabled{cursor:default}
@@ -104,31 +110,30 @@ h1{margin:13px 0 0;font-size:clamp(24px,5vw,33px);line-height:1.18;letter-spacin
 .ops button.ok .lt{background:var(--ok);color:#fff}
 .ops button.no{border-color:var(--no);background:#fef2f2}
 .ops button.no .lt{background:var(--no);color:#fff}
-.fb{margin:12px 0 0;padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.6;display:none}
+.fb{margin:11px 0 0;padding:11px 13px;border-radius:9px;font-size:15px;line-height:1.6;display:none}
 .fb.on{display:block}
 .fb.ok{background:#f0fdf4;border-left:3px solid var(--ok)}
 .fb.no{background:#fef2f2;border-left:3px solid var(--no)}
-.fb .rot{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:0 0 5px}
+.fb .rot{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:0 0 5px}
 .fb.ok .rot{color:#166534}
 .fb.no .rot{color:#991b1b}
 .refazer{margin:11px 0 0;font:inherit;font-size:14px;font-weight:800;padding:9px 15px;
  border-radius:9px;border:1px solid var(--borda);background:#fff;color:var(--cinza);cursor:pointer;display:none}
 .refazer.on{display:inline-block}
 .refazer:hover{background:#f5f5f4}
+.bloq-msg{margin:10px 0 0;font-size:14px;color:var(--suave);font-style:italic}
 
-/* etapa 3: conceitos */
-.conc{font-size:15px;line-height:1.65;color:var(--texto)}
+.conc{font-size:15px;line-height:1.68;color:var(--texto)}
 .conc b{color:var(--tinta)}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
 .chip{font-size:11px;font-weight:800;letter-spacing:.05em;padding:4px 9px;border-radius:6px;
  background:#f5f5f4;color:#44403c;border:1px solid #e7e5e4}
-.demo{font-size:15px;line-height:1.65;color:var(--texto);background:#fafaf9;padding:12px 14px;
+.demo{font-size:15px;line-height:1.68;color:var(--texto);background:#fff;padding:12px 14px;
  border-radius:9px;border-left:3px solid #a8a29e}
 .demo i{color:#44403c}
 
-/* progresso */
 .prog{position:sticky;top:0;z-index:20;background:rgba(250,250,249,.96);backdrop-filter:blur(6px);
- border-bottom:1px solid var(--borda);padding:9px 0;margin:0 0 -1px}
+ border-bottom:1px solid var(--borda);padding:9px 0}
 .prog .wrap{display:flex;align-items:center;gap:11px;padding-bottom:0}
 .prog-tx{font-size:13px;font-weight:700;color:var(--cinza);white-space:nowrap}
 .barra{flex:1;height:7px;background:#e7e5e4;border-radius:4px;overflow:hidden}
@@ -137,17 +142,21 @@ h1{margin:13px 0 0;font-size:clamp(24px,5vw,33px);line-height:1.18;letter-spacin
 footer.pe{margin:36px 0 0;padding:20px 0 30px;border-top:1px solid var(--borda);
  font-size:14px;color:var(--suave);line-height:1.6;text-align:center}
 footer.pe b{color:var(--cinza)}
-
 </style>
 </head>
 <body>
 
 <header class="t">
   <div class="wrap">
-    <a class="volta" href="master.html">← Voltar ao guia</a>
+    <a class="volta" href="master.html#laudos" onclick="salvarVolta()">← Voltar aos laudos</a>
     <span class="selo ruim">MODELO RUIM</span>
     <h1>Laudo RUIM 3 — conceito e nosologia</h1>
-    <p class="sub">Adolescente de 15 anos · clínica · documento com erros conceituais</p>
+    <p class="sub">Adolescente de 15 anos · clínica · erros conceituais</p>
+    <div class="troca"><a class="" href="laudo-a.html"><span class="e">✅</span>A</a>
+<a class="" href="laudo-b.html"><span class="e">🏥</span>B</a>
+<a class="" href="laudo-c.html"><span class="e">💼</span>C</a>
+<a class="atual" href="laudo-d.html"><span class="e">🧩</span>D</a>
+<a class="" href="laudo-e.html"><span class="e">🩺</span>E</a></div>
   </div>
 </header>
 
@@ -159,51 +168,187 @@ footer.pe b{color:var(--cinza)}
 </div>
 
 <div class="wrap">
-
 <div class="aviso">
   <b>Como ler este laudo.</b> Erros concentrados no conceito: idade, modelo teórico, projetiva e referência. O tipo que a banca mais cobra.
-  <div class="dica"><span>💡</span><span>Leia o trecho e tente identificar o problema antes de tocar em <b>Verificar este trecho</b>. A janela traz três etapas: a questão, como deveria ser apresentado, e os conceitos e normas envolvidos.</span></div>
+  <div class="dica"><span>💡</span><span>Leia o trecho e tente identificar o problema antes de tocar em <b>Verificar este trecho</b>. O painel abre logo abaixo, mantendo o texto à vista, e traz três etapas: a questão, como deveria ser apresentado e os conceitos envolvidos. As etapas 2 e 3 liberam depois da sua resposta.</span></div>
 </div>
 
 <div class="doc">
-  <div class="doc-cab">
-    <h2>Laudo Psicológico</h2>
-    <p>Avaliação psicológica · documento de estudo</p>
-  </div>
+  <div class="doc-cab"><h2>Laudo Psicológico</h2><p>Avaliação psicológica · documento de estudo</p></div>
 <div class="tr ok" id="tr1">
   <div class="tr-cab"><span class="tr-n">1</span><span class="tr-t">1. Identificação</span><span class="tr-top">T01</span></div>
   <p class="tr-txt"><b>1. Identificação.</b><br>Pessoa avaliada: [nome], 15 anos, estudante do 1º ano do Ensino Médio.<br>Solicitante: [nome da mãe].<br>Finalidade: avaliar funcionamento emocional e comportamental.<br>Psicóloga: [nome] — CRP [número].</p>
-  <button type="button" class="vb" id="vb1" onclick="ABRIR('L3',1)"><span class="n">?</span> Verificar este trecho</button>
+  <button type="button" class="vb" id="vb1" onclick="ABRIR(1)"><span class="n">?</span> Verificar este trecho</button>
+  <div class="painel" id="pn1">
+    <div class="pn-cab"><span class="pn-tit">Verificação · 1. Identificação</span><button type="button" class="pn-x" onclick="FECHAR(1)" aria-label="Fechar">✕</button></div>
+    <div class="ctx"><span class="ctx-lb">O trecho em análise</span><p class="ctx-tx"><b>1. Identificação.</b><br>Pessoa avaliada: [nome], 15 anos, estudante do 1º ano do Ensino Médio.<br>Solicitante: [nome da mãe].<br>Finalidade: avaliar funcionamento emocional e comportamental.<br>Psicóloga: [nome] — CRP [número].</p></div>
+    <div class="etapa" id="et1-1">
+      <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
+      <p class="et-q">Esta identificação está adequada?</p>
+      <div class="ops" id="ops1"></div>
+      <div class="fb" id="fb1"><span class="rot" id="rot1"></span><span id="fbtx1"></span></div>
+      <button type="button" class="refazer" id="rf1" onclick="REFAZER(1)">↻ Responder novamente</button>
+    </div>
+    <div class="etapa bloq" id="et2-1">
+      <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
+      <div class="demo">Modelo mantido: <i>Pessoa avaliada: [nome], 15 anos. Solicitante: [mãe]. Finalidade: avaliar funcionamento emocional. Psicóloga: [nome], CRP [número].</i></div>
+    </div>
+    <div class="etapa bloq" id="et3-1">
+      <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
+      <div class="conc">A identificação é o bloco que diz <b>de quem é o documento, quem pediu, para quê e quem o assinou</b>. O art. 13 §2 exige cinco incisos: <b>I</b> — o título “Laudo Psicológico”; <b>II</b> — o nome completo (ou nome social) da pessoa ou instituição atendida, acrescido de outras informações sociodemográficas quando necessário; <b>III</b> — o nome do solicitante, especificando se veio do Judiciário, de empresa, de instituição ou do próprio usuário; <b>IV</b> — a finalidade, descrevendo a razão do pedido; <b>V</b> — o nome do autor com a inscrição no CRP. Observe o que <b>não</b> é inciso: idade só entra como informação sociodemográfica quando necessária, e a fonte das informações pertence à descrição da demanda. O erro mais comum não é deixar campo em branco — é <b>repetir o mesmo marcador em campos diferentes</b>, produzindo documento formalmente preenchido e materialmente vazio.</div>
+      <div class="chips"><span class="chip">Res. CFP 06/2019</span><span class="chip">T01</span></div>
+    </div>
+  </div>
 </div>
 <div class="tr ok" id="tr2">
   <div class="tr-cab"><span class="tr-n">2</span><span class="tr-t">2. Procedimento</span><span class="tr-top">T02</span></div>
   <p class="tr-txt"><b>2. Procedimento.</b><br>Quatro encontros semanais, em junho, totalizando 200 minutos. Instrumentos: entrevista com a adolescente, entrevista com a mãe e duas técnicas de avaliação da personalidade.</p>
-  <button type="button" class="vb" id="vb2" onclick="ABRIR('L3',2)"><span class="n">?</span> Verificar este trecho</button>
+  <button type="button" class="vb" id="vb2" onclick="ABRIR(2)"><span class="n">?</span> Verificar este trecho</button>
+  <div class="painel" id="pn2">
+    <div class="pn-cab"><span class="pn-tit">Verificação · 2. Procedimento</span><button type="button" class="pn-x" onclick="FECHAR(2)" aria-label="Fechar">✕</button></div>
+    <div class="ctx"><span class="ctx-lb">O trecho em análise</span><p class="ctx-tx"><b>2. Procedimento.</b><br>Quatro encontros semanais, em junho, totalizando 200 minutos. Instrumentos: entrevista com a adolescente, entrevista com a mãe e duas técnicas de avaliação da personalidade.</p></div>
+    <div class="etapa" id="et1-2">
+      <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
+      <p class="et-q">Este procedimento está adequado?</p>
+      <div class="ops" id="ops2"></div>
+      <div class="fb" id="fb2"><span class="rot" id="rot2"></span><span id="fbtx2"></span></div>
+      <button type="button" class="refazer" id="rf2" onclick="REFAZER(2)">↻ Responder novamente</button>
+    </div>
+    <div class="etapa bloq" id="et2-2">
+      <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
+      <div class="demo">Modelo mantido: <i>Quatro encontros semanais, em junho, totalizando 200 minutos. Instrumentos: entrevista com a adolescente, entrevista com a mãe e duas técnicas de personalidade.</i></div>
+    </div>
+    <div class="etapa bloq" id="et3-2">
+      <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
+      <div class="conc">O procedimento é o relato do que foi feito, e precisa permitir que outro profissional <b>repita o caminho</b>. Por isso exige quatro informações: quantos encontros, quanto tempo total, em que local e com quais instrumentos. A escolha dos instrumentos também deve ser justificada pela demanda e pela faixa etária. Frases como “foram realizadas entrevistas e testes” não informam nada: servem para qualquer laudo e não permitem verificar se o trabalho foi suficiente para sustentar a análise.</div>
+      <div class="chips"><span class="chip">Res. CFP 06/2019</span><span class="chip">T02</span></div>
+    </div>
+  </div>
 </div>
 <div class="tr erro" id="tr3">
   <div class="tr-cab"><span class="tr-n">3</span><span class="tr-t">3. Referencial teórico</span><span class="tr-top">E07</span></div>
   <p class="tr-txt"><b>3. Referencial.</b><br>A gravidade do quadro foi estimada pelo modelo de Kohut, que avalia o nível de agressividade do indivíduo.</p>
-  <button type="button" class="vb" id="vb3" onclick="ABRIR('L3',3)"><span class="n">?</span> Verificar este trecho</button>
+  <button type="button" class="vb" id="vb3" onclick="ABRIR(3)"><span class="n">?</span> Verificar este trecho</button>
+  <div class="painel" id="pn3">
+    <div class="pn-cab"><span class="pn-tit">Verificação · 3. Referencial teórico</span><button type="button" class="pn-x" onclick="FECHAR(3)" aria-label="Fechar">✕</button></div>
+    <div class="ctx"><span class="ctx-lb">O trecho em análise</span><p class="ctx-tx"><b>3. Referencial.</b><br>A gravidade do quadro foi estimada pelo modelo de Kohut, que avalia o nível de agressividade do indivíduo.</p></div>
+    <div class="etapa" id="et1-3">
+      <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
+      <p class="et-q">Qual é o erro deste referencial?</p>
+      <div class="ops" id="ops3"></div>
+      <div class="fb" id="fb3"><span class="rot" id="rot3"></span><span id="fbtx3"></span></div>
+      <button type="button" class="refazer" id="rf3" onclick="REFAZER(3)">↻ Responder novamente</button>
+    </div>
+    <div class="etapa bloq" id="et2-3">
+      <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
+      <div class="demo">Como deveria: <i>A gravidade foi estimada pelo modelo de Kernberg, que organiza a personalidade em continuum de agressão.</i></div>
+    </div>
+    <div class="etapa bloq" id="et3-3">
+      <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
+      <div class="conc">Os modelos psicanalíticos de organização da personalidade têm <b>critérios distintos de gravidade</b>. Kernberg organiza pelo continuum de agressão; Kohut, pelo narcisismo; Blatt, pela relação entre self e outro. O PODF é instrumento associado a Kernberg. Atribuir a um autor o modelo de outro é erro de referencial — não de aplicação do instrumento. Dizer que usou “o modelo de Kohut, que mede agressividade” revela desconhecimento do referencial declarado.</div>
+      <div class="chips"><span class="chip">Hutz cap.23</span><span class="chip">E07</span></div>
+    </div>
+  </div>
 </div>
 <div class="tr erro" id="tr4">
   <div class="tr-cab"><span class="tr-n">4</span><span class="tr-t">4. Fundamentação</span><span class="tr-top">T07</span></div>
   <p class="tr-txt"><b>4. Fundamentação.</b><br>Conforme Kotler (2017), a atenção é seletiva e o consumidor filtra os estímulos do ambiente, o que explica o comportamento da avaliada.</p>
-  <button type="button" class="vb" id="vb4" onclick="ABRIR('L3',4)"><span class="n">?</span> Verificar este trecho</button>
+  <button type="button" class="vb" id="vb4" onclick="ABRIR(4)"><span class="n">?</span> Verificar este trecho</button>
+  <div class="painel" id="pn4">
+    <div class="pn-cab"><span class="pn-tit">Verificação · 4. Fundamentação</span><button type="button" class="pn-x" onclick="FECHAR(4)" aria-label="Fechar">✕</button></div>
+    <div class="ctx"><span class="ctx-lb">O trecho em análise</span><p class="ctx-tx"><b>4. Fundamentação.</b><br>Conforme Kotler (2017), a atenção é seletiva e o consumidor filtra os estímulos do ambiente, o que explica o comportamento da avaliada.</p></div>
+    <div class="etapa" id="et1-4">
+      <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
+      <p class="et-q">Qual é o problema desta fundamentação?</p>
+      <div class="ops" id="ops4"></div>
+      <div class="fb" id="fb4"><span class="rot" id="rot4"></span><span id="fbtx4"></span></div>
+      <button type="button" class="refazer" id="rf4" onclick="REFAZER(4)">↻ Responder novamente</button>
+    </div>
+    <div class="etapa bloq" id="et2-4">
+      <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
+      <div class="demo">Como deveria: <i>Conforme [autor da área de psicologia cognitiva] (ano), a atenção seletiva é o processo pelo qual...</i></div>
+    </div>
+    <div class="etapa bloq" id="et3-4">
+      <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
+      <div class="conc">Toda afirmação conceitual precisa de lastro, e o lastro tem de ser <b>da área do conceito</b>. Um livro de marketing não sustenta uma definição de percepção, assim como um manual de vendas não fundamenta um diagnóstico. A autoridade do autor na área dele não se transfere para a psicologia. Mesmo uma definição correta fica frágil se a fonte é estranha ao tema: sem referência pertinente, o leitor não tem como verificar a afirmação — e verificabilidade é o que separa o documento técnico da opinião.</div>
+      <div class="chips"><span class="chip">Res. CFP 06/2019</span><span class="chip">T07</span></div>
+    </div>
+  </div>
 </div>
 <div class="tr erro" id="tr5">
   <div class="tr-cab"><span class="tr-n">5</span><span class="tr-t">5. Técnica projetiva</span><span class="tr-top">E04</span></div>
   <p class="tr-txt"><b>5. Personalidade.</b><br>No HTP, a ausência de janelas na casa desenhada indica traço esquizoide, confirmando o isolamento social da avaliada.</p>
-  <button type="button" class="vb" id="vb5" onclick="ABRIR('L3',5)"><span class="n">?</span> Verificar este trecho</button>
+  <button type="button" class="vb" id="vb5" onclick="ABRIR(5)"><span class="n">?</span> Verificar este trecho</button>
+  <div class="painel" id="pn5">
+    <div class="pn-cab"><span class="pn-tit">Verificação · 5. Técnica projetiva</span><button type="button" class="pn-x" onclick="FECHAR(5)" aria-label="Fechar">✕</button></div>
+    <div class="ctx"><span class="ctx-lb">O trecho em análise</span><p class="ctx-tx"><b>5. Personalidade.</b><br>No HTP, a ausência de janelas na casa desenhada indica traço esquizoide, confirmando o isolamento social da avaliada.</p></div>
+    <div class="etapa" id="et1-5">
+      <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
+      <p class="et-q">Qual é o erro desta interpretação?</p>
+      <div class="ops" id="ops5"></div>
+      <div class="fb" id="fb5"><span class="rot" id="rot5"></span><span id="fbtx5"></span></div>
+      <button type="button" class="refazer" id="rf5" onclick="REFAZER(5)">↻ Responder novamente</button>
+    </div>
+    <div class="etapa bloq" id="et2-5">
+      <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
+      <div class="demo">Como deveria: <i>Na técnica projetiva, observaram-se elementos que podem sugerir retraimento, hipótese a ser confrontada com a entrevista, a história e os demais instrumentos.</i></div>
+    </div>
+    <div class="etapa bloq" id="et3-5">
+      <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
+      <div class="conc">As técnicas projetivas partem de estímulos ambíguos e geram <b>hipóteses</b> sobre o funcionamento da personalidade. Elas não produzem prova diagnóstica: a interpretação depende de um sistema de análise e da integração com entrevista, história e demais instrumentos. Ler um desenho como “caixão” e concluir quadro psicótico, ou ausência de janelas como traço esquizoide, é usar um signo isolado como sentença — e a palavra “confirmando” agrava o salto inferencial.</div>
+      <div class="chips"><span class="chip">Res. CFP 06/2019</span><span class="chip">E04</span></div>
+    </div>
+  </div>
 </div>
 <div class="tr erro" id="tr6">
   <div class="tr-cab"><span class="tr-n">6</span><span class="tr-t">6. Conclusão</span><span class="tr-top">E02</span></div>
   <p class="tr-txt"><b>6. Conclusão.</b><br>Adolescente de 15 anos com Transtorno de Personalidade Borderline (F60.3), conforme os dados apresentados.</p>
-  <button type="button" class="vb" id="vb6" onclick="ABRIR('L3',6)"><span class="n">?</span> Verificar este trecho</button>
+  <button type="button" class="vb" id="vb6" onclick="ABRIR(6)"><span class="n">?</span> Verificar este trecho</button>
+  <div class="painel" id="pn6">
+    <div class="pn-cab"><span class="pn-tit">Verificação · 6. Conclusão</span><button type="button" class="pn-x" onclick="FECHAR(6)" aria-label="Fechar">✕</button></div>
+    <div class="ctx"><span class="ctx-lb">O trecho em análise</span><p class="ctx-tx"><b>6. Conclusão.</b><br>Adolescente de 15 anos com Transtorno de Personalidade Borderline (F60.3), conforme os dados apresentados.</p></div>
+    <div class="etapa" id="et1-6">
+      <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
+      <p class="et-q">Qual é o erro central desta conclusão?</p>
+      <div class="ops" id="ops6"></div>
+      <div class="fb" id="fb6"><span class="rot" id="rot6"></span><span id="fbtx6"></span></div>
+      <button type="button" class="refazer" id="rf6" onclick="REFAZER(6)">↻ Responder novamente</button>
+    </div>
+    <div class="etapa bloq" id="et2-6">
+      <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
+      <div class="demo">Como deveria: <i>Observam-se traços de instabilidade afetiva e dificuldade de regulação emocional, com prejuízo funcional. Por se tratar de adolescente, não se fecha diagnóstico de transtorno da personalidade; recomenda-se acompanhamento longitudinal.</i></div>
+    </div>
+    <div class="etapa bloq" id="et3-6">
+      <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
+      <div class="conc">O DSM-5 estabelece que o diagnóstico formal de <b>transtorno da personalidade</b> só pode ser feito a partir dos 18 anos. Antes disso, a personalidade ainda está em formação, e fechar o diagnóstico confunde fase do desenvolvimento com transtorno definitivo. O que se pode fazer é descrever traços, prejuízo funcional e hipótese em avaliação. Nem a intensidade dos sintomas nem a convergência de instrumentos alteram o critério etário — e é exatamente por isso que a banca cobra esse ponto.</div>
+      <div class="chips"><span class="chip">DSM-5 (APA, 2013)</span><span class="chip">E02</span></div>
+    </div>
+  </div>
 </div>
 <div class="tr erro" id="tr7">
   <div class="tr-cab"><span class="tr-n">7</span><span class="tr-t">7. Sigilo</span><span class="tr-top">T08</span></div>
   <p class="tr-txt"><b>7. Contato.</b><br>A mãe pode ser contatada no telefone (00) 00000-0000 para esclarecimentos adicionais sobre o caso.</p>
-  <button type="button" class="vb" id="vb7" onclick="ABRIR('L3',7)"><span class="n">?</span> Verificar este trecho</button>
+  <button type="button" class="vb" id="vb7" onclick="ABRIR(7)"><span class="n">?</span> Verificar este trecho</button>
+  <div class="painel" id="pn7">
+    <div class="pn-cab"><span class="pn-tit">Verificação · 7. Sigilo</span><button type="button" class="pn-x" onclick="FECHAR(7)" aria-label="Fechar">✕</button></div>
+    <div class="ctx"><span class="ctx-lb">O trecho em análise</span><p class="ctx-tx"><b>7. Contato.</b><br>A mãe pode ser contatada no telefone (00) 00000-0000 para esclarecimentos adicionais sobre o caso.</p></div>
+    <div class="etapa" id="et1-7">
+      <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
+      <p class="et-q">Qual é o problema deste trecho?</p>
+      <div class="ops" id="ops7"></div>
+      <div class="fb" id="fb7"><span class="rot" id="rot7"></span><span id="fbtx7"></span></div>
+      <button type="button" class="refazer" id="rf7" onclick="REFAZER(7)">↻ Responder novamente</button>
+    </div>
+    <div class="etapa bloq" id="et2-7">
+      <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
+      <div class="demo">Como deveria: <i>Documento sigiloso, destinado exclusivamente à finalidade descrita na identificação.</i></div>
+    </div>
+    <div class="etapa bloq" id="et3-7">
+      <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
+      <div class="conc">O sigilo é dever profissional, previsto nos artigos 9º e 10 do Código de Ética. Na prática, o laudo não deve trazer e-mail, telefone, endereço, escola ou nome de terceiros. O motivo é simples: <b>o documento circula</b>, e o dado pessoal circula com ele. A justificativa prática (“para retorno”, “para contato”) não resolve — o canal de contato pertence ao cadastro do serviço, não ao texto técnico. Casos usados como exemplo devem ser anonimizados, sem pessoa real identificável.</div>
+      <div class="chips"><span class="chip">Res. CFP 06/2019</span><span class="chip">T08</span></div>
+    </div>
+  </div>
 </div>
 </div>
 
@@ -212,109 +357,89 @@ footer.pe b{color:var(--cinza)}
   Produzido com a plataforma de IA Adapta · Assinatura Maestro Pro<br>
   Documento de estudo: casos simulados e anonimizados.</p>
 </footer>
-
-</div>
-
-<div class="modal" id="modal">
-  <div class="modal-fundo" onclick="FECHAR()"></div>
-  <div class="modal-cx">
-    <div class="modal-cab">
-      <h3 id="m-tit">Verificação</h3>
-      <button type="button" class="modal-x" onclick="FECHAR()" aria-label="Fechar">✕</button>
-    </div>
-    <div class="modal-corpo">
-      <div class="etapa">
-        <div class="et-cab"><span class="et-n">1</span><span class="et-t">Verificação de conteúdo</span></div>
-        <p class="et-q" id="m-q"></p>
-        <div class="ops" id="m-ops"></div>
-        <div class="fb" id="m-fb"><span class="rot" id="m-rot"></span><span id="m-fbtx"></span></div>
-        <button type="button" class="refazer" id="m-rf" onclick="REFAZER()">↻ Responder novamente</button>
-      </div>
-      <div class="etapa">
-        <div class="et-cab"><span class="et-n">2</span><span class="et-t">Como deveria ser apresentado</span></div>
-        <div class="demo" id="m-demo"></div>
-      </div>
-      <div class="etapa">
-        <div class="et-cab"><span class="et-n">3</span><span class="et-t">Conceitos e normas envolvidos</span></div>
-        <div class="conc" id="m-conc"></div>
-        <div class="chips" id="m-chips"></div>
-      </div>
-    </div>
-  </div>
 </div>
 
 <script>
 (function(){
 'use strict';
-var DADOS = [{"i": 1, "t": "1. Identificação", "q": "Esta identificação está adequada?", "ops": ["Não, porque a solicitante é a mãe.", "Sim: traz avaliado, idade, solicitante, finalidade e responsável técnico.", "Não, porque omite a escola."], "ok": 1, "fb": "Está adequada. A mãe pode ser a solicitante em contexto clínico de adolescente — e a idade declarada é <b>decisiva</b> para o que virá a seguir.", "demo": "Modelo mantido: <i>Pessoa avaliada: [nome], 15 anos. Solicitante: [mãe]. Finalidade: avaliar funcionamento emocional. Psicóloga: [nome], CRP [número].</i>", "conc": "<b>Art. 13 §2</b> — os cinco campos. Em menores, a identificação do responsável é relevante para a devolutiva e para o protocolo.", "top": "T01"}, {"i": 2, "t": "2. Procedimento", "q": "Este procedimento está adequado?", "ops": ["Não, porque deveria ter mais encontros.", "Sim: traz número, período, duração e instrumentos.", "Não, porque adolescentes não podem responder entrevistas."], "ok": 1, "fb": "Está adequado nos elementos essenciais. O número de encontros não é fixado pela norma — o que importa é que estejam <b>declarados</b>.", "demo": "Modelo mantido: <i>Quatro encontros semanais, em junho, totalizando 200 minutos. Instrumentos: entrevista com a adolescente, entrevista com a mãe e duas técnicas de personalidade.</i>", "conc": "<b>Art. 13 §3</b> — procedimento replicável. A escolha dos instrumentos deve ser justificada pela demanda e pela faixa etária.", "top": "T02"}, {"i": 3, "t": "3. Referencial teórico", "q": "Qual é o erro deste referencial?", "ops": ["Nenhum: Kohut trabalha com agressividade.", "O critério de agressão pertence a Kernberg; Kohut trabalha com narcisismo.", "O modelo de Kohut não pode ser usado em adolescentes."], "ok": 1, "fb": "Atribuição cruzada: <b>agressão é Kernberg</b>, narcisismo é Kohut. O erro é de referencial teórico — não de aplicação do instrumento.", "demo": "Como deveria: <i>A gravidade foi estimada pelo modelo de Kernberg, que organiza a personalidade em continuum de agressão.</i>", "conc": "<b>E07</b> — modelos de gravidade não se misturam. <b>G9</b> — Kernberg (agressão), Kohut (narcisismo), Blatt (self × relação). O PODF é de Kernberg.", "top": "E07"}, {"i": 4, "t": "4. Fundamentação", "q": "Qual é o problema desta fundamentação?", "ops": ["O ano da referência está desatualizado.", "A fonte é de marketing e não sustenta conceito de psicologia cognitiva.", "A citação deveria incluir a página."], "ok": 1, "fb": "Kotler é autor de <b>marketing</b>. A autoridade dele na área dele não se transfere para a psicologia: a fonte não confere sustentação ao enunciado.", "demo": "Como deveria: <i>Conforme [autor da área de psicologia cognitiva] (ano), a atenção seletiva é o processo pelo qual...</i>", "conc": "<b>T07</b> — referência da área certa. <b>Art. 13 §1, VI</b> — as referências precisam ser pertinentes ao que sustentam.", "top": "T07"}, {"i": 5, "t": "5. Técnica projetiva", "q": "Qual é o erro desta interpretação?", "ops": ["O HTP não pode ser usado em adolescentes.", "Um signo gráfico isolado é usado como prova de traço, sem integração com outras fontes.", "O desenho deveria ter sido feito com lápis de cor."], "ok": 1, "fb": "A interpretação projetiva gera <b>hipótese</b>, não prova. Um signo isolado não fecha traço nem quadro — e a palavra “confirmando” agrava o salto inferencial.", "demo": "Como deveria: <i>Na técnica projetiva, observaram-se elementos que podem sugerir retraimento, hipótese a ser confrontada com a entrevista, a história e os demais instrumentos.</i>", "conc": "<b>E04</b> — projetiva é hipótese, não prova. <b>G8</b> — a interpretação depende de sistema de análise e de integração multifonte.", "top": "E04"}, {"i": 6, "t": "6. Conclusão", "q": "Qual é o erro central desta conclusão?", "ops": ["O código CID está errado.", "O DSM-5 não permite diagnóstico formal de transtorno da personalidade antes dos 18 anos.", "A conclusão deveria ser mais longa."], "ok": 1, "fb": "O erro é de <b>critério nosológico</b>: antes dos 18, descrevem-se traços e prejuízo, sem fechar o diagnóstico. Nem a convergência de instrumentos altera isso.", "demo": "Como deveria: <i>Observam-se traços de instabilidade afetiva e dificuldade de regulação emocional, com prejuízo funcional. Por se tratar de adolescente, não se fecha diagnóstico de transtorno da personalidade; recomenda-se acompanhamento longitudinal.</i>", "conc": "<b>E02</b> — transtorno da personalidade só a partir dos 18 (DSM-5). <b>G6</b> — nosologia exige critério, inclusive o etário.", "top": "E02"}, {"i": 7, "t": "7. Sigilo", "q": "Qual é o problema deste trecho?", "ops": ["Nenhum: facilita a comunicação.", "Telefone de terceiro no corpo do documento técnico viola o sigilo.", "O telefone deveria ser da psicóloga."], "ok": 1, "fb": "O laudo <b>circula</b>, e o dado pessoal circula com ele. Contato pertence ao cadastro do serviço, não ao texto técnico — seja da mãe, seja da psicóloga.", "demo": "Como deveria: <i>Documento sigiloso, destinado exclusivamente à finalidade descrita na identificação.</i>", "conc": "<b>T08</b> — sigilo e dados pessoais. <b>Arts. 9º e 10 do Código de Ética</b> — dever de proteção da intimidade.", "top": "T08"}];
-var atual = null, vistos = {};
+var DADOS = [{"i": 1, "ops": ["Não, porque a solicitante é a mãe.", "Sim: traz avaliado, idade, solicitante, finalidade e responsável técnico.", "Não, porque omite a escola."], "ok": 1, "fb": "Está adequada. A mãe pode ser a solicitante em contexto clínico de adolescente — e a idade declarada é <b>decisiva</b> para o que virá a seguir."}, {"i": 2, "ops": ["Não, porque deveria ter mais encontros.", "Sim: traz número, período, duração e instrumentos.", "Não, porque adolescentes não podem responder entrevistas."], "ok": 1, "fb": "Está adequado nos elementos essenciais. O número de encontros não é fixado pela norma — o que importa é que estejam <b>declarados</b>."}, {"i": 3, "ops": ["Nenhum: Kohut trabalha com agressividade.", "O critério de agressão pertence a Kernberg; Kohut trabalha com narcisismo.", "O modelo de Kohut não pode ser usado em adolescentes."], "ok": 1, "fb": "Atribuição cruzada: <b>agressão é Kernberg</b>, narcisismo é Kohut. O erro é de referencial teórico — não de aplicação do instrumento."}, {"i": 4, "ops": ["O ano da referência está desatualizado.", "A fonte é de marketing e não sustenta conceito de psicologia cognitiva.", "A citação deveria incluir a página."], "ok": 1, "fb": "Kotler é autor de <b>marketing</b>. A autoridade dele na área dele não se transfere para a psicologia: a fonte não confere sustentação ao enunciado."}, {"i": 5, "ops": ["O HTP não pode ser usado em adolescentes.", "Um signo gráfico isolado é usado como prova de traço, sem integração com outras fontes.", "O desenho deveria ter sido feito com lápis de cor."], "ok": 1, "fb": "A interpretação projetiva gera <b>hipótese</b>, não prova. Um signo isolado não fecha traço nem quadro — e a palavra “confirmando” agrava o salto inferencial."}, {"i": 6, "ops": ["O código CID está errado.", "O DSM-5 não permite diagnóstico formal de transtorno da personalidade antes dos 18 anos.", "A conclusão deveria ser mais longa."], "ok": 1, "fb": "O erro é de <b>critério nosológico</b>: antes dos 18, descrevem-se traços e prejuízo, sem fechar o diagnóstico. Nem a convergência de instrumentos altera isso."}, {"i": 7, "ops": ["Nenhum: facilita a comunicação.", "Telefone de terceiro no corpo do documento técnico viola o sigilo.", "O telefone deveria ser da psicóloga."], "ok": 1, "fb": "O laudo <b>circula</b>, e o dado pessoal circula com ele. Contato pertence ao cadastro do serviço, não ao texto técnico — seja da mãe, seja da psicóloga."}];
+var TOTAL = 7;
+var vistos = {}, abertos = {};
 
-window.ABRIR = function(lid, i){
+function salvar(){
+  try{ sessionStorage.setItem('voltaLaudos', '1'); }catch(e){}
+}
+window.salvarVolta = salvar;
+
+window.ABRIR = function(i){
+  var pn = document.getElementById('pn'+i);
+  if(!pn) return;
+  if(abertos[i]){ FECHAR(i); return; }
+  pn.classList.add('on');
+  abertos[i] = 1;
   var d = DADOS[i-1];
-  if(!d) return;
-  atual = d;
-  document.getElementById('m-tit').textContent = d.t + '  ·  ' + d.top;
-  document.getElementById('m-q').innerHTML = d.q;
-  var ops = document.getElementById('m-ops');
-  ops.innerHTML = '';
-  var letras = ['A','B','C'];
-  d.ops.forEach(function(o, k){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.innerHTML = '<span class="lt">'+letras[k]+'</span><span>'+o+'</span>';
-    b.onclick = function(){ RESP(k); };
-    ops.appendChild(b);
-  });
-  var fb = document.getElementById('m-fb');
-  fb.className = 'fb';
-  document.getElementById('m-rf').classList.remove('on');
-  Array.prototype.forEach.call(ops.children, function(b){ b.disabled = false; b.classList.remove('ok','no'); });
-  document.getElementById('m-demo').innerHTML = d.demo;
-  document.getElementById('m-conc').innerHTML = d.conc;
-  document.getElementById('m-chips').innerHTML = '<span class="chip">'+d.top+'</span><span class="chip">Res. CFP 06/2019</span><span class="chip">Res. CFP 31/2022</span>';
-  document.getElementById('modal').classList.add('on');
-  document.body.style.overflow = 'hidden';
+  var ops = document.getElementById('ops'+i);
+  if(ops.children.length === 0){
+    var letras = ['A','B','C'];
+    d.ops.forEach(function(o, k){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span class="lt">'+letras[k]+'</span><span>'+o+'</span>';
+      b.onclick = function(){ RESP(i, k); };
+      ops.appendChild(b);
+    });
+  }
 };
 
-window.FECHAR = function(){
-  document.getElementById('modal').classList.remove('on');
-  document.body.style.overflow = '';
+window.FECHAR = function(i){
+  var pn = document.getElementById('pn'+i);
+  if(pn) pn.classList.remove('on');
+  delete abertos[i];
 };
 
-window.RESP = function(k){
-  if(!atual) return;
-  var ops = document.getElementById('m-ops');
-  var acertou = (k === atual.ok);
+window.RESP = function(i, k){
+  var d = DADOS[i-1];
+  var ops = document.getElementById('ops'+i);
+  var acertou = (k === d.ok);
   Array.prototype.forEach.call(ops.children, function(b, idx){
     b.disabled = true;
     if(idx === k) b.classList.add(acertou ? 'ok' : 'no');
-    if(!acertou && idx === atual.ok) b.classList.add('ok');
+    if(!acertou && idx === d.ok) b.classList.add('ok');
   });
-  var fb = document.getElementById('m-fb');
+  var fb = document.getElementById('fb'+i);
   fb.className = 'fb on ' + (acertou ? 'ok' : 'no');
-  document.getElementById('m-rot').textContent = acertou ? '✓ Correto' : '✗ Não é essa';
-  document.getElementById('m-fbtx').innerHTML = atual.fb;
-  document.getElementById('m-rf').classList.add('on');
-  if(!vistos[atual.i]){
-    vistos[atual.i] = 1;
+  document.getElementById('rot'+i).textContent = acertou ? '✓ Correto' : '✗ Não é essa';
+  document.getElementById('fbtx'+i).innerHTML = d.fb;
+  document.getElementById('rf'+i).classList.add('on');
+  // libera etapas 2 e 3
+  document.getElementById('et2-'+i).classList.remove('bloq');
+  document.getElementById('et3-'+i).classList.remove('bloq');
+  if(!vistos[i]){
+    vistos[i] = 1;
     var n = Object.keys(vistos).length;
     document.getElementById('pf').textContent = n;
     document.getElementById('pb').style.width = Math.round(n/TOTAL*100)+'%';
-    var vb = document.getElementById('vb'+atual.i);
+    var vb = document.getElementById('vb'+i);
     if(vb) vb.classList.add('visto');
   }
 };
 
-window.REFAZER = function(){
-  if(!atual) return;
-  var ops = document.getElementById('m-ops');
-  Array.prototype.forEach.call(ops.children, function(b){ b.disabled = false; b.classList.remove('ok','no'); });
-  document.getElementById('m-fb').className = 'fb';
-  document.getElementById('m-rf').classList.remove('on');
+window.REFAZER = function(i){
+  var ops = document.getElementById('ops'+i);
+  Array.prototype.forEach.call(ops.children, function(b){ b.disabled=false; b.classList.remove('ok','no'); });
+  document.getElementById('fb'+i).className = 'fb';
+  document.getElementById('rf'+i).classList.remove('on');
+  document.getElementById('et2-'+i).classList.add('bloq');
+  document.getElementById('et3-'+i).classList.add('bloq');
 };
 
-var TOTAL = 7;
-document.addEventListener('keydown', function(e){ if(e.key === 'Escape') FECHAR(); });
+document.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('pt').textContent = TOTAL;
+  // ao sair, guarda que voltamos para a secao de laudos
+  Array.prototype.forEach.call(document.querySelectorAll('.volta'), function(a){
+    a.addEventListener('click', salvar);
+  });
+});
 })();
 </script>
 </body>
