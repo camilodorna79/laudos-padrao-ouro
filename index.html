@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laudos Psicológicos — Padrão Ouro · Material de Estudo</title>
-<meta name="description" content="Material de estudo interativo sobre laudo psicológico: Res. CFP 06/2019 e 31/2022, 17 tópicos, cinco níveis de exemplo, exercícios de recordação e de transferência, e simulado com dois laudos item por item.">
+<meta name="description" content="Material de estudo interativo sobre laudo psicológico: Res. CFP 06/2019 e 31/2022, 17 tópicos, cinco níveis de exemplo, exercícios de recordação e de transferência, e simulado com 26 trechos embaralhados dos dois laudos, sem pista de origem.">
 <style>
 :root{
   --laranja:#f97316;--laranja-escuro:#ea580c;--laranja-claro:#fdba74;
@@ -266,9 +266,100 @@ footer .fina{font-size:16px;color:#d4d4d8;margin-top:14px}
   .placar{gap:12px}
 }
 .termo-curto{margin-top:.9rem;padding-top:.7rem;border-top:1px solid var(--borda);font-size:.92rem;color:var(--cinza);text-align:left;max-width:70rem;margin-left:auto;margin-right:auto}
+
+/* ===== BARRA DE ATALHOS LATERAL (dedão direito) ===== */
+#atalho-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:60;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:#c2410c;color:#fff;border:0;border-radius:12px 0 0 12px;
+  padding:14px 9px;font:inherit;font-size:15px;font-weight:800;line-height:1;
+  box-shadow:-2px 0 10px rgba(0,0,0,.18);cursor:pointer}
+#atalho-tab span{writing-mode:vertical-rl;font-size:12px;letter-spacing:.08em}
+#atalho-tab:active{background:#9a3412}
+.atalhos{position:fixed;right:0;top:0;bottom:0;width:min(86vw,330px);z-index:70;
+  background:#fff;border-left:1px solid #e7e5e4;box-shadow:-6px 0 24px rgba(0,0,0,.16);
+  transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+.atalhos.aberto{transform:translateX(0)}
+.atalhos-cab{display:flex;align-items:center;justify-content:space-between;
+  padding:16px 14px;border-bottom:1px solid #e7e5e4;background:#fff7ed}
+.atalhos-cab span{font-weight:800;font-size:18px;color:#9a3412}
+.atalhos-min{background:#c2410c;color:#fff;border:0;border-radius:12px;
+  width:60px;height:60px;min-width:60px;font-size:26px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;line-height:1}
+.atalhos-min:active{background:#9a3412}
+.atalhos-lista{overflow-y:auto;padding:8px 0 40px;-webkit-overflow-scrolling:touch}
+.atalhos-lista a{display:block;padding:15px 18px;font-size:17px;color:#1c1917;
+  text-decoration:none;border-bottom:1px solid #f5f5f4}
+.atalhos-lista a:active{background:#fff7ed}
+.atalhos-lista a b{color:#9a3412}
+@media (min-width:861px){
+  .atalhos{width:260px}
+  #atalho-tab{padding:16px 11px}
+}
+@media print{#atalho-tab,.atalhos{display:none!important}}
+
+/* ===== TABELAS NO CELULAR: viram cartoes empilhados ===== */
+@media (max-width:700px){
+  .tab-wrap{overflow-x:visible;margin:12px 0 18px}
+  .tab{display:block;width:100%;table-layout:auto;font-size:16px}
+  .tab colgroup,.tab col{display:none}
+  .tab thead{display:none}
+  .tab tr{display:block;border:1px solid #e7e5e4;border-radius:10px;
+    margin:0 0 12px;background:#fff;overflow:hidden}
+  .tab tr:nth-child(even) td{background:#fff}
+  .tab td{display:block;width:100%!important;border:0;border-bottom:1px solid #f0efed;
+    padding:10px 14px 10px 14px;font-size:16px;line-height:1.5}
+  .tab td:last-child{border-bottom:0}
+  .tab td:before{content:attr(data-r);display:block;font-size:13px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.06em;color:#9a3412;margin:0 0 4px}
+  .tab td:empty{display:none}
+}
+
+/* ===== TERMO: uma linha no inicio, completo no fim ===== */
+.termo-1linha{font-size:16px;line-height:1.55;margin:0;color:#44403c}
+.termo-1linha a{color:#c2410c;font-weight:700;white-space:nowrap}
+.adapta-box{margin:20px 0 0;padding:18px 18px;border:1px solid #bbf7d0;border-left:6px solid #15803d;
+  border-radius:12px;background:#f0fdf4}
+.adapta-box h4{margin:0 0 10px;font-size:18px;color:#15803d}
+.adapta-box p{margin:0 0 10px;font-size:17px;line-height:1.55}
+.adapta-link a{display:inline-block;background:#15803d;color:#fff;text-decoration:none;
+  font-weight:800;font-size:17px;padding:14px 20px;border-radius:10px}
+.adapta-obs{font-size:15px;color:#44403c}
+.origem{margin:14px 0 0;padding:10px 12px;background:#fff7ed;border-left:4px solid #c2410c;
+  border-radius:8px;font-size:15px;color:#44403c}
+
 </style>
 </head>
 <body>
+<button type="button" id="atalho-tab" aria-label="Abrir atalhos" onclick="ATALHOS.abrir()">☰<span>Atalhos</span></button>
+<nav id="atalhos" class="atalhos" aria-label="Atalhos do material">
+  <div class="atalhos-cab">
+    <span>Ir para</span>
+    <button type="button" class="atalhos-min" onclick="ATALHOS.fechar()" aria-label="Minimizar atalhos">▸</button>
+  </div>
+  <div class="atalhos-lista">
+    <a href="#metodo"><b>MÉTODO</b></a>
+    <a href="#t1">T1</a>
+    <a href="#t2">T2</a>
+    <a href="#t3">T3</a>
+    <a href="#t4">T4</a>
+    <a href="#t5">T5</a>
+    <a href="#t6">T6</a>
+    <a href="#t7">T7</a>
+    <a href="#t8">T8</a>
+    <a href="#t9">T9</a>
+    <a href="#t10">T10</a>
+    <a href="#t11">T11</a>
+    <a href="#t12">T12</a>
+    <a href="#t13">T13</a>
+    <a href="#t14">T14</a>
+    <a href="#t15">T15</a>
+    <a href="#t16">T16</a>
+    <a href="#t17">T17</a>
+    <a href="#simulado"><b>SIMULADO</b></a>
+    <a href="#termo-completo">Termo</a>
+  </div>
+</nav>
+
 
 <header class="topo">
   <div class="inner">
@@ -284,21 +375,13 @@ footer .fina{font-size:16px;color:#d4d4d8;margin-top:14px}
 <nav class="indice">
   <h2>Os 17 tópicos</h2>
   <ol><li><a href="#metodo">MÉTODO · O padrão de correção destilado dos três laudos</a></li><li><a href="#t1">T1 · O que é Laudo Psicológico — e o que ele não é</a></li><li><a href="#t2">T2 · Identificação — os cinco campos obrigatórios</a></li><li><a href="#t3">T3 · Descrição da demanda — o que motivou, quem informou</a></li><li><a href="#t4">T4 · Procedimento — o raciocínio técnico-científico</a></li><li><a href="#t5">T5 · Análise — impessoalidade e sustentação</a></li><li><a href="#t6">T6 · Conclusão — hipótese provisória x diagnóstico fechado</a></li><li><a href="#t7">T7 · Referências obrigatórias — e o erro de área</a></li><li><a href="#t8">T8 · Natureza dinâmica e prazo de validade</a></li><li><a href="#t9">T9 · Entrevista devolutiva e protocolo de entrega</a></li><li><a href="#t10">T10 · Guarda do documento — 5 anos, com o material que o fundamentou</a></li><li><a href="#t11">T11 · Instrumentos — SATEPSI, norma e idade</a></li><li><a href="#t12">T12 · Sigilo e dados sensíveis</a></li><li><a href="#t13">T13 · Forma do documento — laudas, rubrica e assinatura</a></li><li><a href="#t14">T14 · O laudo RUIM — anatomia dos 10 erros graves</a></li><li><a href="#t15">T15 · As cinco modalidades — qual documento para qual pedido</a></li><li><a href="#t16">T16 · Quando não é laudo — as três vedações de finalidade</a></li><li><a href="#t17">T17 · O Código de Ética dentro do documento — art. 7 §1 e §3</a></li>
-    <li><a href="#simulado">Simulado final — Laudo A (exemplo ruim) e Laudo B (exemplo bom), item por item</a></li>
+    <li><a href="#simulado">Simulado final — 26 trechos embaralhados dos dois laudos, sem pista de origem, item por item</a></li>
   </ol>
 </nav>
 
 
 <section class="card" id="termo" style="border-left:6px solid #c2410c">
-  <h3 class="conceito">Termo de responsabilidade e uso do material</h3>
-  <p><strong>Material de apoio ao estudo.</strong> Este conteudo foi desenvolvido por <strong>CAMILO DORNA</strong> com o auxilio de <strong>inteligencia artificial</strong> (plataforma Adapta &middot; Assinatura Maestro Pro). Ele tem finalidade exclusivamente <strong>pedagogica e de revisao</strong>: nao substitui aula, supervisao, bibliografia oficial, norma vigente nem julgamento profissional.</p>
-  <p><strong>Pode conter erros.</strong> Apesar do cuidado e da conferencia contra a Resolucao CFP n&ordm; 06/2019 e a Resolucao CFP n&ordm; 31/2022, um material gerado com apoio de IA esta sujeito a imprecisao, desatualizacao e erro de interpretacao. <strong>Verifique sempre na fonte</strong>: o texto oficial da norma, o manual do instrumento e a orientacao do professor responsavel.</p>
-  <p><strong>Em caso de duvida, prevalece a fonte oficial.</strong> Se houver divergencia entre este material e o texto publicado pelo Conselho Federal de Psicologia, ou entre este material e a orientacao do professor, <strong>vale a fonte oficial e a orientacao do professor</strong> &mdash; nunca este resumo.</p>
-  <p><strong>Uso por terceiros e de responsabilidade de quem usa.</strong> Quem acessar, compartilhar ou utilizar este material &mdash; em estudo, em trabalho academico, em pratica profissional ou em qualquer outra finalidade &mdash; assume integral responsabilidade pelo uso que dele fizer. O autor nao responde por decisao, conduta, laudo, parecer ou conclusao tomada por terceiro com base neste conteudo.</p>
-  <p><strong>Nao substitui avaliacao, diagnostico nem conduta profissional.</strong> Nenhum trecho deste material autoriza diagnosticar, atestar, laudar, encaminhar ou intervir. Toda decisao clinica, pericial ou institucional exige profissional habilitado, com registro ativo no CRP, e responsabilidade tecnica propria.</p>
-  <p><strong>Dados e sigilo.</strong> Os casos usados como exemplo foram <strong>anonimizados</strong> e servem apenas para ensinar a identificar erro. Nao reproduzem pessoa real identificavel. Ao usar este material, o leitor permanece obrigado ao sigilo previsto nos artigos 9&ordm; e 10 do Codigo de Etica Profissional do Psicologo.</p>
-  <p><strong>Normas de referencia.</strong> Resolucao CFP n&ordm; 06/2019 (documentos escritos) &middot; Resolucao CFP n&ordm; 31/2022 (avaliacao psicologica e SATEPSI) &middot; Codigo de Etica Profissional do Psicologo (Resolucao CFP n&ordm; 010/2005) &middot; DSM-5-TR.</p>
-  <div class="callout"><b>Em uma frase</b> E material de apoio, feito com IA, sujeito a erro: confira na fonte oficial e, se divergir, vale a norma e o professor. O uso e de responsabilidade de quem usa.</div>
+  <p class="termo-1linha"><b>Material de apoio ao estudo</b>, desenvolvido por <b>CAMILO DORNA</b> com auxílio de inteligência artificial · <b>pode conter erros</b> — em caso de divergência, prevalece a norma oficial e a orientação do professor · uso por terceiros é de responsabilidade de quem usa. <a href="#termo-completo">Termo completo no fim do material ↓</a></p>
 </section>
 
 <section class="card" id="metodo">
@@ -313,9 +396,9 @@ modelo bom dos dois ruins é exatamente o que a correção cobra — e isso cabe
 <table class="tab">
  <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
  <tr><th>Modelo</th><th>Páginas</th><th>Papel no estudo</th><th>Erros graves apontados</th></tr>
- <tr><td><b>Laudo 3</b> — o bom</td><td>13</td><td>É o gabarito de forma: seis itens na ordem, norma declarada, referências por extenso, validade de 5 anos no fim.</td><td><b>0</b></td></tr>
- <tr><td><b>Laudo 01</b> — o ruim</td><td>15</td><td>Ensina que documento longo não é documento correto: 15 páginas e quatro erros graves.</td><td><b>4</b></td></tr>
- <tr><td><b>Laudo 02</b> — o ruim</td><td>13</td><td>Ensina o erro que se contradiz na própria frase: fecha um diagnóstico e admite, na linha seguinte, que não podia fechar.</td><td><b>6</b></td></tr>
+ <tr><td data-r="Modelo"><b>Laudo 3</b> — o bom</td><td data-r="Páginas">13</td><td data-r="Papel no estudo">É o gabarito de forma: seis itens na ordem, norma declarada, referências por extenso, validade de 5 anos no fim.</td><td data-r="Erros graves apontados"><b>0</b></td></tr>
+ <tr><td data-r="Modelo"><b>Laudo 01</b> — o ruim</td><td data-r="Páginas">15</td><td data-r="Papel no estudo">Ensina que documento longo não é documento correto: 15 páginas e quatro erros graves.</td><td data-r="Erros graves apontados"><b>4</b></td></tr>
+ <tr><td data-r="Modelo"><b>Laudo 02</b> — o ruim</td><td data-r="Páginas">13</td><td data-r="Papel no estudo">Ensina o erro que se contradiz na própria frase: fecha um diagnóstico e admite, na linha seguinte, que não podia fechar.</td><td data-r="Erros graves apontados"><b>6</b></td></tr>
 </table>
 </div>
 
@@ -3309,7 +3392,7 @@ A régua deste material exige que o erro grave passe em três testes. Quais são
 <section class="card" id="t15">
   <h3 class="conceito">T15 · As cinco modalidades — qual documento para qual pedido</h3>
   <span class="tag-norma">Res. CFP 06/2019, arts. 8 a 14</span>
-  <p class="conceito-txt">O art. 8 lista <b>cinco</b> modalidades: <b>I</b> Declaração; <b>II</b> Atestado Psicológico; <b>III</b> Relatório, que se desdobra em <b>a</b>) Psicológico e <b>b</b>) Multiprofissional; <b>IV</b> Laudo Psicológico; <b>V</b> Parecer Psicológico. São cinco, não seis — e a banca cobra essa contagem.<br><br>O que separa as cinco não é o tamanho: é a <b>origem</b> de cada uma. A Declaração (art. 9) registra um serviço prestado, sem sintoma. O Atestado (art. 10) certifica um estado psicológico com base em diagnóstico e resulta de avaliação. O Relatório (art. 11) comunica atuação profissional e <b>não produz diagnóstico</b>. O Laudo (art. 13) é o resultado do processo de avaliação psicológica. O Parecer (art. 14) responde a uma questão-problema e <b>não decorre de avaliação nem de intervenção</b>.<br><br>Erro clássico de prova: chamar de laudo qualquer documento longo. Um relatório de doze páginas continua relatório; um parecer de duas páginas continua parecer.<div class="tab-wrap"><table class="tab"><caption>As cinco modalidades, o dispositivo que define cada uma e o que ela pode afirmar</caption><thead><tr><th>Modalidade</th><th>Dispositivo</th><th>O que pode afirmar</th><th>O que não pode</th></tr></thead><tbody><tr><td>Declaração</td><td>art. 9</td><td>comparecimento, acompanhamento, tempo, dias e horários</td><td>sintoma, situação ou estado psicológico (§1)</td></tr><tr><td>Atestado Psicológico</td><td>art. 10</td><td>certificação de estado com base em diagnóstico; CID facultada (§6, V)</td><td>afirmar o que não foi verificado na avaliação (§2)</td></tr><tr><td>Relatório Psicológico</td><td>art. 11</td><td>atuação profissional, demandas, análise e recomendações</td><td>produzir diagnóstico psicológico (caput)</td></tr><tr><td>Relatório Multiprofissional</td><td>art. 12</td><td>atuação da equipe, preservada a autonomia de cada profissão</td><td>absorver a análise de outra profissão como se fosse do psicólogo</td></tr><tr><td>Laudo Psicológico</td><td>art. 13</td><td>resultado da avaliação, com diagnóstico ou hipótese (§6, I)</td><td>fechar conclusão cristalizada (art. 5 §3)</td></tr><tr><td>Parecer Psicológico</td><td>art. 14</td><td>análise técnica de questão-problema ou de documento questionado</td><td>decorrer de avaliação ou de intervenção (inciso IV)</td></tr></tbody></table></div><br>Os dois artigos finais fecham a norma e caem em prova de detalhe: o <b>art. 19</b> fixa a vigência em <b>90 dias</b> a partir da publicação, e o <b>art. 20</b> revoga expressamente três resoluções — <b>CFP 15/1996</b>, <b>CFP 07/2003</b> e <b>CFP 04/2019</b>. Revogar não é alterar: as três deixaram de valer, e citá-las como vigentes é erro de referência normativa.</p>
+  <p class="conceito-txt">O art. 8 lista <b>cinco</b> modalidades: <b>I</b> Declaração; <b>II</b> Atestado Psicológico; <b>III</b> Relatório, que se desdobra em <b>a</b>) Psicológico e <b>b</b>) Multiprofissional; <b>IV</b> Laudo Psicológico; <b>V</b> Parecer Psicológico. São cinco, não seis — e a banca cobra essa contagem.<br><br>O que separa as cinco não é o tamanho: é a <b>origem</b> de cada uma. A Declaração (art. 9) registra um serviço prestado, sem sintoma. O Atestado (art. 10) certifica um estado psicológico com base em diagnóstico e resulta de avaliação. O Relatório (art. 11) comunica atuação profissional e <b>não produz diagnóstico</b>. O Laudo (art. 13) é o resultado do processo de avaliação psicológica. O Parecer (art. 14) responde a uma questão-problema e <b>não decorre de avaliação nem de intervenção</b>.<br><br>Erro clássico de prova: chamar de laudo qualquer documento longo. Um relatório de doze páginas continua relatório; um parecer de duas páginas continua parecer.<div class="tab-wrap"><table class="tab"><caption>As cinco modalidades, o dispositivo que define cada uma e o que ela pode afirmar</caption><thead><tr><th>Modalidade</th><th>Dispositivo</th><th>O que pode afirmar</th><th>O que não pode</th></tr></thead><tbody><tr><td data-r="Modalidade">Declaração</td><td data-r="Dispositivo">art. 9</td><td data-r="O que pode afirmar">comparecimento, acompanhamento, tempo, dias e horários</td><td data-r="O que não pode">sintoma, situação ou estado psicológico (§1)</td></tr><tr><td data-r="Modalidade">Atestado Psicológico</td><td data-r="Dispositivo">art. 10</td><td data-r="O que pode afirmar">certificação de estado com base em diagnóstico; CID facultada (§6, V)</td><td data-r="O que não pode">afirmar o que não foi verificado na avaliação (§2)</td></tr><tr><td data-r="Modalidade">Relatório Psicológico</td><td data-r="Dispositivo">art. 11</td><td data-r="O que pode afirmar">atuação profissional, demandas, análise e recomendações</td><td data-r="O que não pode">produzir diagnóstico psicológico (caput)</td></tr><tr><td data-r="Modalidade">Relatório Multiprofissional</td><td data-r="Dispositivo">art. 12</td><td data-r="O que pode afirmar">atuação da equipe, preservada a autonomia de cada profissão</td><td data-r="O que não pode">absorver a análise de outra profissão como se fosse do psicólogo</td></tr><tr><td data-r="Modalidade">Laudo Psicológico</td><td data-r="Dispositivo">art. 13</td><td data-r="O que pode afirmar">resultado da avaliação, com diagnóstico ou hipótese (§6, I)</td><td data-r="O que não pode">fechar conclusão cristalizada (art. 5 §3)</td></tr><tr><td data-r="Modalidade">Parecer Psicológico</td><td data-r="Dispositivo">art. 14</td><td data-r="O que pode afirmar">análise técnica de questão-problema ou de documento questionado</td><td data-r="O que não pode">decorrer de avaliação ou de intervenção (inciso IV)</td></tr></tbody></table></div><br>Os dois artigos finais fecham a norma e caem em prova de detalhe: o <b>art. 19</b> fixa a vigência em <b>90 dias</b> a partir da publicação, e o <b>art. 20</b> revoga expressamente três resoluções — <b>CFP 15/1996</b>, <b>CFP 07/2003</b> e <b>CFP 04/2019</b>. Revogar não é alterar: as três deixaram de valer, e citá-las como vigentes é erro de referência normativa.</p>
 
   <div class="exemplos cinco">
     <div class="exemplo ex-crianca"><b>Criança</b>São cinco caixas de ferramenta, e cada uma serve para um conserto: a declaração só diz “estive aqui”; o atestado diz “está assim”; o relatório conta o que foi feito; o laudo conclui a avaliação; o parecer responde a uma pergunta que alguém fez.</div>
@@ -3509,7 +3592,7 @@ Trata-se de análise solicitada sobre laudo psicológico emitido por outro profi
   <div class="callout" style="margin:.8rem 0"><b>Antes de tudo: o que é um documento psicológico (art. 4)</b>
   O art. 4 define: documento psicológico é <b>instrumento de comunicação escrita resultante da prestação de serviço psicológico</b> à pessoa, grupo ou instituição. E o §1 fixa a origem: a confecção se faz <b>mediante solicitação</b> da(o) usuária(o), de seus responsáveis legais, de um profissional específico, das equipes multidisciplinares ou das autoridades.
   <br><br>Consequência prática: <b>sem solicitação identificada não há documento psicológico válido.</b> Um texto que ninguém pediu — ou cujo solicitante o documento não nomeia — não é laudo, não é relatório e não é parecer: é texto solto. É por isso que "Nome do solicitante" é campo obrigatório da identificação em todas as modalidades (art. 13 §2, III; art. 11 §2, III; art. 14 §2, III).</div>
-  <p class="conceito-txt">Três documentos parecem laudo e não são, por uma razão de <b>finalidade</b> — e a norma diz isso com todas as letras.<br><br><b>Declaração</b> (art. 9, §1): é vedado registrar sintomas, situações ou estados psicológicos. Se o texto afirma como a pessoa está, não é declaração.<br><br><b>Relatório Psicológico</b> (art. 11): comunica a atuação profissional e <b>não tem como finalidade produzir diagnóstico psicológico</b>. O inciso III acrescenta que ele não é a descrição literal das sessões, salvo quando a descrição se justifique tecnicamente.<br><br><b>Parecer Psicológico</b> (art. 14, IV): <b>não é documento resultante de processo de avaliação ou de intervenção psicológica</b>. Ele analisa uma questão ou um documento questionado.<br><br>Repare no padrão: a norma não proíbe o conteúdo por si — proíbe <i>naquela modalidade</i>. O diagnóstico existe no laudo (art. 13 §6) e no atestado (art. 10). O que não se admite é produzir diagnóstico vestido de relatório, ou avaliação vestida de parecer.<div class="tab-wrap"><table class="tab"><caption>Os cinco itens de cada estrutura — e onde as normas divergem</caption><thead><tr><th>Nº</th><th>Laudo (art. 13 §1, I)</th><th>Relatório Psicológico (art. 11 §1, I)</th><th>Relatório Multiprofissional (art. 12 §1, I)</th><th>Parecer (art. 14 §1, I)</th></tr></thead><tbody><tr><td>1</td><td>Identificação</td><td>Identificação</td><td>Identificação</td><td>Identificação</td></tr><tr><td>2</td><td>Descrição da demanda</td><td>Descrição da demanda</td><td>Descrição da demanda</td><td>Descrição da demanda</td></tr><tr><td>3</td><td>Procedimento</td><td>Procedimento</td><td>Procedimento</td><td>Análise</td></tr><tr><td>4</td><td>Análise</td><td>Análise</td><td>Análise</td><td>Conclusão</td></tr><tr><td>5</td><td>Conclusão</td><td>Conclusão</td><td>Conclusão</td><td>Referências</td></tr><tr><td>6</td><td>Referências</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><br>Leia a tabela por coluna, não por linha. O <b>laudo</b> tem <b>seis</b> itens (art. 13 §1, I, alíneas “a” a “f”). O <b>relatório psicológico</b> e o <b>relatório multiprofissional</b> têm <b>cinco</b>, e nenhum dos dois inclui Referências. O <b>parecer</b> também tem <b>cinco</b>, mas troca Procedimento por Análise e termina em Referências (art. 14 §1, I, alíneas “a” a “e”). E só o parecer dispensa o item Procedimento — porque não decorre de avaliação (art. 14, IV).<br><br>Dois detalhes de conteúdo que a banca cobra e que ficam fora da tabela. No <b>Atestado</b>, quando o profissional percebe necessidade de afastamento laboral por período <b>superior a quinze dias</b>, a orientação, conforme a legislação brasileira, é <b>encaminhar a pessoa atendida ao INSS</b> — o atestado não substitui o procedimento previdenciário. E na <b>guarda</b> (art. 15 §3), no caso de interrupção do trabalho do psicólogo por qualquer motivo, o destino dos documentos segue o art. 15 do Código de Ética: repasse com termo à profissional que assumir o serviço, ou lacre junto à fiscalização do CRP da jurisdição.</p>
+  <p class="conceito-txt">Três documentos parecem laudo e não são, por uma razão de <b>finalidade</b> — e a norma diz isso com todas as letras.<br><br><b>Declaração</b> (art. 9, §1): é vedado registrar sintomas, situações ou estados psicológicos. Se o texto afirma como a pessoa está, não é declaração.<br><br><b>Relatório Psicológico</b> (art. 11): comunica a atuação profissional e <b>não tem como finalidade produzir diagnóstico psicológico</b>. O inciso III acrescenta que ele não é a descrição literal das sessões, salvo quando a descrição se justifique tecnicamente.<br><br><b>Parecer Psicológico</b> (art. 14, IV): <b>não é documento resultante de processo de avaliação ou de intervenção psicológica</b>. Ele analisa uma questão ou um documento questionado.<br><br>Repare no padrão: a norma não proíbe o conteúdo por si — proíbe <i>naquela modalidade</i>. O diagnóstico existe no laudo (art. 13 §6) e no atestado (art. 10). O que não se admite é produzir diagnóstico vestido de relatório, ou avaliação vestida de parecer.<div class="tab-wrap"><table class="tab"><caption>Os cinco itens de cada estrutura — e onde as normas divergem</caption><thead><tr><th>Nº</th><th>Laudo (art. 13 §1, I)</th><th>Relatório Psicológico (art. 11 §1, I)</th><th>Relatório Multiprofissional (art. 12 §1, I)</th><th>Parecer (art. 14 §1, I)</th></tr></thead><tbody><tr><td data-r="Nº">1</td><td data-r="Laudo (art. 13 §1, I)">Identificação</td><td data-r="Relatório Psicológico (art. 11 §1, I)">Identificação</td><td data-r="Relatório Multiprofissional (art. 12 §1, I)">Identificação</td><td data-r="Parecer (art. 14 §1, I)">Identificação</td></tr><tr><td data-r="Nº">2</td><td data-r="Laudo (art. 13 §1, I)">Descrição da demanda</td><td data-r="Relatório Psicológico (art. 11 §1, I)">Descrição da demanda</td><td data-r="Relatório Multiprofissional (art. 12 §1, I)">Descrição da demanda</td><td data-r="Parecer (art. 14 §1, I)">Descrição da demanda</td></tr><tr><td data-r="Nº">3</td><td data-r="Laudo (art. 13 §1, I)">Procedimento</td><td data-r="Relatório Psicológico (art. 11 §1, I)">Procedimento</td><td data-r="Relatório Multiprofissional (art. 12 §1, I)">Procedimento</td><td data-r="Parecer (art. 14 §1, I)">Análise</td></tr><tr><td data-r="Nº">4</td><td data-r="Laudo (art. 13 §1, I)">Análise</td><td data-r="Relatório Psicológico (art. 11 §1, I)">Análise</td><td data-r="Relatório Multiprofissional (art. 12 §1, I)">Análise</td><td data-r="Parecer (art. 14 §1, I)">Conclusão</td></tr><tr><td data-r="Nº">5</td><td data-r="Laudo (art. 13 §1, I)">Conclusão</td><td data-r="Relatório Psicológico (art. 11 §1, I)">Conclusão</td><td data-r="Relatório Multiprofissional (art. 12 §1, I)">Conclusão</td><td data-r="Parecer (art. 14 §1, I)">Referências</td></tr><tr><td data-r="Nº">6</td><td data-r="Laudo (art. 13 §1, I)">Referências</td><td data-r="Relatório Psicológico (art. 11 §1, I)">—</td><td data-r="Relatório Multiprofissional (art. 12 §1, I)">—</td><td data-r="Parecer (art. 14 §1, I)">—</td></tr></tbody></table></div><br>Leia a tabela por coluna, não por linha. O <b>laudo</b> tem <b>seis</b> itens (art. 13 §1, I, alíneas “a” a “f”). O <b>relatório psicológico</b> e o <b>relatório multiprofissional</b> têm <b>cinco</b>, e nenhum dos dois inclui Referências. O <b>parecer</b> também tem <b>cinco</b>, mas troca Procedimento por Análise e termina em Referências (art. 14 §1, I, alíneas “a” a “e”). E só o parecer dispensa o item Procedimento — porque não decorre de avaliação (art. 14, IV).<br><br>Dois detalhes de conteúdo que a banca cobra e que ficam fora da tabela. No <b>Atestado</b>, quando o profissional percebe necessidade de afastamento laboral por período <b>superior a quinze dias</b>, a orientação, conforme a legislação brasileira, é <b>encaminhar a pessoa atendida ao INSS</b> — o atestado não substitui o procedimento previdenciário. E na <b>guarda</b> (art. 15 §3), no caso de interrupção do trabalho do psicólogo por qualquer motivo, o destino dos documentos segue o art. 15 do Código de Ética: repasse com termo à profissional que assumir o serviço, ou lacre junto à fiscalização do CRP da jurisdição.</p>
 
   <div class="exemplos cinco">
     <div class="exemplo ex-crianca"><b>Criança</b>Cada documento tem uma placa do que pode dizer. Na declaração a placa diz “presença, só isso”. No relatório diz “o que eu fiz, não o que você tem”. No parecer diz “minha opinião sobre a pergunta, sem examinar ninguém de novo”.</div>
@@ -3895,252 +3978,34 @@ O §3 do art. 7 usa a expressão “sob toda e qualquer condição” para intro
 
 
 <section class="card" id="simulado">
-  <h3 class="conceito">Simulado final — dois laudos, item por item</h3>
-  <span class="tag-norma">Verificação individual · 14 itens no Laudo A · 12 itens no Laudo B</span>
-  <p class="conceito-txt">
-    Aqui você não responde sobre uma frase solta: você lê o trecho e decide se <b>aquele item</b>
-    está correto ou incorreto. Cada item tem verificação própria e botão <b>Responder novamente</b>.
-    O placar conta apenas itens verificados.
-  </p>
-
-  <div class="sim-nav">
-    <button type="button" id="btn-laudo-a" class="on" onclick="LAUDOS.trocarLaudo('a')">Laudo A — o RUIM</button>
-    <button type="button" id="btn-laudo-b" onclick="LAUDOS.trocarLaudo('b')">Laudo B — o BOM</button>
-    <button type="button" onclick="LAUDOS.simZerar()">Zerar todo o simulado</button>
-  </div>
+  <h2 class="titulo-secao">Simulado final — 26 trechos, um por vez, sem pista de origem</h2>
+  <span class="tag-norma">Verificação individual · 26 itens · ordem embaralhada · 14 violam a norma e 12 estão adequados</span>
+  <p class="conceito-txt"><b>Como funciona agora.</b> Os 26 trechos vêm de <b>dois laudos diferentes</b> — um bom e um ruim — mas <b>embaralhados e sem dizer de qual laudo cada um veio</b>. A ordem não separa os dois: um trecho ruim pode vir seguido de um bom. Você decide item por item, lendo o trecho, e só depois de verificar descobre a origem e o porquê.</p>
+  <p class="conceito-txt"><b>Por que mudou:</b> na versão anterior, todos os 14 itens do laudo ruim eram “incorretos” e todos os 12 do laudo bom eram “corretos” — dava para acertar 26 de 26 <b>sem ler nada</b>, só marcando incorreto no primeiro bloco e correto no segundo. Isso não media aprendizagem. Agora a lista é única e a origem só aparece depois do seu veredito.</p>
+  <p class="conceito-txt"><b>Critério de aprovação:</b> 26 itens. Acertar os 26 é domínio; 20 a 25 é bom com revisão pontual; <b>abaixo de 20 refaça os tópicos dos itens errados</b> antes de tentar de novo.</p>
 
   <div class="placar">
     <div class="item"><b><span id="simAcertos">0</span>/<span id="simTotal">0</span></b>acertos</div>
     <div class="item"><b id="simFeitos">0</b>verificados</div>
     <div class="barra"><i id="simBarra"></i></div>
   </div>
+  <div class="sim-nav">
+    <button type="button" onclick="LAUDOS.simZerar()">Zerar todo o simulado</button>
+  </div>
 
-  <div id="sim-bloco-a">
-    <p class="conceito-txt"><b>Laudo A — o RUIM</b><br><span class="ex-fonte">Laudo_02_EXEMPLO_RUIM.pdf · 13 páginas · adulto de 23 anos · identificação “[nome do avaliado]”</span></p>
-    
-<div class="item-sim" id="s-a1" data-esperado="ruim">
+<div class="item-sim" id="s-q1" data-esperado="ruim">
   <div class="cab">
-    <span class="pgnum">Item a1</span>
-    <span class="pag">p. 1</span>
-  </div>
-  <div class="trecho">Nome: [nome do avaliado](23 anos) — Data de nascimento: [nome do avaliado] — Naturalidade: [nome do avaliado]</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('a1','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('a1','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('a1')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('a1')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Os três campos obrigatórios trazem o mesmo marcador sem sentido. Não há como saber de quem é o laudo.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: a etiqueta do caderno tem “nome” escrito três vezes e o seu nome em lugar nenhum.</li><li>Leigo: identificação inválida — o documento não é atribuível a ninguém.</li><li>Acadêmico: inciso II descumprido; ausência de nome completo retira valor probatório do documento.</li></ul>
-    <span class="norma">Norma: Art. 13 §2, II</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Os três campos obrigatórios trazem o mesmo marcador sem sentido. Não há como saber de quem é o laudo.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: a etiqueta do caderno tem “nome” escrito três vezes e o seu nome em lugar nenhum.</li><li>Leigo: identificação inválida — o documento não é atribuível a ninguém.</li><li>Acadêmico: inciso II descumprido; ausência de nome completo retira valor probatório do documento.</li></ul>
-    <span class="norma">Norma: Art. 13 §2, II</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-a2" data-esperado="ruim">
-  <div class="cab">
-    <span class="pgnum">Item a2</span>
-    <span class="pag">p. 1</span>
-  </div>
-  <div class="trecho">Pisicologa/Neuropsicologa — CRP: [registro removido] e CRP: [registro removido]</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('a2','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('a2','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('a2')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('a2')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Erro de grafia na designação da profissão e dois CRPs de estados diferentes na mesma profissional, sem explicação.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: o nome da profissão está escrito errado e aparecem dois números de registro.</li><li>Leigo: dois registros sem explicação deixam dúvida sobre a habilitação real.</li><li>Acadêmico: o inciso V exige a inscrição no CRP; multiplicidade de registros demanda qualificação da atuação.</li></ul>
-    <span class="norma">Norma: Art. 13 §2, V</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Erro de grafia na designação da profissão e dois CRPs de estados diferentes na mesma profissional, sem explicação.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: o nome da profissão está escrito errado e aparecem dois números de registro.</li><li>Leigo: dois registros sem explicação deixam dúvida sobre a habilitação real.</li><li>Acadêmico: o inciso V exige a inscrição no CRP; multiplicidade de registros demanda qualificação da atuação.</li></ul>
-    <span class="norma">Norma: Art. 13 §2, V</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-a3" data-esperado="ruim">
-  <div class="cab">
-    <span class="pgnum">Item a3</span>
-    <span class="pag">p. 1</span>
-  </div>
-  <div class="trecho">Solicitante: Mãe — Finalidade: Delineamento de perfil neuropsicológico</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('a3','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('a3','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('a3')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('a3')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">“Mãe” não qualifica a origem da solicitação (inciso III) e a finalidade é rótulo de exame, não razão do pedido (inciso IV).</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: diz quem, mas não diz em que qualidade nem para quê.</li><li>Leigo: “delineamento de perfil” é o nome do exame repetido, não o motivo do pedido.</li><li>Acadêmico: inciso III pede origem qualificada; inciso IV pede descrição da razão ou motivo.</li></ul>
-    <span class="norma">Norma: Art. 13 §2, III e IV</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">“Mãe” não qualifica a origem da solicitação (inciso III) e a finalidade é rótulo de exame, não razão do pedido (inciso IV).</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: diz quem, mas não diz em que qualidade nem para quê.</li><li>Leigo: “delineamento de perfil” é o nome do exame repetido, não o motivo do pedido.</li><li>Acadêmico: inciso III pede origem qualificada; inciso IV pede descrição da razão ou motivo.</li></ul>
-    <span class="norma">Norma: Art. 13 §2, III e IV</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-a4" data-esperado="ruim">
-  <div class="cab">
-    <span class="pgnum">Item a4</span>
-    <span class="pag">p. 1</span>
-  </div>
-  <div class="trecho">Laudo de Avaliação Neuropsicológica (título do documento)</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('a4','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('a4','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('a4')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('a4')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">O título normativo é “Laudo Psicológico”. O documento cria um título que a Resolução não prevê.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: o nome no topo não é o nome oficial do documento.</li><li>Leigo: existem cinco documentos na norma; “laudo de avaliação neuropsicológica” não é um deles.</li><li>Acadêmico: ausência do título do inciso I compromete a identificação da espécie documental.</li></ul>
-    <span class="norma">Norma: Art. 13 §2, I</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">O título normativo é “Laudo Psicológico”. O documento cria um título que a Resolução não prevê.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: o nome no topo não é o nome oficial do documento.</li><li>Leigo: existem cinco documentos na norma; “laudo de avaliação neuropsicológica” não é um deles.</li><li>Acadêmico: ausência do título do inciso I compromete a identificação da espécie documental.</li></ul>
-    <span class="norma">Norma: Art. 13 §2, I</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-a5" data-esperado="ruim">
-  <div class="cab">
-    <span class="pgnum">Item a5</span>
-    <span class="pag">p. 2</span>
-  </div>
-  <div class="trecho">Escala de Inteligência para Crianças de Wechsler - IV (WISC-IV) — em avaliado de 23 anos</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('a5','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('a5','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('a5')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('a5')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Instrumento com norma infantil aplicado a adulto. Viola a exigência de seguir a normatização do manual.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: usou o sapato do irmão menor — entra, mas não serve.</li><li>Leigo: o nome do teste diz “para crianças”; o avaliado tem 23 anos.</li><li>Acadêmico: incompatibilidade norma-população; escores sem validade interpretativa para adulto.</li></ul>
-    <span class="norma">Norma: Res. 31/2022, art. 11; art. 5 §5</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Instrumento com norma infantil aplicado a adulto. Viola a exigência de seguir a normatização do manual.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: usou o sapato do irmão menor — entra, mas não serve.</li><li>Leigo: o nome do teste diz “para crianças”; o avaliado tem 23 anos.</li><li>Acadêmico: incompatibilidade norma-população; escores sem validade interpretativa para adulto.</li></ul>
-    <span class="norma">Norma: Res. 31/2022, art. 11; art. 5 §5</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-a6" data-esperado="ruim">
-  <div class="cab">
-    <span class="pgnum">Item a6</span>
-    <span class="pag">p. 2</span>
-  </div>
-  <div class="trecho">esta avaliação foi realizada em atendimentos,, cuja metodologia utilizada foi</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('a6','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('a6','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('a6')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('a6')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">A vírgula dupla marca o campo vazio: número de encontros e tempo de duração não foram informados.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: tem um buraco na frase onde devia estar o número.</li><li>Leigo: não se sabe quantos encontros houve nem quanto duraram.</li><li>Acadêmico: ausência dos quatro dados do inciso I (pessoas ouvidas, informações objetivas, número de encontros, duração).</li></ul>
-    <span class="norma">Norma: Art. 13 §4, I</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">A vírgula dupla marca o campo vazio: número de encontros e tempo de duração não foram informados.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: tem um buraco na frase onde devia estar o número.</li><li>Leigo: não se sabe quantos encontros houve nem quanto duraram.</li><li>Acadêmico: ausência dos quatro dados do inciso I (pessoas ouvidas, informações objetivas, número de encontros, duração).</li></ul>
-    <span class="norma">Norma: Art. 13 §4, I</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-a7" data-esperado="ruim">
-  <div class="cab">
-    <span class="pgnum">Item a7</span>
+    <span class="pgnum">Item 01</span>
     <span class="pag">p. 2</span>
   </div>
   <div class="trecho">embasando-se na abordagem dinâmica e sistêmica das funções neuropsicológicas desenvolvida por, que visa compreender</div>
   <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('a7','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('a7','ruim')">Este item está INCORRETO</button>
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q1','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q1','ruim')">Este item está INCORRETO</button>
   </div>
   <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('a7')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('a7')">Responder novamente</button>
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q1')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q1')">Responder novamente</button>
   </div>
   <p class="aviso" style="display:none"></p>
   
@@ -4161,656 +4026,22 @@ O §3 do art. 7 usa a expressão “sob toda e qualquer condição” para intro
     <span class="norma">Norma: Art. 13 §4 (caput)</span>
   </div>
 
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 02 — o exemplo RUIM (adulto de 23 anos) — revelada só depois do seu veredito.</div>
 </div>
 
-<div class="item-sim" id="s-a8" data-esperado="ruim">
+<div class="item-sim" id="s-q2" data-esperado="bom">
   <div class="cab">
-    <span class="pgnum">Item a8</span>
-    <span class="pag">p. 2</span>
-  </div>
-  <div class="trecho">Aprendizagem · Atenção · Funções Executivas · Inteligência · Linguagem · Memória · Percepção Visual · Praxias — todas com “WISC-IV” como teste</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('a8','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('a8','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('a8')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('a8')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">O mesmo instrumento é listado como medida de oito construtos distintos, inclusive Praxias e Linguagem.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: um teste só não mede oito coisas diferentes.</li><li>Leigo: é como dizer que uma régua mede peso, altura e temperatura.</li><li>Acadêmico: confusão de construtos; o manual define o que o instrumento mede e o art. 11 vincula a interpretação a ele.</li></ul>
-    <span class="norma">Norma: Res. 31/2022, art. 11</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">O mesmo instrumento é listado como medida de oito construtos distintos, inclusive Praxias e Linguagem.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: um teste só não mede oito coisas diferentes.</li><li>Leigo: é como dizer que uma régua mede peso, altura e temperatura.</li><li>Acadêmico: confusão de construtos; o manual define o que o instrumento mede e o art. 11 vincula a interpretação a ele.</li></ul>
-    <span class="norma">Norma: Res. 31/2022, art. 11</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-a9" data-esperado="ruim">
-  <div class="cab">
-    <span class="pgnum">Item a9</span>
-    <span class="pag">p. 10</span>
-  </div>
-  <div class="trecho">é considerado portador de TEA- Transtorno do espectro autista ( nível 1 de suporte) CID 10: F84.0 [...] porem para conclusão diagnóstica é necessário pelo menos 06 meses de observação clinica psicológica</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('a9','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('a9','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('a9')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('a9')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Fecha o diagnóstico e, no mesmo parágrafo, declara que faltam seis meses de observação. Autocontradição.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: ele diz duas coisas que não podem ser verdade juntas.</li><li>Leigo: fechou o diagnóstico e pediu prazo para fechar o diagnóstico.</li><li>Acadêmico: contradição interna entre diagnóstico fechado e insuficiência declarada; §3 e §6 violados.</li></ul>
-    <span class="norma">Norma: Art. 5 §3; art. 13 §6</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Fecha o diagnóstico e, no mesmo parágrafo, declara que faltam seis meses de observação. Autocontradição.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: ele diz duas coisas que não podem ser verdade juntas.</li><li>Leigo: fechou o diagnóstico e pediu prazo para fechar o diagnóstico.</li><li>Acadêmico: contradição interna entre diagnóstico fechado e insuficiência declarada; §3 e §6 violados.</li></ul>
-    <span class="norma">Norma: Art. 5 §3; art. 13 §6</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-a10" data-esperado="ruim">
-  <div class="cab">
-    <span class="pgnum">Item a10</span>
-    <span class="pag">p. 11</span>
-  </div>
-  <div class="trecho">A casa desenhada [...] se assemelha a um caixão [...] O sol [...] representa dor e angústia [...] características associadas à psicose.</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('a10','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('a10','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('a10')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('a10')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Inferência de psicose a partir de desenho, sem autor, critério ou sistema interpretativo declarado.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: ele adivinha pelo desenho e chama de diagnóstico.</li><li>Leigo: nenhuma frase diz de onde a conclusão veio.</li><li>Acadêmico: afirmação sem sustentação em fato ou teoria; interpretação projetiva sem referencial.</li></ul>
-    <span class="norma">Norma: Art. 13 §5, III</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Inferência de psicose a partir de desenho, sem autor, critério ou sistema interpretativo declarado.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: ele adivinha pelo desenho e chama de diagnóstico.</li><li>Leigo: nenhuma frase diz de onde a conclusão veio.</li><li>Acadêmico: afirmação sem sustentação em fato ou teoria; interpretação projetiva sem referencial.</li></ul>
-    <span class="norma">Norma: Art. 13 §5, III</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-a11" data-esperado="ruim">
-  <div class="cab">
-    <span class="pgnum">Item a11</span>
-    <span class="pag">p. 11</span>
-  </div>
-  <div class="trecho">sugere-se que os pais do paciente possam ser submetidos ao treinamento de habilidades parentais</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('a11','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('a11','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('a11')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('a11')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">O avaliado tem 23 anos e os encaminhamentos tratam os pais como responsáveis pelo manejo do filho.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: o laudo é de adulto, mas fala como se ele fosse criança.</li><li>Leigo: recomendar treinamento de pais para um adulto de 23 anos não faz sentido.</li><li>Acadêmico: incoerência entre o encaminhamento e a condição de adulto autônomo do avaliado.</li></ul>
-    <span class="norma">Norma: Art. 13 §6, I / coerência com a idade</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">O avaliado tem 23 anos e os encaminhamentos tratam os pais como responsáveis pelo manejo do filho.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: o laudo é de adulto, mas fala como se ele fosse criança.</li><li>Leigo: recomendar treinamento de pais para um adulto de 23 anos não faz sentido.</li><li>Acadêmico: incoerência entre o encaminhamento e a condição de adulto autônomo do avaliado.</li></ul>
-    <span class="norma">Norma: Art. 13 §6, I / coerência com a idade</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-a12" data-esperado="ruim">
-  <div class="cab">
-    <span class="pgnum">Item a12</span>
-    <span class="pag">p. 13</span>
-  </div>
-  <div class="trecho">Profissional A — CRP: [registro removido] e CRP: [registro removido] · Profissional B — CRP: [registro removido] (duas autoras, sem delimitação de atuação)</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('a12','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('a12','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('a12')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('a12')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Duas autoras assinam sem dizer quem realizou o quê, e não há numeração nem rubrica das laudas.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: duas pessoas assinam e ninguém sabe quem fez cada parte.</li><li>Leigo: falta dizer o papel de cada profissional.</li><li>Acadêmico: autoria não delimitada em documento multiassinado; art. 5 §8 exige numeração e rubrica.</li></ul>
-    <span class="norma">Norma: Art. 5 §8; art. 13 §2, V</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Duas autoras assinam sem dizer quem realizou o quê, e não há numeração nem rubrica das laudas.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: duas pessoas assinam e ninguém sabe quem fez cada parte.</li><li>Leigo: falta dizer o papel de cada profissional.</li><li>Acadêmico: autoria não delimitada em documento multiassinado; art. 5 §8 exige numeração e rubrica.</li></ul>
-    <span class="norma">Norma: Art. 5 §8; art. 13 §2, V</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-a13" data-esperado="ruim">
-  <div class="cab">
-    <span class="pgnum">Item a13</span>
-    <span class="pag">13 páginas</span>
-  </div>
-  <div class="trecho">(nenhuma indicação de prazo de validade em todo o documento)</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('a13','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('a13','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('a13')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('a13')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">O documento termina nas assinaturas e não indica prazo de validade no último parágrafo.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: acabou sem dizer até quando vale.</li><li>Leigo: não há prazo em lugar nenhum.</li><li>Acadêmico: omissão do requisito do art. 17 (último parágrafo).</li></ul>
-    <span class="norma">Norma: Art. 17</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">O documento termina nas assinaturas e não indica prazo de validade no último parágrafo.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: acabou sem dizer até quando vale.</li><li>Leigo: não há prazo em lugar nenhum.</li><li>Acadêmico: omissão do requisito do art. 17 (último parágrafo).</li></ul>
-    <span class="norma">Norma: Art. 17</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-a14" data-esperado="ruim">
-  <div class="cab">
-    <span class="pgnum">Item a14</span>
-    <span class="pag">13 páginas</span>
-  </div>
-  <div class="trecho">Referências repetidas: Rueda (2022) 3× · Benczik 3× · Tardivo 2× · OMS 2× · APA (2014) 2×</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('a14','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('a14','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('a14')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('a14')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">A lista repete a mesma referência várias vezes — sinal de lista não revisada, não de fundamentação ampla.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: a mesma referência aparece várias vezes na lista.</li><li>Leigo: repetir não aumenta a quantidade de fontes diferentes.</li><li>Acadêmico: duplicação de entradas na lista; revisão bibliográfica não realizada.</li></ul>
-    <span class="norma">Norma: Art. 13 §7</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está INCORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">A lista repete a mesma referência várias vezes — sinal de lista não revisada, não de fundamentação ampla.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: a mesma referência aparece várias vezes na lista.</li><li>Leigo: repetir não aumenta a quantidade de fontes diferentes.</li><li>Acadêmico: duplicação de entradas na lista; revisão bibliográfica não realizada.</li></ul>
-    <span class="norma">Norma: Art. 13 §7</span>
-  </div>
-
-</div>
-
-  </div>
-
-  <div id="sim-bloco-b" style="display:none">
-    <p class="conceito-txt"><b>Laudo B — o BOM</b><br><span class="ex-fonte">Laudo_3_EXEMPLO_BOM.pdf · 13 páginas · adulto de 32 anos · estrutura do art. 13</span></p>
-    
-<div class="item-sim" id="s-b1" data-esperado="bom">
-  <div class="cab">
-    <span class="pgnum">Item b1</span>
-    <span class="pag">p. 1</span>
-  </div>
-  <div class="trecho">LAUDO PSICOLÓGICO — Avaliação neuropsicológica / 1. Identificação / 2. Descrição da demanda / 3. Procedimento / 4. Análise / 5. Conclusão / 6. Referências</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('b1','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('b1','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('b1')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('b1')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Título normativo e os seis itens na ordem exata do art. 13 §1º.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: os seis blocos aparecem com o nome certo e na ordem certa.</li><li>Leigo: dá para conferir item por item.</li><li>Acadêmico: correspondência 1:1 com o rol do §1º.</li></ul>
-    <span class="norma">Norma: Art. 13 §1º e §2, I</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Título normativo e os seis itens na ordem exata do art. 13 §1º.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: os seis blocos aparecem com o nome certo e na ordem certa.</li><li>Leigo: dá para conferir item por item.</li><li>Acadêmico: correspondência 1:1 com o rol do §1º.</li></ul>
-    <span class="norma">Norma: Art. 13 §1º e §2, I</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-b2" data-esperado="bom">
-  <div class="cab">
-    <span class="pgnum">Item b2</span>
-    <span class="pag">p. 1</span>
-  </div>
-  <div class="trecho">Solicitante: Dr(a). [Nome do médico psiquiatra solicitante]. Finalidade: Investigar o funcionamento cognitivo, emocional e comportamental [...] visando subsidiar a investigação diagnóstica do TDAH e o diagnóstico diferencial com transtornos de ansiedade e de humor.</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('b2','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('b2','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('b2')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('b2')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Solicitante qualificado (médico psiquiatra) e finalidade descrita como razão, não como rótulo.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: diz quem pediu e para que serve.</li><li>Leigo: a finalidade é uma explicação, não o nome do exame.</li><li>Acadêmico: incisos III e IV atendidos; ressalva de preenchimento dos placeholders na emissão.</li></ul>
-    <span class="norma">Norma: Art. 13 §2, III e IV</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Solicitante qualificado (médico psiquiatra) e finalidade descrita como razão, não como rótulo.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: diz quem pediu e para que serve.</li><li>Leigo: a finalidade é uma explicação, não o nome do exame.</li><li>Acadêmico: incisos III e IV atendidos; ressalva de preenchimento dos placeholders na emissão.</li></ul>
-    <span class="norma">Norma: Art. 13 §2, III e IV</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-b3" data-esperado="bom">
-  <div class="cab">
-    <span class="pgnum">Item b3</span>
-    <span class="pag">p. 2</span>
-  </div>
-  <div class="trecho">O processo avaliativo compreende oito encontros, no período de 12 a 30 de janeiro, totalizando 440 minutos, incluindo entrevistas com a pessoa avaliada, mãe e parceira, mediante consentimento</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('b3','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('b3','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('b3')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('b3')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Número de encontros, duração, período e pessoas ouvidas — os quatro dados do inciso I.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: quantos dias, quanto tempo e com quem conversou.</li><li>Leigo: dá para repetir o caminho.</li><li>Acadêmico: inciso I cumprido com número, mais registro de consentimento.</li></ul>
-    <span class="norma">Norma: Art. 13 §4, I</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Número de encontros, duração, período e pessoas ouvidas — os quatro dados do inciso I.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: quantos dias, quanto tempo e com quem conversou.</li><li>Leigo: dá para repetir o caminho.</li><li>Acadêmico: inciso I cumprido com número, mais registro de consentimento.</li></ul>
-    <span class="norma">Norma: Art. 13 §4, I</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-b4" data-esperado="bom">
-  <div class="cab">
-    <span class="pgnum">Item b4</span>
-    <span class="pag">p. 2</span>
-  </div>
-  <div class="trecho">referenciais os critérios estabelecidos pelo DSM-5-TR (American Psychiatric Association, 2022), bem como as recomendações científicas referentes à avaliação do TDAH em adultos (Kooij et al., 2019)</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('b4','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('b4','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('b4')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('b4')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Referencial teórico nomeado e fontes pertinentes ao objeto.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: ele disse qual livro estava seguindo.</li><li>Leigo: as fontes estudam exatamente o que foi avaliado.</li><li>Acadêmico: referencial explicitado e pertinência temática das fontes.</li></ul>
-    <span class="norma">Norma: Art. 13 §4 (caput) e §7</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Referencial teórico nomeado e fontes pertinentes ao objeto.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: ele disse qual livro estava seguindo.</li><li>Leigo: as fontes estudam exatamente o que foi avaliado.</li><li>Acadêmico: referencial explicitado e pertinência temática das fontes.</li></ul>
-    <span class="norma">Norma: Art. 13 §4 (caput) e §7</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-b5" data-esperado="bom">
-  <div class="cab">
-    <span class="pgnum">Item b5</span>
-    <span class="pag">p. 3</span>
-  </div>
-  <div class="trecho">WAIS-III: adaptação brasileira de Nascimento (2004), referência etária de 30 a 39 anos [...] não se utiliza escolaridade como correção adicional sem previsão normativa.</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('b5','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('b5','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('b5')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('b5')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Instrumento compatível com adulto, norma etária declarada e limite explícito sobre correção.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: usou o teste de adulto e disse qual tabela usou.</li><li>Leigo: teste certo, idade certa e aviso de que não se inventa correção.</li><li>Acadêmico: compatibilidade norma-população e vedação de correção não prevista.</li></ul>
-    <span class="norma">Norma: Res. 31/2022, art. 11</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Instrumento compatível com adulto, norma etária declarada e limite explícito sobre correção.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: usou o teste de adulto e disse qual tabela usou.</li><li>Leigo: teste certo, idade certa e aviso de que não se inventa correção.</li><li>Acadêmico: compatibilidade norma-população e vedação de correção não prevista.</li></ul>
-    <span class="norma">Norma: Res. 31/2022, art. 11</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-b6" data-esperado="bom">
-  <div class="cab">
-    <span class="pgnum">Item b6</span>
-    <span class="pag">p. 4</span>
-  </div>
-  <div class="trecho">os percentis apresentados não podem ser considerados classificações normativas confirmadas. Não se intercambiam normas entre versões.</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('b6','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('b6','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('b6')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('b6')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Declara o limite do dado antes de interpretar. É a marca da análise sustentada.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: ele avisa até onde o número vale.</li><li>Leigo: admite o que não pode afirmar.</li><li>Acadêmico: declaração de limite normativo; §5, III respeitado.</li></ul>
-    <span class="norma">Norma: Art. 13 §5, III</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Declara o limite do dado antes de interpretar. É a marca da análise sustentada.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: ele avisa até onde o número vale.</li><li>Leigo: admite o que não pode afirmar.</li><li>Acadêmico: declaração de limite normativo; §5, III respeitado.</li></ul>
-    <span class="norma">Norma: Art. 13 §5, III</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-b7" data-esperado="bom">
-  <div class="cab">
-    <span class="pgnum">Item b7</span>
-    <span class="pag">p. 6</span>
-  </div>
-  <div class="trecho">Não se infere um perfil intelectual típico ou exclusivo de TDAH.</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('b7','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('b7','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('b7')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('b7')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Inferência negativa explícita: diz o que os dados não permitem concluir.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: ele diz que o teste não prova o diagnóstico sozinho.</li><li>Leigo: avisa que não se pode concluir demais.</li><li>Acadêmico: limitação de inferência declarada — critério de rigor.</li></ul>
-    <span class="norma">Norma: Art. 13 §5, III</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Inferência negativa explícita: diz o que os dados não permitem concluir.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: ele diz que o teste não prova o diagnóstico sozinho.</li><li>Leigo: avisa que não se pode concluir demais.</li><li>Acadêmico: limitação de inferência declarada — critério de rigor.</li></ul>
-    <span class="norma">Norma: Art. 13 §5, III</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-b8" data-esperado="bom">
-  <div class="cab">
-    <span class="pgnum">Item b8</span>
-    <span class="pag">p. 8</span>
-  </div>
-  <div class="trecho">A restrição do sono constitui um fator relevante para a interpretação das dificuldades cognitivas [...] o consumo de cafeína [...] pode contribuir para alterações na duração e na qualidade do sono (Drake et al., 2013).</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('b8','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('b8','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('b8')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('b8')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Trata sono e cafeína como variáveis concorrentes, com fonte.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: ele considera que dormir pouco também atrapalha a atenção.</li><li>Leigo: não joga tudo no diagnóstico — considera outras causas.</li><li>Acadêmico: controle de variáveis concorrentes com suporte bibliográfico.</li></ul>
-    <span class="norma">Norma: Art. 13 §5, III</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Trata sono e cafeína como variáveis concorrentes, com fonte.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: ele considera que dormir pouco também atrapalha a atenção.</li><li>Leigo: não joga tudo no diagnóstico — considera outras causas.</li><li>Acadêmico: controle de variáveis concorrentes com suporte bibliográfico.</li></ul>
-    <span class="norma">Norma: Art. 13 §5, III</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-b9" data-esperado="bom">
-  <div class="cab">
-    <span class="pgnum">Item b9</span>
-    <span class="pag">p. 9</span>
-  </div>
-  <div class="trecho">A hipótese mais sustentada é TDAH, apresentação predominantemente desatenta. A exclusão de explicações alternativas permanece incompleta [...] por isso, a formulação é provisória.</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('b9','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('b9','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('b9')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('b9')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Hipótese nomeada, lacuna declarada e provisoriedade explícita.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: diz o que acha e avisa que ainda pode mudar.</li><li>Leigo: não promete certeza que não existe.</li><li>Acadêmico: hipótese + lacuna + provisoriedade; §3 e §6 conformados.</li></ul>
-    <span class="norma">Norma: Art. 5 §3; art. 13 §6</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Hipótese nomeada, lacuna declarada e provisoriedade explícita.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: diz o que acha e avisa que ainda pode mudar.</li><li>Leigo: não promete certeza que não existe.</li><li>Acadêmico: hipótese + lacuna + provisoriedade; §3 e §6 conformados.</li></ul>
-    <span class="norma">Norma: Art. 5 §3; art. 13 §6</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-b10" data-esperado="bom">
-  <div class="cab">
-    <span class="pgnum">Item b10</span>
-    <span class="pag">p. 13</span>
-  </div>
-  <div class="trecho">O conteúdo deste documento possui validade de 5 anos, a contar da data de sua emissão, considerando a natureza dinâmica dos fenômenos psicológicos avaliados, a finalidade da avaliação e a necessidade de atualização das informações clínicas.</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('b10','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('b10','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('b10')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('b10')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Prazo no último parágrafo, com marco inicial e justificativa.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: está no fim, tem prazo e tem motivo.</li><li>Leigo: diz até quando vale e por quê.</li><li>Acadêmico: caput (local) e §1 (fundamento) atendidos.</li></ul>
-    <span class="norma">Norma: Art. 17</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Prazo no último parágrafo, com marco inicial e justificativa.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: está no fim, tem prazo e tem motivo.</li><li>Leigo: diz até quando vale e por quê.</li><li>Acadêmico: caput (local) e §1 (fundamento) atendidos.</li></ul>
-    <span class="norma">Norma: Art. 17</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-b11" data-esperado="bom">
-  <div class="cab">
-    <span class="pgnum">Item b11</span>
-    <span class="pag">p. 13</span>
-  </div>
-  <div class="trecho">Documento sigiloso e extrajudicial, destinado exclusivamente à finalidade descrita na identificação.</div>
-  <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('b11','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('b11','ruim')">Este item está INCORRETO</button>
-  </div>
-  <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('b11')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('b11')">Responder novamente</button>
-  </div>
-  <p class="aviso" style="display:none"></p>
-  
-  <div class="reforco fb-certo">
-    <span class="veredito">✓ Correto: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Cláusula de sigilo e limitação de finalidade, facultada pelo §6, III.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: o papel avisa que é segredo e para que serve.</li><li>Leigo: diz que é sigiloso e que só vale para aquela finalidade.</li><li>Acadêmico: cláusula facultada pelo art. 13 §6, III, coerente com o art. 5 §6.</li></ul>
-    <span class="norma">Norma: Art. 13 §6, III; art. 5 §6</span>
-  </div>
-  <div class="reforco fb-erro">
-    <span class="veredito">✗ Não: este item está CORRETO.</span>
-    <h4>Veredito e por quê</h4>
-    <div class="resposta">Cláusula de sigilo e limitação de finalidade, facultada pelo §6, III.</div>
-    <h4>Três exemplos</h4>
-    <ul><li>Criança: o papel avisa que é segredo e para que serve.</li><li>Leigo: diz que é sigiloso e que só vale para aquela finalidade.</li><li>Acadêmico: cláusula facultada pelo art. 13 §6, III, coerente com o art. 5 §6.</li></ul>
-    <span class="norma">Norma: Art. 13 §6, III; art. 5 §6</span>
-  </div>
-
-</div>
-
-<div class="item-sim" id="s-b12" data-esperado="bom">
-  <div class="cab">
-    <span class="pgnum">Item b12</span>
+    <span class="pgnum">Item 02</span>
     <span class="pag">p. 13</span>
   </div>
   <div class="trecho">[Município – UF], [dia] de [mês] de [ano]. / [Nome completo do(a) psicólogo(a)] / CRP [Número de inscrição] / Assinatura e carimbo profissional.</div>
   <div class="ex-btns">
-    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('b12','bom')">Este item está CORRETO</button>
-    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('b12','ruim')">Este item está INCORRETO</button>
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q2','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q2','ruim')">Este item está INCORRETO</button>
   </div>
   <div class="btns">
-    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('b12')" disabled>Verificar este item</button>
-    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('b12')">Responder novamente</button>
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q2')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q2')">Responder novamente</button>
   </div>
   <p class="aviso" style="display:none"></p>
   
@@ -4833,7 +4064,872 @@ O §3 do art. 7 usa a expressão “sob toda e qualquer condição” para intro
 
 </div>
 
+    <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 3 — o exemplo BOM (referência de forma) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q3" data-esperado="ruim">
+  <div class="cab">
+    <span class="pgnum">Item 03</span>
+    <span class="pag">p. 1</span>
   </div>
+  <div class="trecho">Pisicologa/Neuropsicologa — CRP: [registro removido] e CRP: [registro removido]</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q3','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q3','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q3')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q3')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Erro de grafia na designação da profissão e dois CRPs de estados diferentes na mesma profissional, sem explicação.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: o nome da profissão está escrito errado e aparecem dois números de registro.</li><li>Leigo: dois registros sem explicação deixam dúvida sobre a habilitação real.</li><li>Acadêmico: o inciso V exige a inscrição no CRP; multiplicidade de registros demanda qualificação da atuação.</li></ul>
+    <span class="norma">Norma: Art. 13 §2, V</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Erro de grafia na designação da profissão e dois CRPs de estados diferentes na mesma profissional, sem explicação.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: o nome da profissão está escrito errado e aparecem dois números de registro.</li><li>Leigo: dois registros sem explicação deixam dúvida sobre a habilitação real.</li><li>Acadêmico: o inciso V exige a inscrição no CRP; multiplicidade de registros demanda qualificação da atuação.</li></ul>
+    <span class="norma">Norma: Art. 13 §2, V</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 02 — o exemplo RUIM (adulto de 23 anos) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q4" data-esperado="ruim">
+  <div class="cab">
+    <span class="pgnum">Item 04</span>
+    <span class="pag">p. 11</span>
+  </div>
+  <div class="trecho">A casa desenhada [...] se assemelha a um caixão [...] O sol [...] representa dor e angústia [...] características associadas à psicose.</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q4','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q4','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q4')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q4')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Inferência de psicose a partir de desenho, sem autor, critério ou sistema interpretativo declarado.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: ele adivinha pelo desenho e chama de diagnóstico.</li><li>Leigo: nenhuma frase diz de onde a conclusão veio.</li><li>Acadêmico: afirmação sem sustentação em fato ou teoria; interpretação projetiva sem referencial.</li></ul>
+    <span class="norma">Norma: Art. 13 §5, III</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Inferência de psicose a partir de desenho, sem autor, critério ou sistema interpretativo declarado.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: ele adivinha pelo desenho e chama de diagnóstico.</li><li>Leigo: nenhuma frase diz de onde a conclusão veio.</li><li>Acadêmico: afirmação sem sustentação em fato ou teoria; interpretação projetiva sem referencial.</li></ul>
+    <span class="norma">Norma: Art. 13 §5, III</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 02 — o exemplo RUIM (adulto de 23 anos) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q5" data-esperado="bom">
+  <div class="cab">
+    <span class="pgnum">Item 05</span>
+    <span class="pag">p. 3</span>
+  </div>
+  <div class="trecho">WAIS-III: adaptação brasileira de Nascimento (2004), referência etária de 30 a 39 anos [...] não se utiliza escolaridade como correção adicional sem previsão normativa.</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q5','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q5','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q5')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q5')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Instrumento compatível com adulto, norma etária declarada e limite explícito sobre correção.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: usou o teste de adulto e disse qual tabela usou.</li><li>Leigo: teste certo, idade certa e aviso de que não se inventa correção.</li><li>Acadêmico: compatibilidade norma-população e vedação de correção não prevista.</li></ul>
+    <span class="norma">Norma: Res. 31/2022, art. 11</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Instrumento compatível com adulto, norma etária declarada e limite explícito sobre correção.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: usou o teste de adulto e disse qual tabela usou.</li><li>Leigo: teste certo, idade certa e aviso de que não se inventa correção.</li><li>Acadêmico: compatibilidade norma-população e vedação de correção não prevista.</li></ul>
+    <span class="norma">Norma: Res. 31/2022, art. 11</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 3 — o exemplo BOM (referência de forma) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q6" data-esperado="ruim">
+  <div class="cab">
+    <span class="pgnum">Item 06</span>
+    <span class="pag">p. 1</span>
+  </div>
+  <div class="trecho">Laudo de Avaliação Neuropsicológica (título do documento)</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q6','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q6','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q6')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q6')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">O título normativo é “Laudo Psicológico”. O documento cria um título que a Resolução não prevê.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: o nome no topo não é o nome oficial do documento.</li><li>Leigo: existem cinco documentos na norma; “laudo de avaliação neuropsicológica” não é um deles.</li><li>Acadêmico: ausência do título do inciso I compromete a identificação da espécie documental.</li></ul>
+    <span class="norma">Norma: Art. 13 §2, I</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">O título normativo é “Laudo Psicológico”. O documento cria um título que a Resolução não prevê.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: o nome no topo não é o nome oficial do documento.</li><li>Leigo: existem cinco documentos na norma; “laudo de avaliação neuropsicológica” não é um deles.</li><li>Acadêmico: ausência do título do inciso I compromete a identificação da espécie documental.</li></ul>
+    <span class="norma">Norma: Art. 13 §2, I</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 02 — o exemplo RUIM (adulto de 23 anos) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q7" data-esperado="bom">
+  <div class="cab">
+    <span class="pgnum">Item 07</span>
+    <span class="pag">p. 13</span>
+  </div>
+  <div class="trecho">O conteúdo deste documento possui validade de 5 anos, a contar da data de sua emissão, considerando a natureza dinâmica dos fenômenos psicológicos avaliados, a finalidade da avaliação e a necessidade de atualização das informações clínicas.</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q7','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q7','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q7')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q7')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Prazo no último parágrafo, com marco inicial e justificativa.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: está no fim, tem prazo e tem motivo.</li><li>Leigo: diz até quando vale e por quê.</li><li>Acadêmico: caput (local) e §1 (fundamento) atendidos.</li></ul>
+    <span class="norma">Norma: Art. 17</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Prazo no último parágrafo, com marco inicial e justificativa.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: está no fim, tem prazo e tem motivo.</li><li>Leigo: diz até quando vale e por quê.</li><li>Acadêmico: caput (local) e §1 (fundamento) atendidos.</li></ul>
+    <span class="norma">Norma: Art. 17</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 3 — o exemplo BOM (referência de forma) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q8" data-esperado="bom">
+  <div class="cab">
+    <span class="pgnum">Item 08</span>
+    <span class="pag">p. 13</span>
+  </div>
+  <div class="trecho">Documento sigiloso e extrajudicial, destinado exclusivamente à finalidade descrita na identificação.</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q8','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q8','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q8')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q8')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Cláusula de sigilo e limitação de finalidade, facultada pelo §6, III.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: o papel avisa que é segredo e para que serve.</li><li>Leigo: diz que é sigiloso e que só vale para aquela finalidade.</li><li>Acadêmico: cláusula facultada pelo art. 13 §6, III, coerente com o art. 5 §6.</li></ul>
+    <span class="norma">Norma: Art. 13 §6, III; art. 5 §6</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Cláusula de sigilo e limitação de finalidade, facultada pelo §6, III.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: o papel avisa que é segredo e para que serve.</li><li>Leigo: diz que é sigiloso e que só vale para aquela finalidade.</li><li>Acadêmico: cláusula facultada pelo art. 13 §6, III, coerente com o art. 5 §6.</li></ul>
+    <span class="norma">Norma: Art. 13 §6, III; art. 5 §6</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 3 — o exemplo BOM (referência de forma) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q9" data-esperado="ruim">
+  <div class="cab">
+    <span class="pgnum">Item 09</span>
+    <span class="pag">p. 2</span>
+  </div>
+  <div class="trecho">esta avaliação foi realizada em atendimentos,, cuja metodologia utilizada foi</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q9','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q9','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q9')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q9')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">A vírgula dupla marca o campo vazio: número de encontros e tempo de duração não foram informados.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: tem um buraco na frase onde devia estar o número.</li><li>Leigo: não se sabe quantos encontros houve nem quanto duraram.</li><li>Acadêmico: ausência dos quatro dados do inciso I (pessoas ouvidas, informações objetivas, número de encontros, duração).</li></ul>
+    <span class="norma">Norma: Art. 13 §4, I</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">A vírgula dupla marca o campo vazio: número de encontros e tempo de duração não foram informados.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: tem um buraco na frase onde devia estar o número.</li><li>Leigo: não se sabe quantos encontros houve nem quanto duraram.</li><li>Acadêmico: ausência dos quatro dados do inciso I (pessoas ouvidas, informações objetivas, número de encontros, duração).</li></ul>
+    <span class="norma">Norma: Art. 13 §4, I</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 02 — o exemplo RUIM (adulto de 23 anos) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q10" data-esperado="bom">
+  <div class="cab">
+    <span class="pgnum">Item 10</span>
+    <span class="pag">p. 1</span>
+  </div>
+  <div class="trecho">Solicitante: Dr(a). [Nome do médico psiquiatra solicitante]. Finalidade: Investigar o funcionamento cognitivo, emocional e comportamental [...] visando subsidiar a investigação diagnóstica do TDAH e o diagnóstico diferencial com transtornos de ansiedade e de humor.</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q10','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q10','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q10')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q10')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Solicitante qualificado (médico psiquiatra) e finalidade descrita como razão, não como rótulo.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: diz quem pediu e para que serve.</li><li>Leigo: a finalidade é uma explicação, não o nome do exame.</li><li>Acadêmico: incisos III e IV atendidos; ressalva de preenchimento dos placeholders na emissão.</li></ul>
+    <span class="norma">Norma: Art. 13 §2, III e IV</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Solicitante qualificado (médico psiquiatra) e finalidade descrita como razão, não como rótulo.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: diz quem pediu e para que serve.</li><li>Leigo: a finalidade é uma explicação, não o nome do exame.</li><li>Acadêmico: incisos III e IV atendidos; ressalva de preenchimento dos placeholders na emissão.</li></ul>
+    <span class="norma">Norma: Art. 13 §2, III e IV</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 3 — o exemplo BOM (referência de forma) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q11" data-esperado="bom">
+  <div class="cab">
+    <span class="pgnum">Item 11</span>
+    <span class="pag">p. 9</span>
+  </div>
+  <div class="trecho">A hipótese mais sustentada é TDAH, apresentação predominantemente desatenta. A exclusão de explicações alternativas permanece incompleta [...] por isso, a formulação é provisória.</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q11','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q11','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q11')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q11')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Hipótese nomeada, lacuna declarada e provisoriedade explícita.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: diz o que acha e avisa que ainda pode mudar.</li><li>Leigo: não promete certeza que não existe.</li><li>Acadêmico: hipótese + lacuna + provisoriedade; §3 e §6 conformados.</li></ul>
+    <span class="norma">Norma: Art. 5 §3; art. 13 §6</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Hipótese nomeada, lacuna declarada e provisoriedade explícita.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: diz o que acha e avisa que ainda pode mudar.</li><li>Leigo: não promete certeza que não existe.</li><li>Acadêmico: hipótese + lacuna + provisoriedade; §3 e §6 conformados.</li></ul>
+    <span class="norma">Norma: Art. 5 §3; art. 13 §6</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 3 — o exemplo BOM (referência de forma) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q12" data-esperado="bom">
+  <div class="cab">
+    <span class="pgnum">Item 12</span>
+    <span class="pag">p. 2</span>
+  </div>
+  <div class="trecho">O processo avaliativo compreende oito encontros, no período de 12 a 30 de janeiro, totalizando 440 minutos, incluindo entrevistas com a pessoa avaliada, mãe e parceira, mediante consentimento</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q12','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q12','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q12')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q12')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Número de encontros, duração, período e pessoas ouvidas — os quatro dados do inciso I.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: quantos dias, quanto tempo e com quem conversou.</li><li>Leigo: dá para repetir o caminho.</li><li>Acadêmico: inciso I cumprido com número, mais registro de consentimento.</li></ul>
+    <span class="norma">Norma: Art. 13 §4, I</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Número de encontros, duração, período e pessoas ouvidas — os quatro dados do inciso I.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: quantos dias, quanto tempo e com quem conversou.</li><li>Leigo: dá para repetir o caminho.</li><li>Acadêmico: inciso I cumprido com número, mais registro de consentimento.</li></ul>
+    <span class="norma">Norma: Art. 13 §4, I</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 3 — o exemplo BOM (referência de forma) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q13" data-esperado="ruim">
+  <div class="cab">
+    <span class="pgnum">Item 13</span>
+    <span class="pag">p. 2</span>
+  </div>
+  <div class="trecho">Escala de Inteligência para Crianças de Wechsler - IV (WISC-IV) — em avaliado de 23 anos</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q13','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q13','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q13')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q13')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Instrumento com norma infantil aplicado a adulto. Viola a exigência de seguir a normatização do manual.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: usou o sapato do irmão menor — entra, mas não serve.</li><li>Leigo: o nome do teste diz “para crianças”; o avaliado tem 23 anos.</li><li>Acadêmico: incompatibilidade norma-população; escores sem validade interpretativa para adulto.</li></ul>
+    <span class="norma">Norma: Res. 31/2022, art. 11; art. 5 §5</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Instrumento com norma infantil aplicado a adulto. Viola a exigência de seguir a normatização do manual.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: usou o sapato do irmão menor — entra, mas não serve.</li><li>Leigo: o nome do teste diz “para crianças”; o avaliado tem 23 anos.</li><li>Acadêmico: incompatibilidade norma-população; escores sem validade interpretativa para adulto.</li></ul>
+    <span class="norma">Norma: Res. 31/2022, art. 11; art. 5 §5</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 02 — o exemplo RUIM (adulto de 23 anos) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q14" data-esperado="ruim">
+  <div class="cab">
+    <span class="pgnum">Item 14</span>
+    <span class="pag">13 páginas</span>
+  </div>
+  <div class="trecho">Referências repetidas: Rueda (2022) 3× · Benczik 3× · Tardivo 2× · OMS 2× · APA (2014) 2×</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q14','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q14','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q14')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q14')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">A lista repete a mesma referência várias vezes — sinal de lista não revisada, não de fundamentação ampla.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: a mesma referência aparece várias vezes na lista.</li><li>Leigo: repetir não aumenta a quantidade de fontes diferentes.</li><li>Acadêmico: duplicação de entradas na lista; revisão bibliográfica não realizada.</li></ul>
+    <span class="norma">Norma: Art. 13 §7</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">A lista repete a mesma referência várias vezes — sinal de lista não revisada, não de fundamentação ampla.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: a mesma referência aparece várias vezes na lista.</li><li>Leigo: repetir não aumenta a quantidade de fontes diferentes.</li><li>Acadêmico: duplicação de entradas na lista; revisão bibliográfica não realizada.</li></ul>
+    <span class="norma">Norma: Art. 13 §7</span>
+  </div>
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 02 — o exemplo RUIM (adulto de 23 anos) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q15" data-esperado="bom">
+  <div class="cab">
+    <span class="pgnum">Item 15</span>
+    <span class="pag">p. 8</span>
+  </div>
+  <div class="trecho">A restrição do sono constitui um fator relevante para a interpretação das dificuldades cognitivas [...] o consumo de cafeína [...] pode contribuir para alterações na duração e na qualidade do sono (Drake et al., 2013).</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q15','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q15','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q15')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q15')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Trata sono e cafeína como variáveis concorrentes, com fonte.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: ele considera que dormir pouco também atrapalha a atenção.</li><li>Leigo: não joga tudo no diagnóstico — considera outras causas.</li><li>Acadêmico: controle de variáveis concorrentes com suporte bibliográfico.</li></ul>
+    <span class="norma">Norma: Art. 13 §5, III</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Trata sono e cafeína como variáveis concorrentes, com fonte.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: ele considera que dormir pouco também atrapalha a atenção.</li><li>Leigo: não joga tudo no diagnóstico — considera outras causas.</li><li>Acadêmico: controle de variáveis concorrentes com suporte bibliográfico.</li></ul>
+    <span class="norma">Norma: Art. 13 §5, III</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 3 — o exemplo BOM (referência de forma) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q16" data-esperado="bom">
+  <div class="cab">
+    <span class="pgnum">Item 16</span>
+    <span class="pag">p. 1</span>
+  </div>
+  <div class="trecho">LAUDO PSICOLÓGICO — Avaliação neuropsicológica / 1. Identificação / 2. Descrição da demanda / 3. Procedimento / 4. Análise / 5. Conclusão / 6. Referências</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q16','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q16','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q16')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q16')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Título normativo e os seis itens na ordem exata do art. 13 §1º.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: os seis blocos aparecem com o nome certo e na ordem certa.</li><li>Leigo: dá para conferir item por item.</li><li>Acadêmico: correspondência 1:1 com o rol do §1º.</li></ul>
+    <span class="norma">Norma: Art. 13 §1º e §2, I</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Título normativo e os seis itens na ordem exata do art. 13 §1º.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: os seis blocos aparecem com o nome certo e na ordem certa.</li><li>Leigo: dá para conferir item por item.</li><li>Acadêmico: correspondência 1:1 com o rol do §1º.</li></ul>
+    <span class="norma">Norma: Art. 13 §1º e §2, I</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 3 — o exemplo BOM (referência de forma) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q17" data-esperado="ruim">
+  <div class="cab">
+    <span class="pgnum">Item 17</span>
+    <span class="pag">p. 1</span>
+  </div>
+  <div class="trecho">Nome: [nome do avaliado](23 anos) — Data de nascimento: [nome do avaliado] — Naturalidade: [nome do avaliado]</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q17','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q17','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q17')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q17')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Os três campos obrigatórios trazem o mesmo marcador sem sentido. Não há como saber de quem é o laudo.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: a etiqueta do caderno tem “nome” escrito três vezes e o seu nome em lugar nenhum.</li><li>Leigo: identificação inválida — o documento não é atribuível a ninguém.</li><li>Acadêmico: inciso II descumprido; ausência de nome completo retira valor probatório do documento.</li></ul>
+    <span class="norma">Norma: Art. 13 §2, II</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Os três campos obrigatórios trazem o mesmo marcador sem sentido. Não há como saber de quem é o laudo.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: a etiqueta do caderno tem “nome” escrito três vezes e o seu nome em lugar nenhum.</li><li>Leigo: identificação inválida — o documento não é atribuível a ninguém.</li><li>Acadêmico: inciso II descumprido; ausência de nome completo retira valor probatório do documento.</li></ul>
+    <span class="norma">Norma: Art. 13 §2, II</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 02 — o exemplo RUIM (adulto de 23 anos) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q18" data-esperado="ruim">
+  <div class="cab">
+    <span class="pgnum">Item 18</span>
+    <span class="pag">p. 2</span>
+  </div>
+  <div class="trecho">Aprendizagem · Atenção · Funções Executivas · Inteligência · Linguagem · Memória · Percepção Visual · Praxias — todas com “WISC-IV” como teste</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q18','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q18','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q18')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q18')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">O mesmo instrumento é listado como medida de oito construtos distintos, inclusive Praxias e Linguagem.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: um teste só não mede oito coisas diferentes.</li><li>Leigo: é como dizer que uma régua mede peso, altura e temperatura.</li><li>Acadêmico: confusão de construtos; o manual define o que o instrumento mede e o art. 11 vincula a interpretação a ele.</li></ul>
+    <span class="norma">Norma: Res. 31/2022, art. 11</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">O mesmo instrumento é listado como medida de oito construtos distintos, inclusive Praxias e Linguagem.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: um teste só não mede oito coisas diferentes.</li><li>Leigo: é como dizer que uma régua mede peso, altura e temperatura.</li><li>Acadêmico: confusão de construtos; o manual define o que o instrumento mede e o art. 11 vincula a interpretação a ele.</li></ul>
+    <span class="norma">Norma: Res. 31/2022, art. 11</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 02 — o exemplo RUIM (adulto de 23 anos) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q19" data-esperado="ruim">
+  <div class="cab">
+    <span class="pgnum">Item 19</span>
+    <span class="pag">13 páginas</span>
+  </div>
+  <div class="trecho">(nenhuma indicação de prazo de validade em todo o documento)</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q19','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q19','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q19')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q19')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">O documento termina nas assinaturas e não indica prazo de validade no último parágrafo.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: acabou sem dizer até quando vale.</li><li>Leigo: não há prazo em lugar nenhum.</li><li>Acadêmico: omissão do requisito do art. 17 (último parágrafo).</li></ul>
+    <span class="norma">Norma: Art. 17</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">O documento termina nas assinaturas e não indica prazo de validade no último parágrafo.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: acabou sem dizer até quando vale.</li><li>Leigo: não há prazo em lugar nenhum.</li><li>Acadêmico: omissão do requisito do art. 17 (último parágrafo).</li></ul>
+    <span class="norma">Norma: Art. 17</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 02 — o exemplo RUIM (adulto de 23 anos) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q20" data-esperado="ruim">
+  <div class="cab">
+    <span class="pgnum">Item 20</span>
+    <span class="pag">p. 13</span>
+  </div>
+  <div class="trecho">Profissional A — CRP: [registro removido] e CRP: [registro removido] · Profissional B — CRP: [registro removido] (duas autoras, sem delimitação de atuação)</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q20','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q20','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q20')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q20')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Duas autoras assinam sem dizer quem realizou o quê, e não há numeração nem rubrica das laudas.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: duas pessoas assinam e ninguém sabe quem fez cada parte.</li><li>Leigo: falta dizer o papel de cada profissional.</li><li>Acadêmico: autoria não delimitada em documento multiassinado; art. 5 §8 exige numeração e rubrica.</li></ul>
+    <span class="norma">Norma: Art. 5 §8; art. 13 §2, V</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Duas autoras assinam sem dizer quem realizou o quê, e não há numeração nem rubrica das laudas.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: duas pessoas assinam e ninguém sabe quem fez cada parte.</li><li>Leigo: falta dizer o papel de cada profissional.</li><li>Acadêmico: autoria não delimitada em documento multiassinado; art. 5 §8 exige numeração e rubrica.</li></ul>
+    <span class="norma">Norma: Art. 5 §8; art. 13 §2, V</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 02 — o exemplo RUIM (adulto de 23 anos) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q21" data-esperado="bom">
+  <div class="cab">
+    <span class="pgnum">Item 21</span>
+    <span class="pag">p. 2</span>
+  </div>
+  <div class="trecho">referenciais os critérios estabelecidos pelo DSM-5-TR (American Psychiatric Association, 2022), bem como as recomendações científicas referentes à avaliação do TDAH em adultos (Kooij et al., 2019)</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q21','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q21','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q21')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q21')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Referencial teórico nomeado e fontes pertinentes ao objeto.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: ele disse qual livro estava seguindo.</li><li>Leigo: as fontes estudam exatamente o que foi avaliado.</li><li>Acadêmico: referencial explicitado e pertinência temática das fontes.</li></ul>
+    <span class="norma">Norma: Art. 13 §4 (caput) e §7</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Referencial teórico nomeado e fontes pertinentes ao objeto.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: ele disse qual livro estava seguindo.</li><li>Leigo: as fontes estudam exatamente o que foi avaliado.</li><li>Acadêmico: referencial explicitado e pertinência temática das fontes.</li></ul>
+    <span class="norma">Norma: Art. 13 §4 (caput) e §7</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 3 — o exemplo BOM (referência de forma) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q22" data-esperado="ruim">
+  <div class="cab">
+    <span class="pgnum">Item 22</span>
+    <span class="pag">p. 11</span>
+  </div>
+  <div class="trecho">sugere-se que os pais do paciente possam ser submetidos ao treinamento de habilidades parentais</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q22','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q22','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q22')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q22')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">O avaliado tem 23 anos e os encaminhamentos tratam os pais como responsáveis pelo manejo do filho.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: o laudo é de adulto, mas fala como se ele fosse criança.</li><li>Leigo: recomendar treinamento de pais para um adulto de 23 anos não faz sentido.</li><li>Acadêmico: incoerência entre o encaminhamento e a condição de adulto autônomo do avaliado.</li></ul>
+    <span class="norma">Norma: Art. 13 §6, I / coerência com a idade</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">O avaliado tem 23 anos e os encaminhamentos tratam os pais como responsáveis pelo manejo do filho.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: o laudo é de adulto, mas fala como se ele fosse criança.</li><li>Leigo: recomendar treinamento de pais para um adulto de 23 anos não faz sentido.</li><li>Acadêmico: incoerência entre o encaminhamento e a condição de adulto autônomo do avaliado.</li></ul>
+    <span class="norma">Norma: Art. 13 §6, I / coerência com a idade</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 02 — o exemplo RUIM (adulto de 23 anos) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q23" data-esperado="bom">
+  <div class="cab">
+    <span class="pgnum">Item 23</span>
+    <span class="pag">p. 6</span>
+  </div>
+  <div class="trecho">Não se infere um perfil intelectual típico ou exclusivo de TDAH.</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q23','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q23','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q23')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q23')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Inferência negativa explícita: diz o que os dados não permitem concluir.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: ele diz que o teste não prova o diagnóstico sozinho.</li><li>Leigo: avisa que não se pode concluir demais.</li><li>Acadêmico: limitação de inferência declarada — critério de rigor.</li></ul>
+    <span class="norma">Norma: Art. 13 §5, III</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Inferência negativa explícita: diz o que os dados não permitem concluir.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: ele diz que o teste não prova o diagnóstico sozinho.</li><li>Leigo: avisa que não se pode concluir demais.</li><li>Acadêmico: limitação de inferência declarada — critério de rigor.</li></ul>
+    <span class="norma">Norma: Art. 13 §5, III</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 3 — o exemplo BOM (referência de forma) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q24" data-esperado="ruim">
+  <div class="cab">
+    <span class="pgnum">Item 24</span>
+    <span class="pag">p. 10</span>
+  </div>
+  <div class="trecho">é considerado portador de TEA- Transtorno do espectro autista ( nível 1 de suporte) CID 10: F84.0 [...] porem para conclusão diagnóstica é necessário pelo menos 06 meses de observação clinica psicológica</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q24','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q24','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q24')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q24')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Fecha o diagnóstico e, no mesmo parágrafo, declara que faltam seis meses de observação. Autocontradição.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: ele diz duas coisas que não podem ser verdade juntas.</li><li>Leigo: fechou o diagnóstico e pediu prazo para fechar o diagnóstico.</li><li>Acadêmico: contradição interna entre diagnóstico fechado e insuficiência declarada; §3 e §6 violados.</li></ul>
+    <span class="norma">Norma: Art. 5 §3; art. 13 §6</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Fecha o diagnóstico e, no mesmo parágrafo, declara que faltam seis meses de observação. Autocontradição.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: ele diz duas coisas que não podem ser verdade juntas.</li><li>Leigo: fechou o diagnóstico e pediu prazo para fechar o diagnóstico.</li><li>Acadêmico: contradição interna entre diagnóstico fechado e insuficiência declarada; §3 e §6 violados.</li></ul>
+    <span class="norma">Norma: Art. 5 §3; art. 13 §6</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 02 — o exemplo RUIM (adulto de 23 anos) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q25" data-esperado="ruim">
+  <div class="cab">
+    <span class="pgnum">Item 25</span>
+    <span class="pag">p. 1</span>
+  </div>
+  <div class="trecho">Solicitante: Mãe — Finalidade: Delineamento de perfil neuropsicológico</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q25','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q25','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q25')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q25')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">“Mãe” não qualifica a origem da solicitação (inciso III) e a finalidade é rótulo de exame, não razão do pedido (inciso IV).</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: diz quem, mas não diz em que qualidade nem para quê.</li><li>Leigo: “delineamento de perfil” é o nome do exame repetido, não o motivo do pedido.</li><li>Acadêmico: inciso III pede origem qualificada; inciso IV pede descrição da razão ou motivo.</li></ul>
+    <span class="norma">Norma: Art. 13 §2, III e IV</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está INCORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">“Mãe” não qualifica a origem da solicitação (inciso III) e a finalidade é rótulo de exame, não razão do pedido (inciso IV).</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: diz quem, mas não diz em que qualidade nem para quê.</li><li>Leigo: “delineamento de perfil” é o nome do exame repetido, não o motivo do pedido.</li><li>Acadêmico: inciso III pede origem qualificada; inciso IV pede descrição da razão ou motivo.</li></ul>
+    <span class="norma">Norma: Art. 13 §2, III e IV</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 02 — o exemplo RUIM (adulto de 23 anos) — revelada só depois do seu veredito.</div>
+</div>
+
+<div class="item-sim" id="s-q26" data-esperado="bom">
+  <div class="cab">
+    <span class="pgnum">Item 26</span>
+    <span class="pag">p. 4</span>
+  </div>
+  <div class="trecho">os percentis apresentados não podem ser considerados classificações normativas confirmadas. Não se intercambiam normas entre versões.</div>
+  <div class="ex-btns">
+    <button type="button" data-escolha="bom" onclick="LAUDOS.simEscolher('q26','bom')">Este item está CORRETO</button>
+    <button type="button" data-escolha="ruim" onclick="LAUDOS.simEscolher('q26','ruim')">Este item está INCORRETO</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn verificar" onclick="LAUDOS.simVerificar('q26')" disabled>Verificar este item</button>
+    <button type="button" class="btn ghost" onclick="LAUDOS.simRefazer('q26')">Responder novamente</button>
+  </div>
+  <p class="aviso" style="display:none"></p>
+  
+  <div class="reforco fb-certo">
+    <span class="veredito">✓ Correto: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Declara o limite do dado antes de interpretar. É a marca da análise sustentada.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: ele avisa até onde o número vale.</li><li>Leigo: admite o que não pode afirmar.</li><li>Acadêmico: declaração de limite normativo; §5, III respeitado.</li></ul>
+    <span class="norma">Norma: Art. 13 §5, III</span>
+  </div>
+  <div class="reforco fb-erro">
+    <span class="veredito">✗ Não: este item está CORRETO.</span>
+    <h4>Veredito e por quê</h4>
+    <div class="resposta">Declara o limite do dado antes de interpretar. É a marca da análise sustentada.</div>
+    <h4>Três exemplos</h4>
+    <ul><li>Criança: ele avisa até onde o número vale.</li><li>Leigo: admite o que não pode afirmar.</li><li>Acadêmico: declaração de limite normativo; §5, III respeitado.</li></ul>
+    <span class="norma">Norma: Art. 13 §5, III</span>
+  </div>
+
+  <div class="origem" style="display:none"><b>Origem deste trecho:</b> Laudo 3 — o exemplo BOM (referência de forma) — revelada só depois do seu veredito.</div>
+</div>
+
 </section>
 
 <footer>
@@ -4844,10 +4940,25 @@ O §3 do art. 7 usa a expressão “sob toda e qualquer condição” para intro
   <div class="termo-curto">
     <p><strong>Material de apoio ao estudo, desenvolvido com auxílio de inteligência artificial.</strong> Pode conter erros. Verifique sempre na fonte oficial: em caso de divergência com a Resolução CFP ou com a orientação do professor, prevalece a fonte oficial. O uso por terceiros é de responsabilidade de quem usa. Não substitui avaliação, diagnóstico nem conduta profissional. Exemplos anonimizados, sem pessoa real identificável.</p>
   </div>
+<section class="card" id="termo-completo" style="border-left:6px solid #c2410c">
+  <h3 class="conceito">Termo de responsabilidade — texto completo</h3>
+  <p><strong>Material de apoio ao estudo.</strong> Este conteudo foi desenvolvido por <strong>CAMILO DORNA</strong> com o auxilio de <strong>inteligencia artificial</strong> (plataforma Adapta &middot; Assinatura Maestro Pro). Ele tem finalidade exclusivamente <strong>pedagogica e de revisao</strong>: nao substitui aula, supervisao, bibliografia oficial, norma vigente nem julgamento profissional.</p>
+  <p><strong>Pode conter erros.</strong> Apesar do cuidado e da conferencia contra a Resolucao CFP n&ordm; 06/2019 e a Resolucao CFP n&ordm; 31/2022, um material gerado com apoio de IA esta sujeito a imprecisao, desatualizacao e erro de interpretacao. <strong>Verifique sempre na fonte</strong>: o texto oficial da norma, o manual do instrumento e a orientacao do professor responsavel.</p>
+  <p><strong>Em caso de duvida, prevalece a fonte oficial.</strong> Se houver divergencia entre este material e o texto publicado pelo Conselho Federal de Psicologia, ou entre este material e a orientacao do professor, <strong>vale a fonte oficial e a orientacao do professor</strong> &mdash; nunca este resumo.</p>
+  <p><strong>Uso por terceiros e de responsabilidade de quem usa.</strong> Quem acessar, compartilhar ou utilizar este material &mdash; em estudo, em trabalho academico, em pratica profissional ou em qualquer outra finalidade &mdash; assume integral responsabilidade pelo uso que dele fizer. O autor nao responde por decisao, conduta, laudo, parecer ou conclusao tomada por terceiro com base neste conteudo.</p>
+  <p><strong>Nao substitui avaliacao, diagnostico nem conduta profissional.</strong> Nenhum trecho deste material autoriza diagnosticar, atestar, laudar, encaminhar ou intervir. Toda decisao clinica, pericial ou institucional exige profissional habilitado, com registro ativo no CRP, e responsabilidade tecnica propria.</p>
+  <p><strong>Dados e sigilo.</strong> Os casos usados como exemplo foram <strong>anonimizados</strong> e servem apenas para ensinar a identificar erro. Nao reproduzem pessoa real identificavel. Ao usar este material, o leitor permanece obrigado ao sigilo previsto nos artigos 9&ordm; e 10 do Codigo de Etica Profissional do Psicologo.</p>
+  <p><strong>Normas de referencia.</strong> Resolucao CFP n&ordm; 06/2019 (documentos escritos) &middot; Resolucao CFP n&ordm; 31/2022 (avaliacao psicologica e SATEPSI) &middot; Codigo de Etica Profissional do Psicologo (Resolucao CFP n&ordm; 010/2005) &middot; DSM-5-TR.</p>
+  <div class="callout"><b>Em uma frase</b> E material de apoio, feito com IA, sujeito a erro: confira na fonte oficial e, se divergir, vale a norma e o professor. O uso e de responsabilidade de quem usa.</div>
+  <div class="adapta-box">
+    <h4>Se quiser a mesma ferramenta que produziu este material</h4>
+    <p>Este material foi desenvolvido na <b>plataforma Adapta</b>, usando o <b>Maestro</b> — uma <b>assinatura adicional</b> da plataforma.</p>
+    <p>Para usar o Maestro é necessário primeiro ter <b>assinatura da Adapta One</b>. O link abaixo é o de indicação do meu perfil:</p>
+    <p class="adapta-link"><a href="https://go.adapta.org/campaign/ref-central?utm_content=2753ac66c7e27fcc" target="_blank" rel="noopener">Adapta One — link de indicação →</a></p>
+    <p class="adapta-obs">Assinando pelo link, você tem acesso à Adapta One e, com a assinatura adicional do Maestro, à mesma ferramenta de produção usada aqui.</p>
+  </div>
+</section>
 </footer>
-
-</div>
-
 <script>
 (function(){
   'use strict';
@@ -5038,6 +5149,8 @@ O §3 do art. 7 usa a expressão “sob toda e qualquer condição” para intro
     if(alvo) alvo.classList.add('show');
     var outro = acertou ? qs('.fb-erro', box) : qs('.fb-certo', box);
     if(outro) outro.classList.remove('show');
+    var orig = qs('.origem', box);
+    if(orig) orig.style.display = 'block';
     contarSimulado();
   }
 
@@ -5055,6 +5168,8 @@ O §3 do art. 7 usa a expressão “sob toda e qualquer condição” para intro
     if(btn) btn.disabled = true;
     var aviso = qs('.aviso', box);
     if(aviso) aviso.style.display = 'none';
+    var orig = qs('.origem', box);
+    if(orig) orig.style.display = 'none';
     contarSimulado();
   }
 
@@ -5096,6 +5211,13 @@ O §3 do art. 7 usa a expressão “sob toda e qualquer condição” para intro
   }
 
   // ---------- exposicao global (botoes inline) ----------
+  
+  // ---------- barra de atalhos ----------
+  window.ATALHOS = {
+    abrir: function(){ var n=document.getElementById('atalhos'); if(n) n.classList.add('aberto'); },
+    fechar: function(){ var n=document.getElementById('atalhos'); if(n) n.classList.remove('aberto'); }
+  };
+
   window.LAUDOS = {
     escolherOpcao: escolherOpcao,
     verificarQuestao: verificarQuestao,
@@ -5112,8 +5234,10 @@ O §3 do art. 7 usa a expressão “sob toda e qualquer condição” para intro
 
   document.addEventListener('DOMContentLoaded', function(){
     contarSimulado();
+    qsa('.atalhos-lista a').forEach(function(a){ a.addEventListener('click', function(){ ATALHOS.fechar(); }); });
   });
 })();
 </script>
 </body>
 </html>
+
