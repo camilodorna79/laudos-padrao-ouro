@@ -50,17 +50,17 @@ section.card{
 }
 section.card > h3.conceito{
   margin:0 0 6px;font-size:26px;line-height:1.25;color:var(--grafite);
-  border-left:6px solid var(--laranja);padding-left:14px;
+  border-left:3px solid var(--borda);padding-left:16px;
 }
 .tag-norma{
-  display:inline-block;background:#fff7ed;color:#9a3412;border:1px solid var(--laranja-claro);
+  display:inline-block;background:#f5f5f4;color:#57534e;border:1px solid #e7e5e4;
   border-radius:999px;padding:4px 12px;font-size:16px;font-weight:700;margin:6px 0 16px;
 }
 .conceito-txt{font-size:18px;margin:0 0 18px}
 .conceito-txt b{color:#9a3412}
 
 .callout{
-  background:#fff7ed;border:1px solid var(--laranja-claro);border-left:6px solid var(--laranja);
+  background:#fafaf9;border:1px solid #e7e5e4;border-left:3px solid #d6d3d1;
   border-radius:10px;padding:16px 18px;margin:0 0 20px;
 }
 .callout .tit{display:block;font-weight:800;color:#9a3412;font-size:17px;margin-bottom:8px}
@@ -75,19 +75,19 @@ section.card > h3.conceito{
 .exemplos.cinco{grid-template-columns:repeat(5,1fr)}
 .exemplo{border-radius:10px;padding:14px 15px;font-size:17px;border:1px solid;border-top-width:5px}
 .exemplo b{display:block;font-size:16px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px}
-.ex-crianca{background:#eff6ff;border-color:#bfdbfe;border-top-color:var(--azul)}
-.ex-crianca b{color:#1d4ed8}
-.ex-leigo{background:#f0fdf4;border-color:#bbf7d0;border-top-color:var(--verde)}
-.ex-leigo b{color:#15803d}
-.ex-academico{background:#f5f3ff;border-color:#ddd6fe;border-top-color:var(--roxo)}
-.ex-academico b{color:#6d28d9}
-.ex-cristalizada{background:#fff7ed;border-color:#fed7aa;border-top-color:var(--laranja-escuro)}
-.ex-cristalizada b{color:#9a3412}
-.ex-fluida{background:#fdf2f8;border-color:#fbcfe8;border-top-color:#be185d}
-.ex-fluida b{color:#9d174d}
+.ex-crianca{background:#fff;border-color:#e7e5e4;border-top-color:#d6d3d1}
+
+.ex-leigo{background:#fff;border-color:#e7e5e4;border-top-color:#d6d3d1}
+
+.ex-academico{background:#fff;border-color:#e7e5e4;border-top-color:#d6d3d1}
+
+.ex-cristalizada{background:#fff;border-color:#e7e5e4;border-top-color:#d6d3d1}
+
+.ex-fluida{background:#fff;border-color:#e7e5e4;border-top-color:#d6d3d1}
+
 
 /* C4: gabarito vem depois do exercicio, em bloco proprio */
-.entenda{margin:26px 0 0;padding:20px 20px 16px;border:1px solid var(--borda);border-left:5px solid #c2410c;
+.entenda{margin:26px 0 0;padding:20px 20px 16px;border:1px solid var(--borda);border-left:3px solid #d6d3d1;
   border-radius:12px;background:#fffdfa}
 .entenda h4.tit-entenda{margin:0 0 6px;font-size:19px;color:#9a3412}
 .entenda .aviso-gabarito{margin:0 0 16px;font-size:16px;color:var(--cinza)}
@@ -129,15 +129,15 @@ section.card > h3.conceito{
 
 .reforco{display:none;margin:16px 0 0;padding:16px 18px;border-radius:10px;border:1px solid}
 .reforco.show{display:block}
-.reforco.ok{background:#f0fdf4;border-color:#bbf7d0}
-.reforco.nok{background:#fef2f2;border-color:#fecaca}
+.reforco.ok{background:#fff;border-color:#e7e5e4;border-left:3px solid #15803d}
+.reforco.nok{background:#fff;border-color:#e7e5e4;border-left:3px solid #b91c1c}
 .reforco .veredito{font-size:20px;font-weight:800;margin:0 0 12px;display:block}
 .reforco.ok .veredito{color:#15803d}
 .reforco.nok .veredito{color:#b91c1c}
 .reforco h4{margin:14px 0 8px;font-size:17px;color:var(--grafite)}
 .reforco ul{margin:0 0 8px;padding-left:20px}
 .reforco li{margin:7px 0;font-size:17px}
-.reforco .resposta{background:#fff;border-left:4px solid var(--laranja);padding:12px 14px;border-radius:6px;font-size:17px}
+.reforco .resposta{background:#fafaf9;border-left:3px solid #d6d3d1;padding:12px 14px;border-radius:6px;font-size:17px}
 .reforco .norma{font-size:16px;color:var(--cinza);font-weight:700;margin-top:10px;display:block}
 
 .ex-btns{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
@@ -159,14 +159,14 @@ section.card > h3.conceito{
 /* 10 erros T14 */
 .erros10{display:grid;gap:14px;margin:18px 0 0}
 .erro10{
-  border:1px solid var(--borda);border-left:6px solid var(--vermelho);border-radius:10px;
+  border:1px solid #e7e5e4;border-left:3px solid #b91c1c;border-radius:10px;
   padding:15px 17px;background:#fff;
 }
 .erro10 .cab{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 9px}
 .erro10 .num{
   background:#b91c1c;color:#fff;border-radius:8px;padding:2px 11px;font-weight:800;font-size:16px;
 }
-.erro10 .laudo{font-size:16px;font-weight:800;color:#b91c1c;background:#fef2f2;
+.erro10 .laudo{font-size:16px;font-weight:800;color:#b91c1c;background:transparent;
   border:1px solid #fecaca;border-radius:999px;padding:3px 11px}
 .erro10 .trecho{
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;background:#f4f4f5;
@@ -182,7 +182,7 @@ section.card > h3.conceito{
 .tab th,.tab td{overflow-wrap:anywhere;word-break:normal;hyphens:auto;vertical-align:top}
 .tab th,.tab td{border:1px solid var(--borda);padding:10px 12px;text-align:left;vertical-align:top;
   overflow-wrap:anywhere;word-break:normal;hyphens:auto}
-.tab th{background:#fff7ed;color:#9a3412;font-size:16px}
+.tab th{background:#f5f5f4;color:#292524;font-size:16px}
 .tab tr:nth-child(even) td{background:#fcfcfb}
 .tab col.c1{width:22%}.tab col.c2{width:11%}.tab col.c3{width:39%}.tab col.c4{width:14%}
 .triedro{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 22px}
@@ -267,35 +267,54 @@ footer .fina{font-size:16px;color:#d4d4d8;margin-top:14px}
 }
 .termo-curto{margin-top:.9rem;padding-top:.7rem;border-top:1px solid var(--borda);font-size:.92rem;color:var(--cinza);text-align:left;max-width:70rem;margin-left:auto;margin-right:auto}
 
-/* ===== BARRA DE ATALHOS LATERAL (dedão direito) ===== */
-#atalho-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:60;
-  display:flex;flex-direction:column;align-items:center;gap:2px;
-  background:#c2410c;color:#fff;border:0;border-radius:12px 0 0 12px;
-  padding:14px 9px;font:inherit;font-size:15px;font-weight:800;line-height:1;
-  box-shadow:-2px 0 10px rgba(0,0,0,.18);cursor:pointer}
-#atalho-tab span{writing-mode:vertical-rl;font-size:12px;letter-spacing:.08em}
+/* ===== BARRA DE ATALHOS LATERAL ===== */
+#atalho-tab{position:fixed;right:0;top:42%;transform:translateY(-50%);z-index:90;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:#c2410c;color:#fff;border:0;border-radius:14px 0 0 14px;
+  padding:15px 10px;font:inherit;line-height:1;cursor:pointer;
+  box-shadow:-3px 2px 14px rgba(194,65,12,.32)}
+#atalho-tab .at-ic{font-size:21px;display:block}
+#atalho-tab .at-lb{writing-mode:vertical-rl;font-size:12px;font-weight:800;letter-spacing:.1em}
 #atalho-tab:active{background:#9a3412}
-.atalhos{position:fixed;right:0;top:0;bottom:0;width:min(86vw,330px);z-index:70;
-  background:#fff;border-left:1px solid #e7e5e4;box-shadow:-6px 0 24px rgba(0,0,0,.16);
-  transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+/* 3 chamadas de atencao ao carregar */
+@keyframes chama{0%,100%{transform:translateY(-50%) translateX(0)}
+  18%{transform:translateY(-50%) translateX(-7px)}
+  36%{transform:translateY(-50%) translateX(2px)}
+  54%{transform:translateY(-50%) translateX(-5px)}
+  72%{transform:translateY(-50%) translateX(1px)}}
+#atalho-tab.chama{animation:chama .62s ease-in-out 3}
+#atalho-tab.aberto{background:#57534e}
+#atalho-tab.aberto .at-ic:before{content:"✕"}
+#atalho-tab.aberto .at-ic{font-size:0}
+#atalho-tab.aberto .at-ic:before{font-size:21px}
+#atalho-tab.aberto .at-lb{font-size:0}
+#atalho-tab.aberto .at-lb:before{content:"Fechar";font-size:11px}
+@media (prefers-reduced-motion:reduce){#atalho-tab.chama{animation:none}}
+
+.atalhos{position:fixed;right:0;top:0;bottom:0;width:min(88vw,340px);z-index:85;
+  background:#fff;border-left:1px solid #e7e5e4;box-shadow:-8px 0 26px rgba(0,0,0,.18);
+  transform:translateX(100%);transition:transform .24s ease;display:flex;flex-direction:column}
 .atalhos.aberto{transform:translateX(0)}
-.atalhos-cab{display:flex;align-items:center;justify-content:space-between;
-  padding:16px 14px;border-bottom:1px solid #e7e5e4;background:#fff7ed}
-.atalhos-cab span{font-weight:800;font-size:18px;color:#9a3412}
+#atalhos-fundo{position:fixed;inset:0;background:rgba(28,25,23,.42);z-index:80;
+  opacity:0;pointer-events:none;transition:opacity .24s}
+#atalhos-fundo.on{opacity:1;pointer-events:auto}
+.atalhos-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:15px 16px;border-bottom:1px solid #e7e5e4;background:#fafaf9}
+.at-cab-tx span{display:block;font-weight:800;font-size:19px;color:#9a3412;line-height:1.2}
+.at-cab-tx small{display:block;font-size:13px;color:#78716c;margin-top:2px}
 .atalhos-min{background:#c2410c;color:#fff;border:0;border-radius:12px;
-  width:60px;height:60px;min-width:60px;font-size:26px;font-weight:800;cursor:pointer;
+  width:52px;height:52px;min-width:52px;font-size:22px;font-weight:800;cursor:pointer;
   display:flex;align-items:center;justify-content:center;line-height:1}
 .atalhos-min:active{background:#9a3412}
-.atalhos-lista{overflow-y:auto;padding:8px 0 40px;-webkit-overflow-scrolling:touch}
-.atalhos-lista a{display:block;padding:15px 18px;font-size:17px;color:#1c1917;
-  text-decoration:none;border-bottom:1px solid #f5f5f4}
-.atalhos-lista a:active{background:#fff7ed}
-.atalhos-lista a b{color:#9a3412}
-@media (min-width:861px){
-  .atalhos{width:260px}
-  #atalho-tab{padding:16px 11px}
-}
-@media print{#atalho-tab,.atalhos{display:none!important}}
+.atalhos-lista{overflow-y:auto;padding:6px 0 46px;-webkit-overflow-scrolling:touch}
+.at-item{display:flex;align-items:center;gap:12px;padding:13px 16px;
+  text-decoration:none;border-bottom:1px solid #f5f5f4;color:#1c1917}
+.at-item:active{background:#fff7ed}
+.at-em{font-size:21px;width:28px;text-align:center;flex-shrink:0;line-height:1}
+.at-tx{display:flex;flex-direction:column;min-width:0}
+.at-tx b{font-size:15px;color:#c2410c;letter-spacing:.02em;line-height:1.25}
+.at-tx span{font-size:15px;color:#44403c;line-height:1.3;margin-top:1px}
+@media print{#atalho-tab,.atalhos,#atalhos-fundo{display:none!important}}
 
 /* ===== TABELAS NO CELULAR: viram cartoes empilhados ===== */
 @media (max-width:700px){
@@ -324,64 +343,102 @@ footer .fina{font-size:16px;color:#d4d4d8;margin-top:14px}
 .adapta-link a{display:inline-block;background:#15803d;color:#fff;text-decoration:none;
   font-weight:800;font-size:17px;padding:14px 20px;border-radius:10px}
 .adapta-obs{font-size:15px;color:#44403c}
-.origem{margin:14px 0 0;padding:10px 12px;background:#fff7ed;border-left:4px solid #c2410c;
+.origem{margin:14px 0 0;padding:10px 12px;background:#f5f5f4;border-left:3px solid #a8a29e;
   border-radius:8px;font-size:15px;color:#44403c}
 
+
+/* ===== COMPARACAO DOS TRES MODELOS ===== */
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 22px}
+.cmp-c{border:1px solid #e7e5e4;border-radius:12px;overflow:hidden;background:#fff}
+.cmp-top{padding:14px 16px 13px;border-bottom:1px solid #f0efed}
+.cmp-top.bom{background:#f0fdf4}
+.cmp-top.ruim{background:#fafaf9}
+.cmp-selo{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.09em;
+  padding:3px 8px;border-radius:20px;margin:0 0 7px}
+.cmp-top.bom .cmp-selo{background:#15803d;color:#fff}
+.cmp-top.ruim .cmp-selo{background:#b91c1c;color:#fff}
+.cmp-top h4{margin:0;font-size:19px;line-height:1.2;color:#1c1917}
+.cmp-pg{display:block;font-size:14px;color:#57534e;margin:5px 0 0}
+.cmp-c>p{margin:0;padding:14px 16px 16px;font-size:16px;line-height:1.55;color:#292524}
+@media (max-width:760px){.cmp{grid-template-columns:1fr;gap:12px}}
+
+
+/* ===== RODAPE ===== */
+footer.pe{margin:44px 0 0;padding:0 0 40px;border-top:1px solid #e7e5e4}
+.pe-adapta{display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap;
+  background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:20px 22px;margin:26px 0 26px}
+.pe-adapta-tx{flex:1 1 300px;min-width:0}
+.pe-adapta-tx h4{margin:0 0 6px;font-size:18px;color:#166534;line-height:1.3}
+.pe-adapta-tx p{margin:0;font-size:15px;color:#3f6212;line-height:1.5}
+.pe-cta{flex-shrink:0;display:inline-block;background:#15803d;color:#fff;text-decoration:none;
+  font-weight:800;font-size:16px;padding:15px 22px;border-radius:11px;line-height:1.3;text-align:center;
+  box-shadow:0 2px 8px rgba(21,128,61,.22)}
+.pe-cta:hover{background:#166534}
+.pe-cta:active{transform:translateY(1px)}
+.pe-base p{margin:0 0 4px;font-size:15px;color:#57534e;line-height:1.55}
+.pe-base p b{color:#1c1917}
+.pe-base .fina{font-size:13px;color:#78716c}
+@media (max-width:520px){
+  .pe-adapta{flex-direction:column;align-items:stretch;padding:18px}
+  .pe-cta{text-align:center}
+}
+
+.ex-crianca b,.ex-leigo b,.ex-academico b,.ex-cristalizada b,.ex-fluida b{color:#57534e;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
 </style>
 </head>
 <body>
-<button type="button" id="atalho-tab" aria-label="Abrir atalhos" onclick="ATALHOS.abrir()">☰<span>Atalhos</span></button>
+
+<button type="button" id="atalho-tab" class="chama" aria-label="Abrir atalhos" onclick="ATALHOS.alternar()"><span class="at-ic">☰</span><span class="at-lb">Atalhos</span></button>
 <nav id="atalhos" class="atalhos" aria-label="Atalhos do material">
   <div class="atalhos-cab">
-    <span>Ir para</span>
-    <button type="button" class="atalhos-min" onclick="ATALHOS.fechar()" aria-label="Minimizar atalhos">▸</button>
+    <div class="at-cab-tx"><span>Ir para</span><small>17 tópicos + método + simulado</small></div>
+    <button type="button" class="atalhos-min" onclick="ATALHOS.fechar()" aria-label="Fechar atalhos">✕</button>
   </div>
   <div class="atalhos-lista">
-    <a href="#metodo"><b>MÉTODO</b></a>
-    <a href="#t1">T1</a>
-    <a href="#t2">T2</a>
-    <a href="#t3">T3</a>
-    <a href="#t4">T4</a>
-    <a href="#t5">T5</a>
-    <a href="#t6">T6</a>
-    <a href="#t7">T7</a>
-    <a href="#t8">T8</a>
-    <a href="#t9">T9</a>
-    <a href="#t10">T10</a>
-    <a href="#t11">T11</a>
-    <a href="#t12">T12</a>
-    <a href="#t13">T13</a>
-    <a href="#t14">T14</a>
-    <a href="#t15">T15</a>
-    <a href="#t16">T16</a>
-    <a href="#t17">T17</a>
-    <a href="#simulado"><b>SIMULADO</b></a>
-    <a href="#termo-completo">Termo</a>
+    <a href="#metodo" class="at-item"><span class="at-em">🧭</span><span class="at-tx"><b>MÉTODO</b><span>Como corrigir um laudo</span></span></a>
+    <a href="#t1" class="at-item"><span class="at-em">📄</span><span class="at-tx"><b>T1</b><span>O que é laudo — e o que não é</span></span></a>
+    <a href="#t2" class="at-item"><span class="at-em">🪪</span><span class="at-tx"><b>T2</b><span>Identificação: 5 campos</span></span></a>
+    <a href="#t3" class="at-item"><span class="at-em">📝</span><span class="at-tx"><b>T3</b><span>Descrição da demanda</span></span></a>
+    <a href="#t4" class="at-item"><span class="at-em">🔬</span><span class="at-tx"><b>T4</b><span>Procedimento técnico</span></span></a>
+    <a href="#t5" class="at-item"><span class="at-em">⚖️</span><span class="at-tx"><b>T5</b><span>Análise impessoal</span></span></a>
+    <a href="#t6" class="at-item"><span class="at-em">🎯</span><span class="at-tx"><b>T6</b><span>Conclusão: provisória x fechada</span></span></a>
+    <a href="#t7" class="at-item"><span class="at-em">📚</span><span class="at-tx"><b>T7</b><span>Referências obrigatórias</span></span></a>
+    <a href="#t8" class="at-item"><span class="at-em">⏳</span><span class="at-tx"><b>T8</b><span>Validade do documento</span></span></a>
+    <a href="#t9" class="at-item"><span class="at-em">🤝</span><span class="at-tx"><b>T9</b><span>Devolutiva e protocolo</span></span></a>
+    <a href="#t10" class="at-item"><span class="at-em">🗄️</span><span class="at-tx"><b>T10</b><span>Guarda: 5 anos</span></span></a>
+    <a href="#t11" class="at-item"><span class="at-em">🧪</span><span class="at-tx"><b>T11</b><span>Instrumentos e SATEPSI</span></span></a>
+    <a href="#t12" class="at-item"><span class="at-em">🔒</span><span class="at-tx"><b>T12</b><span>Sigilo e dados sensíveis</span></span></a>
+    <a href="#t13" class="at-item"><span class="at-em">✍️</span><span class="at-tx"><b>T13</b><span>Laudas, rubrica, assinatura</span></span></a>
+    <a href="#t14" class="at-item"><span class="at-em">🚫</span><span class="at-tx"><b>T14</b><span>O laudo RUIM: 10 erros</span></span></a>
+    <a href="#t15" class="at-item"><span class="at-em">🗂️</span><span class="at-tx"><b>T15</b><span>As 5 modalidades</span></span></a>
+    <a href="#t16" class="at-item"><span class="at-em">⛔</span><span class="at-tx"><b>T16</b><span>Quando não é laudo</span></span></a>
+    <a href="#t17" class="at-item"><span class="at-em">🛡️</span><span class="at-tx"><b>T17</b><span>Código de Ética</span></span></a>
+    <a href="#simulado" class="at-item"><span class="at-em">🎓</span><span class="at-tx"><b>SIMULADO</b><span>26 trechos, sem pista</span></span></a>
   </div>
 </nav>
+<div id="atalhos-fundo" onclick="ATALHOS.fechar()"></div>
+
 
 
 <header class="topo">
   <div class="inner">
     <span class="selo">Material de estudo · Padrão Ouro</span>
     <h1>Laudos Psicológicos<br>Padrão Ouro</h1>
-    <p>17 tópicos, cinco níveis de exemplo por tópico, exercícios de reconhecimento, de recordação e de transferência — e um simulado com dois laudos de exemplo — um bom e um ruim, item por item.</p>
+    <p>Guia de estudo do laudo psicológico: 17 tópicos, exercícios corrigidos e um simulado de 26 trechos.</p>
     <div class="meta">Res. CFP nº 06/2019 · Res. CFP nº 31/2022 · DSM-5-TR &nbsp;|&nbsp; funciona offline, no celular e no computador</div>
   </div>
 </header>
 
 <div class="wrap">
-
-<nav class="indice">
-  <h2>Os 17 tópicos</h2>
-  <ol><li><a href="#metodo">MÉTODO · O padrão de correção destilado dos três laudos</a></li><li><a href="#t1">T1 · O que é Laudo Psicológico — e o que ele não é</a></li><li><a href="#t2">T2 · Identificação — os cinco campos obrigatórios</a></li><li><a href="#t3">T3 · Descrição da demanda — o que motivou, quem informou</a></li><li><a href="#t4">T4 · Procedimento — o raciocínio técnico-científico</a></li><li><a href="#t5">T5 · Análise — impessoalidade e sustentação</a></li><li><a href="#t6">T6 · Conclusão — hipótese provisória x diagnóstico fechado</a></li><li><a href="#t7">T7 · Referências obrigatórias — e o erro de área</a></li><li><a href="#t8">T8 · Natureza dinâmica e prazo de validade</a></li><li><a href="#t9">T9 · Entrevista devolutiva e protocolo de entrega</a></li><li><a href="#t10">T10 · Guarda do documento — 5 anos, com o material que o fundamentou</a></li><li><a href="#t11">T11 · Instrumentos — SATEPSI, norma e idade</a></li><li><a href="#t12">T12 · Sigilo e dados sensíveis</a></li><li><a href="#t13">T13 · Forma do documento — laudas, rubrica e assinatura</a></li><li><a href="#t14">T14 · O laudo RUIM — anatomia dos 10 erros graves</a></li><li><a href="#t15">T15 · As cinco modalidades — qual documento para qual pedido</a></li><li><a href="#t16">T16 · Quando não é laudo — as três vedações de finalidade</a></li><li><a href="#t17">T17 · O Código de Ética dentro do documento — art. 7 §1 e §3</a></li>
-    <li><a href="#simulado">Simulado final — 26 trechos embaralhados dos dois laudos, sem pista de origem, item por item</a></li>
-  </ol>
-</nav>
+<div class="faixa-abre">
+  <p><b>Como começar:</b> abra o botão <b>☰ Atalhos</b>, na lateral direita, para ir direto a qualquer tópico. O material tem 17 tópicos numerados, um método de correção e um simulado de 26 trechos.</p>
+</div>
 
 
-<section class="card" id="termo" style="border-left:6px solid #c2410c">
-  <p class="termo-1linha"><b>Material de apoio ao estudo</b>, desenvolvido por <b>CAMILO DORNA</b> com auxílio de inteligência artificial · <b>pode conter erros</b> — em caso de divergência, prevalece a norma oficial e a orientação do professor · uso por terceiros é de responsabilidade de quem usa. <a href="#termo-completo">Termo completo no fim do material ↓</a></p>
+
+
+<section class="card" id="termo">
+  <p class="termo-1linha"><b>Material de apoio ao estudo</b>, desenvolvido por <b>CAMILO DORNA</b> com auxílio de inteligência artificial · <b>pode conter erros</b> — em caso de divergência, prevalece a norma oficial e a orientação do professor · uso por terceiros é de responsabilidade de quem usa. <a href="termo.html">Ler o termo completo →</a></p>
 </section>
 
 <section class="card" id="metodo">
@@ -392,15 +449,21 @@ footer .fina{font-size:16px;color:#d4d4d8;margin-top:14px}
 distribuiu foram medidos, item por item, contra os mesmos dispositivos da Resolução CFP 06/2019. O que separa o
 modelo bom dos dois ruins é exatamente o que a correção cobra — e isso cabe numa tabela:</p>
 
-<div class="tab-wrap">
-<table class="tab">
- <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
- <tr><th>Modelo</th><th>Páginas</th><th>Papel no estudo</th><th>Erros graves apontados</th></tr>
- <tr><td data-r="Modelo"><b>Laudo 3</b> — o bom</td><td data-r="Páginas">13</td><td data-r="Papel no estudo">É o gabarito de forma: seis itens na ordem, norma declarada, referências por extenso, validade de 5 anos no fim.</td><td data-r="Erros graves apontados"><b>0</b></td></tr>
- <tr><td data-r="Modelo"><b>Laudo 01</b> — o ruim</td><td data-r="Páginas">15</td><td data-r="Papel no estudo">Ensina que documento longo não é documento correto: 15 páginas e quatro erros graves.</td><td data-r="Erros graves apontados"><b>4</b></td></tr>
- <tr><td data-r="Modelo"><b>Laudo 02</b> — o ruim</td><td data-r="Páginas">13</td><td data-r="Papel no estudo">Ensina o erro que se contradiz na própria frase: fecha um diagnóstico e admite, na linha seguinte, que não podia fechar.</td><td data-r="Erros graves apontados"><b>6</b></td></tr>
-</table>
+<div class="cmp">
+  <div class="cmp-c">
+    <div class="cmp-top bom"><span class="cmp-selo">MODELO BOM</span><h4>Laudo 3</h4><span class="cmp-pg">13 páginas · 0 erros graves</span></div>
+    <p>É o gabarito de forma: seis itens na ordem da norma, referencial declarado, referências por extenso e validade de 5 anos no último parágrafo.</p>
+  </div>
+  <div class="cmp-c">
+    <div class="cmp-top ruim"><span class="cmp-selo">MODELO RUIM</span><h4>Laudo 01</h4><span class="cmp-pg">15 páginas · 4 erros graves</span></div>
+    <p>Documento longo não é documento correto: 15 páginas e quatro erros graves — percentil negativo, referência de outra área, dado pessoal e protocolo irregular.</p>
+  </div>
+  <div class="cmp-c">
+    <div class="cmp-top ruim"><span class="cmp-selo">MODELO RUIM</span><h4>Laudo 02</h4><span class="cmp-pg">13 páginas · 6 erros graves</span></div>
+    <p>O erro que se contradiz na própria frase: fecha um diagnóstico e admite, adiante, que não pode afirmá-lo. Instrumento infantil aplicado em adulto.</p>
+  </div>
 </div>
+
 
 <p><b>A tríade do erro grave.</b> Um defeito só entra na lista se passar nos três testes abaixo. Se falhar em um
 deles, é estilo — e apontar estilo como erro grave é o jeito mais rápido de perder credibilidade na correção.</p>
@@ -3980,9 +4043,8 @@ O §3 do art. 7 usa a expressão “sob toda e qualquer condição” para intro
 <section class="card" id="simulado">
   <h2 class="titulo-secao">Simulado final — 26 trechos, um por vez, sem pista de origem</h2>
   <span class="tag-norma">Verificação individual · 26 itens · ordem embaralhada · 14 violam a norma e 12 estão adequados</span>
-  <p class="conceito-txt"><b>Como funciona agora.</b> Os 26 trechos vêm de <b>dois laudos diferentes</b> — um bom e um ruim — mas <b>embaralhados e sem dizer de qual laudo cada um veio</b>. A ordem não separa os dois: um trecho ruim pode vir seguido de um bom. Você decide item por item, lendo o trecho, e só depois de verificar descobre a origem e o porquê.</p>
-  <p class="conceito-txt"><b>Por que mudou:</b> na versão anterior, todos os 14 itens do laudo ruim eram “incorretos” e todos os 12 do laudo bom eram “corretos” — dava para acertar 26 de 26 <b>sem ler nada</b>, só marcando incorreto no primeiro bloco e correto no segundo. Isso não media aprendizagem. Agora a lista é única e a origem só aparece depois do seu veredito.</p>
-  <p class="conceito-txt"><b>Critério de aprovação:</b> 26 itens. Acertar os 26 é domínio; 20 a 25 é bom com revisão pontual; <b>abaixo de 20 refaça os tópicos dos itens errados</b> antes de tentar de novo.</p>
+
+  <p class="conceito-txt"><b>Como funciona:</b> 26 trechos, um por vez, <b>sem pista de origem</b> — os trechos vêm de dois laudos diferentes e vêm misturados. A origem de cada um aparece logo abaixo do seu veredito. <b>Critério:</b> 26 acertos é domínio; 20 a 25 pede revisão pontual; <b>abaixo de 20, refaça os tópicos dos itens errados</b>.</p>
 
   <div class="placar">
     <div class="item"><b><span id="simAcertos">0</span>/<span id="simTotal">0</span></b>acertos</div>
@@ -4932,32 +4994,19 @@ O §3 do art. 7 usa a expressão “sob toda e qualquer condição” para intro
 
 </section>
 
-<footer>
-  <p><strong>Material desenvolvido por CAMILO DORNA</strong></p>
-  <p>Produzido com a plataforma de IA Adapta · Assinatura Maestro Pro</p>
-  <p>Base: Resolução CFP nº 06/2019 comentada · Resolução CFP nº 31/2022 · DSM-5-TR</p>
-  <p class="fina">Uso pessoal de estudo · não substitui a norma oficial</p>
-  <div class="termo-curto">
-    <p><strong>Material de apoio ao estudo, desenvolvido com auxílio de inteligência artificial.</strong> Pode conter erros. Verifique sempre na fonte oficial: em caso de divergência com a Resolução CFP ou com a orientação do professor, prevalece a fonte oficial. O uso por terceiros é de responsabilidade de quem usa. Não substitui avaliação, diagnóstico nem conduta profissional. Exemplos anonimizados, sem pessoa real identificável.</p>
+<footer class="pe">
+  <div class="pe-adapta">
+    <div class="pe-adapta-tx">
+      <h4>Quer a mesma ferramenta que produziu este material?</h4>
+      <p>Produzido na <b>plataforma Adapta</b> com o <b>Maestro</b> — assinatura adicional, disponível para quem tem a <b>Adapta One</b>.</p>
+    </div>
+    <a class="pe-cta" href="https://go.adapta.org/campaign/ref-central?utm_content=2753ac66c7e27fcc" target="_blank" rel="noopener">Adapta One — assinar pelo meu link →</a>
   </div>
-<section class="card" id="termo-completo" style="border-left:6px solid #c2410c">
-  <h3 class="conceito">Termo de responsabilidade — texto completo</h3>
-  <p><strong>Material de apoio ao estudo.</strong> Este conteudo foi desenvolvido por <strong>CAMILO DORNA</strong> com o auxilio de <strong>inteligencia artificial</strong> (plataforma Adapta &middot; Assinatura Maestro Pro). Ele tem finalidade exclusivamente <strong>pedagogica e de revisao</strong>: nao substitui aula, supervisao, bibliografia oficial, norma vigente nem julgamento profissional.</p>
-  <p><strong>Pode conter erros.</strong> Apesar do cuidado e da conferencia contra a Resolucao CFP n&ordm; 06/2019 e a Resolucao CFP n&ordm; 31/2022, um material gerado com apoio de IA esta sujeito a imprecisao, desatualizacao e erro de interpretacao. <strong>Verifique sempre na fonte</strong>: o texto oficial da norma, o manual do instrumento e a orientacao do professor responsavel.</p>
-  <p><strong>Em caso de duvida, prevalece a fonte oficial.</strong> Se houver divergencia entre este material e o texto publicado pelo Conselho Federal de Psicologia, ou entre este material e a orientacao do professor, <strong>vale a fonte oficial e a orientacao do professor</strong> &mdash; nunca este resumo.</p>
-  <p><strong>Uso por terceiros e de responsabilidade de quem usa.</strong> Quem acessar, compartilhar ou utilizar este material &mdash; em estudo, em trabalho academico, em pratica profissional ou em qualquer outra finalidade &mdash; assume integral responsabilidade pelo uso que dele fizer. O autor nao responde por decisao, conduta, laudo, parecer ou conclusao tomada por terceiro com base neste conteudo.</p>
-  <p><strong>Nao substitui avaliacao, diagnostico nem conduta profissional.</strong> Nenhum trecho deste material autoriza diagnosticar, atestar, laudar, encaminhar ou intervir. Toda decisao clinica, pericial ou institucional exige profissional habilitado, com registro ativo no CRP, e responsabilidade tecnica propria.</p>
-  <p><strong>Dados e sigilo.</strong> Os casos usados como exemplo foram <strong>anonimizados</strong> e servem apenas para ensinar a identificar erro. Nao reproduzem pessoa real identificavel. Ao usar este material, o leitor permanece obrigado ao sigilo previsto nos artigos 9&ordm; e 10 do Codigo de Etica Profissional do Psicologo.</p>
-  <p><strong>Normas de referencia.</strong> Resolucao CFP n&ordm; 06/2019 (documentos escritos) &middot; Resolucao CFP n&ordm; 31/2022 (avaliacao psicologica e SATEPSI) &middot; Codigo de Etica Profissional do Psicologo (Resolucao CFP n&ordm; 010/2005) &middot; DSM-5-TR.</p>
-  <div class="callout"><b>Em uma frase</b> E material de apoio, feito com IA, sujeito a erro: confira na fonte oficial e, se divergir, vale a norma e o professor. O uso e de responsabilidade de quem usa.</div>
-  <div class="adapta-box">
-    <h4>Se quiser a mesma ferramenta que produziu este material</h4>
-    <p>Este material foi desenvolvido na <b>plataforma Adapta</b>, usando o <b>Maestro</b> — uma <b>assinatura adicional</b> da plataforma.</p>
-    <p>Para usar o Maestro é necessário primeiro ter <b>assinatura da Adapta One</b>. O link abaixo é o de indicação do meu perfil:</p>
-    <p class="adapta-link"><a href="https://go.adapta.org/campaign/ref-central?utm_content=2753ac66c7e27fcc" target="_blank" rel="noopener">Adapta One — link de indicação →</a></p>
-    <p class="adapta-obs">Assinando pelo link, você tem acesso à Adapta One e, com a assinatura adicional do Maestro, à mesma ferramenta de produção usada aqui.</p>
+  <div class="pe-base">
+    <p><b>Material desenvolvido por CAMILO DORNA</b></p>
+    <p>Produzido com a plataforma de IA Adapta · Assinatura Maestro Pro</p>
+    <p class="fina">Base: Resolução CFP nº 06/2019 · Resolução CFP nº 31/2022 · DSM-5-TR</p>
   </div>
-</section>
 </footer>
 <script>
 (function(){
@@ -5214,8 +5263,28 @@ O §3 do art. 7 usa a expressão “sob toda e qualquer condição” para intro
   
   // ---------- barra de atalhos ----------
   window.ATALHOS = {
-    abrir: function(){ var n=document.getElementById('atalhos'); if(n) n.classList.add('aberto'); },
-    fechar: function(){ var n=document.getElementById('atalhos'); if(n) n.classList.remove('aberto'); }
+    abrir: function(){
+      var n=document.getElementById('atalhos');
+      var f=document.getElementById('atalhos-fundo');
+      var b=document.getElementById('atalho-tab');
+      if(n) n.classList.add('aberto');
+      if(f) f.classList.add('on');
+      if(b) b.classList.add('aberto');
+      document.body.style.overflow='hidden';
+    },
+    fechar: function(){
+      var n=document.getElementById('atalhos');
+      var f=document.getElementById('atalhos-fundo');
+      var b=document.getElementById('atalho-tab');
+      if(n) n.classList.remove('aberto');
+      if(f) f.classList.remove('on');
+      if(b) b.classList.remove('aberto');
+      document.body.style.overflow='';
+    },
+    alternar: function(){
+      var n=document.getElementById('atalhos');
+      if(n && n.classList.contains('aberto')) ATALHOS.fechar(); else ATALHOS.abrir();
+    }
   };
 
   window.LAUDOS = {
@@ -5234,6 +5303,14 @@ O §3 do art. 7 usa a expressão “sob toda e qualquer condição” para intro
 
   document.addEventListener('DOMContentLoaded', function(){
     contarSimulado();
+    var tab=document.getElementById('atalho-tab');
+    if(tab){
+      setTimeout(function(){ tab.classList.add('chama'); }, 800);
+      tab.addEventListener('animationend', function h(e){
+        if(e.animationName==='chama'){ tab.classList.remove('chama'); tab.removeEventListener('animationend',h); }
+      });
+    }
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') ATALHOS.fechar(); });
     qsa('.atalhos-lista a').forEach(function(a){ a.addEventListener('click', function(){ ATALHOS.fechar(); }); });
   });
 })();
